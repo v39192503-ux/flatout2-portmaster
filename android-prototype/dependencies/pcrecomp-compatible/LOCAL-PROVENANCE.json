@@ -1,0 +1,151 @@
+{
+  "date_utc": "2026-11-15T17:32:52.695430+00:00",
+  "execution": "native Android ARM64 DevKit; local source reconstruction only; no compilation/generation/server execution",
+  "baseline": "35548b8d0fd8aa853da67edcf7cd6134f6b9cdc7",
+  "baseline_archive_url": "https://codeload.github.com/sp00nznet/pcrecomp/tar.gz/35548b8d0fd8aa853da67edcf7cd6134f6b9cdc7",
+  "baseline_archive_sha256": "e4863801991a2aeab0f5ecc7e3d9f27f6d1ce8f78fc1fba8cb2a83bf34012144",
+  "baseline_tree_verified_with_upstream_commit_api": "71db90f8b4df3d1cda5446f6763d0edfd676f2bd",
+  "git_fetch_limitation": "native git remote-https helper unavailable; official pinned archive used; local baseline commit is synthetic; source tree verified exactly",
+  "parent_source": "manuelpllull/nfsu2-recompiled-r36s@50a2fe4b8037719c8ce577fbb4a471d5f2084d6b",
+  "patch_count": 14,
+  "patches": [
+    {
+      "name": "0001-pe_analyze-a-code-range-is-the-adjacent-code-section.patch",
+      "sha256": "9f98561eeb2410d2a9f20102b4387eb8bd893664edcd60ca88e14464c1f7cc42"
+    },
+    {
+      "name": "0002-lift32-MMX-SSE-SSE2-through-one-lane-generic-emitter.patch",
+      "sha256": "b2e9b6bb344bb1234522e1c2ab697e180317f8dafd901262292d493b2219088e"
+    },
+    {
+      "name": "0003-recomp_types-RECOMP_STRICT_ICALL-routes-unresolved-I.patch",
+      "sha256": "73b18d0ad230481f4d8e98690151b43fcadc7bec6ac57e0ba17bc1c80bdb35b1"
+    },
+    {
+      "name": "0004-lift32-lahf-from-the-lazy-flag-state-fnstenv-fldenv-.patch",
+      "sha256": "f892f557cd7c3dfc71978f6e1ec68e1d7394cc24bbcc9a6f1fec077a1f3d563e"
+    },
+    {
+      "name": "0005-lift32-RECOMP_BACKEDGE-before-backward-branches-nati.patch",
+      "sha256": "30228540590cbfed015492a5dac99fb124567459e339538581de30f4e8a2e576"
+    },
+    {
+      "name": "0006-native32-post-call-hook-and-native32_add_name-for-AP.patch",
+      "sha256": "4a97a1e572a12bc56574f9eb89cee1438fadc7d311458121bc73af4a261b2089"
+    },
+    {
+      "name": "0007-native32-pre-call-hook-host-may-rewrite-guest-argume.patch",
+      "sha256": "b4035b5b8cf6d370249c5f3542f2bc97269bdb51dcfc10c0d9adf05e40dcac69"
+    },
+    {
+      "name": "0008-lift32-fnstsw-fnstenv-report-x87-TOP-native32-fair-F.patch",
+      "sha256": "a4a9c9ba636099a7cf9beac77ee7140fe5bc41f6fe6736df5cef92ce247286c9"
+    },
+    {
+      "name": "0009-recomp_types-explicit-sign-tests-for-signed-conditio.patch",
+      "sha256": "fad5a7c448043450299e80c580417413238d59bb4284dceb3abf1930b6505e41"
+    },
+    {
+      "name": "0010-recomp_types-RECOMP_NATIVE_RANGE-run-a-VA-range-of-l.patch",
+      "sha256": "bf18ee2d8da72c14999c7c5fce3a1950a7c3d64a0db4b47062b536505dcec6bc"
+    },
+    {
+      "name": "0011-native32-save-SSE-state-xmm-mxcsr-and-the-published-.patch",
+      "sha256": "a6c7a0dbe62a844148d7a1beccbfc1bbf87247fd039260f6f4a974e4ad6468e3"
+    },
+    {
+      "name": "0012-recomp_types-lift32-optional-non-volatile-guest-memo.patch",
+      "sha256": "3492b7867e643edf38d8699318c445ab6a023c5280963d87ff8083e8cd9f349a"
+    },
+    {
+      "name": "0013-lift32-recomp_types-RECOMP_HOOK-host-hooks-before-ch.patch",
+      "sha256": "9de219ae8ec42e910a6af12eea05659decfa142589ae5bd725dfb44b28c4fe15"
+    },
+    {
+      "name": "0014-recomp_types-RECOMP_X87_WINDOW-sliding-window-FPU-st.patch",
+      "sha256": "740560cd6d8eadd132ddc180c963388b92a4316040e2023b4c0ee4ee4c2db518"
+    }
+  ],
+  "pre_overlay_tree": "eb0a063ca15066f003c3d4be20a8ce0233c48896",
+  "pre_overlay_tree_expected": "eb0a063ca15066f003c3d4be20a8ce0233c48896",
+  "runtime_overlay": [
+    {
+      "path": "runtime/recomp32/crash_report.c",
+      "bytes": 3641,
+      "sha256": "773e27a362b28eb8ac34ec348250709be6e04746ba5fad9cabf928cba017cf8e"
+    },
+    {
+      "path": "runtime/recomp32/crash_report.h",
+      "bytes": 2027,
+      "sha256": "70359fe730cedc508b6eb7dc077012eb503167eece38f126be1bc7c8d8b12594"
+    },
+    {
+      "path": "runtime/recomp32/flags_selftest.c",
+      "bytes": 3391,
+      "sha256": "18223a9201bb50a982dbcab3e5c7d8d3388e104487690c6e96356f4ddde98290"
+    },
+    {
+      "path": "runtime/recomp32/image_loader.c",
+      "bytes": 4418,
+      "sha256": "8f4a4ecb1c6170236999882e34e1b29f543717ee0cf3dcd961cd8dc5de7fa0cd"
+    },
+    {
+      "path": "runtime/recomp32/image_loader.h",
+      "bytes": 1140,
+      "sha256": "3ac9477078b41417424a38e54116de0769089060040d432d6552295fe7339ccc"
+    },
+    {
+      "path": "runtime/recomp32/main.c",
+      "bytes": 9689,
+      "sha256": "b5760acfc2bf05b07e8fed36f2eccc186ee486bef69567dda4851e12b2e656bf"
+    },
+    {
+      "path": "runtime/recomp32/mmx_selftest.c",
+      "bytes": 4087,
+      "sha256": "c591f80e0c07a849acb1877f452db951b2df8a7b730447bde8bece9b5a3a474b"
+    },
+    {
+      "path": "runtime/recomp32/recomp_simd.h",
+      "bytes": 3587,
+      "sha256": "3b893409363bd897aab32947a35330c1aa8fc6f1531bbc9e445c6578e2e31726"
+    },
+    {
+      "path": "runtime/recomp32/recomp_trace.c",
+      "bytes": 13811,
+      "sha256": "03c368409f509cb31f483ae19572d6e6a03f52dbc79f47d29c543b8241fd2ecf"
+    },
+    {
+      "path": "runtime/recomp32/recomp_trace.h",
+      "bytes": 2683,
+      "sha256": "6730dab7810ed114928dbe9b7315c5725ac11df0fca26646edab852a73822d72"
+    },
+    {
+      "path": "runtime/recomp32/recomp_types.h",
+      "bytes": 54620,
+      "sha256": "2e1383dd4e67b0d192959ab20ecd48d281a71a9055fc96b11c37d491e1122d79"
+    }
+  ],
+  "sdk_header_hashes_verified": {
+    "recomp_types.h": "2e1383dd4e67b0d192959ab20ecd48d281a71a9055fc96b11c37d491e1122d79",
+    "recomp_simd.h": "3b893409363bd897aab32947a35330c1aa8fc6f1531bbc9e445c6578e2e31726"
+  },
+  "git_version": "git version 2.56.0",
+  "git_status_after_overlay": "M runtime/recomp32/recomp_simd.h\n M runtime/recomp32/recomp_types.h",
+  "license_files_retained": [
+    "LICENSE"
+  ],
+  "checks": {
+    "baseline_tree": true,
+    "fourteen_patches_applied": true,
+    "patched_tree": true,
+    "eleven_sdk_overlay_files": true,
+    "cmake_types_simd_hashes": true
+  },
+  "not_checked": [
+    "generator compilation",
+    "generator executable probes",
+    "game code generation",
+    "APK build",
+    "device gameplay"
+  ]
+}

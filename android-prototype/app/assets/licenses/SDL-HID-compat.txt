@@ -1,0 +1,2 @@
+SDL2 2.32.10 hidapi/android/hid.cpp, Copyright(C)2021ValveCorporation, zlib license.
+Unmodified original source compiled with SDL_HIDAPI_DISABLED to restore eight JNI entrypoints expected by the genuine SDL Java host. This does not implement raw USB/BLE HID access. Ordinary Android InputManager gamepad support remains in SDLControllerManager. Full original license is in the retained source and SDL2-zlib.txt.

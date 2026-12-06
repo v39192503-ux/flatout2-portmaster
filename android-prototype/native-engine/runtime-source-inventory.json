@@ -1,0 +1,701 @@
+{
+  "inputs": [
+    {
+      "bytes": 1066,
+      "path": "LICENSE",
+      "sha256": "ca10cb7bfc80ac3765cde176b7f1ef5bde28da8236e2e00a32921b2061f884da"
+    },
+    {
+      "bytes": 1754,
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "24db61e9fa21361d7aecb19d5b538faa92ae716dde43d28674d2e47dcf891fd6"
+    },
+    {
+      "bytes": 229117,
+      "path": "runtime/d3d9_gles/d3d9_gles.cpp",
+      "sha256": "3b9fe67d159011842f3ecf84e0dbbb2f85feadc5ecf60f26da752e554096943c"
+    },
+    {
+      "bytes": 2845,
+      "path": "runtime/d3d9_gles/d3d9_gles.h",
+      "sha256": "ba53deda82548acaea4b42b4d2654c3c8d433421e74919e67d8d2100a8171961"
+    },
+    {
+      "bytes": 24564,
+      "path": "runtime/d3d9_gles/d3d9_gles_device.h",
+      "sha256": "595354ac3510537435525912dbba7518cb8fe71ea47ce966be2bc25f40d9a0ee"
+    },
+    {
+      "bytes": 52830,
+      "path": "runtime/d3d9_gles/d3d9_gles_resources.h",
+      "sha256": "c214988029f992522cbe87338a78f0e098146c46113d79b898db1a7dc7638bab"
+    },
+    {
+      "bytes": 59554,
+      "path": "runtime/d3d9_gles/d3d9_gles_shaders.h",
+      "sha256": "535cc1e2dcd8ab34d187ff93ecfcaacb6fc097fb537190aed09eac28f08cc156"
+    },
+    {
+      "bytes": 3417,
+      "path": "runtime/d3d9_gles/d3d9_gles_state.h",
+      "sha256": "b64a066728c27e89fd4d5c2d4a0fe599351b8c03c24f153f770b8c2161980dfa"
+    },
+    {
+      "bytes": 17777,
+      "path": "runtime/d3d9_gles/gl_state_cache.h",
+      "sha256": "b8d283d43aef549a7d8cc1638245fcc19e29dc38f9b927da40871493395613b1"
+    },
+    {
+      "bytes": 3686,
+      "path": "runtime/d3d9_gles/vkbd.h",
+      "sha256": "2e81a89cf8b10aedf80759bb59f155c4030e4b503050eb0082dec8c895f811da"
+    },
+    {
+      "bytes": 57027,
+      "path": "runtime/d3d9_gles/vkbd_font.h",
+      "sha256": "c7e579222f6e0e3812b1cf7e0bf63bc762f22c26dec3a2f191e3eb034cc779b1"
+    },
+    {
+      "bytes": 579,
+      "path": "runtime/guest/android_resolution.h",
+      "sha256": "0e9379e0aeef9d7d20cb28e0a3fcbcae380b2b645e62efdce6d5bc20d314c837"
+    },
+    {
+      "bytes": 19915,
+      "path": "runtime/guest/arm64_guest.h",
+      "sha256": "7b12a7aea12a7d9430016181948f98607dd8d0b6b1d8da5bf69e91e56c0d303c"
+    },
+    {
+      "bytes": 42542,
+      "path": "runtime/guest/as2_imports.inc",
+      "sha256": "b109da6648d4c393bdf3a16ce3b46b574efca721dca34e24f974ec9fc4070064"
+    },
+    {
+      "bytes": 5566,
+      "path": "runtime/guest/audio_mixer.h",
+      "sha256": "831cb68f867f1c87e9cb900362042d3e8dc9a816d720548b64ea49531dd68969"
+    },
+    {
+      "bytes": 1226,
+      "path": "runtime/guest/audio_resampler.h",
+      "sha256": "bf1c28dbee5101037f2f5f12e4b46b4bc5dbb4278cadcf542cb73356684ffdfd"
+    },
+    {
+      "bytes": 36787,
+      "path": "runtime/guest/d3d9_bridge.cpp",
+      "sha256": "4ea86b21b69da0dd8721149c732828b77f52fe48caeb236fb54e580c28efce03"
+    },
+    {
+      "bytes": 1309,
+      "path": "runtime/guest/d3d9_bridge.h",
+      "sha256": "52468dd48a5771b6b37bd797c56654eecb99783eceeb3cc425b47c887dd08eb5"
+    },
+    {
+      "bytes": 19262,
+      "path": "runtime/guest/d3d9_device_methods.inc",
+      "sha256": "af7f8ebf0f794bcc64dedcd8fcde3799cfb369b30543e5d44d73b065ee9e08ab"
+    },
+    {
+      "bytes": 8931,
+      "path": "runtime/guest/d3d9_locks.inc",
+      "sha256": "a4cec5b5c0a733fa641f51f02e58f32a86fc4303474158b4bffd8ba801a40319"
+    },
+    {
+      "bytes": 85237,
+      "path": "runtime/guest/d3d9_render_thread.inc",
+      "sha256": "a722b5f08d098264a51c4a58dfc8cdc0ed6ab90790bedb8ab969dda5b308cb64"
+    },
+    {
+      "bytes": 13218,
+      "path": "runtime/guest/d3d9_resource_methods.inc",
+      "sha256": "f692a3b3123378c0ff25c205c3cc272a6746933e551bf1b3b296983aa641ce31"
+    },
+    {
+      "bytes": 2461,
+      "path": "runtime/guest/dxt_decode.h",
+      "sha256": "6f0edff3b630da4b5b18eb20818a81b736e8ec878e3ee4aff50ba2a283d3833e"
+    },
+    {
+      "bytes": 1291,
+      "path": "runtime/guest/dxt_shadow.h",
+      "sha256": "6795d32c9f9b5b61a9b8a916a2e8a5f2630fdf0f95829d36d59910ce6855b66a"
+    },
+    {
+      "bytes": 20987,
+      "path": "runtime/guest/fo2_imports.inc",
+      "sha256": "ab298f91b1d3404b9d8b6af28fb6e1712d14bf40c0ff61baaf595db40f0ed27c"
+    },
+    {
+      "bytes": 18728,
+      "path": "runtime/guest/fo2_msvcrt.inc",
+      "sha256": "25ea4b432764c5192b737b7e12510c42669d3025372600d6e97a7ac2777fd759"
+    },
+    {
+      "bytes": 663,
+      "path": "runtime/guest/frame_pacer.h",
+      "sha256": "4459a32aaca10445e4d099057a6b7e6a8c3aa3b57ba073f83b98c8f46306d237"
+    },
+    {
+      "bytes": 1780,
+      "path": "runtime/guest/game_data.h",
+      "sha256": "2754e328fe4d017e0ef1662b727588ad919697130f602ed3fa92aba9b649e020"
+    },
+    {
+      "bytes": 7133,
+      "path": "runtime/guest/gamepad_input.h",
+      "sha256": "1652ecd1e7694891b6a9dfd40d5b8d03a794fdad5edefd46229403cbdbb246a5"
+    },
+    {
+      "bytes": 32285,
+      "path": "runtime/guest/guest_audio.inc",
+      "sha256": "aa61d87f282ba5c28675cbf4646950286e364c0a5bfdf09b181e15dbf907c0b1"
+    },
+    {
+      "bytes": 1694,
+      "path": "runtime/guest/guest_boot_worker.h",
+      "sha256": "9ea14f0586d05bd63a939869d78e8a8b564950400369009d7e0e2043e2fc76dc"
+    },
+    {
+      "bytes": 49444,
+      "path": "runtime/guest/guest_case_table.h",
+      "sha256": "6b840a4a3f60545f51249ee283b3c425b83cc05c0ced8d6f480914179d8dc734"
+    },
+    {
+      "bytes": 6953,
+      "path": "runtime/guest/guest_charset.inc",
+      "sha256": "d5697da3a821a30e847bc751e2d804bb1c0e0e89a9cdf17260d885063fcd669c"
+    },
+    {
+      "bytes": 50338,
+      "path": "runtime/guest/guest_ctype_table.h",
+      "sha256": "d637f5236ed515fbd8f253e366fb8bc53acd6028bda80937f9513aa4b292f8fc"
+    },
+    {
+      "bytes": 18124,
+      "path": "runtime/guest/guest_files.inc",
+      "sha256": "c1c9b546ba9419d3d8aa287f65fa1db18b82962d59874dd19dcdfe83ebd94cf9"
+    },
+    {
+      "bytes": 2990,
+      "path": "runtime/guest/guest_format.inc",
+      "sha256": "a715d81a6ea68e3efde4c2eea582bf8272fef2840e3832ff7495e5a579aaa8a1"
+    },
+    {
+      "bytes": 7233,
+      "path": "runtime/guest/guest_heap.h",
+      "sha256": "9312fbeb57672fb4763331480933359edb5fe33e71289df137245011df75e4aa"
+    },
+    {
+      "bytes": 43250,
+      "path": "runtime/guest/guest_input.inc",
+      "sha256": "4b542c0223f8d315dde131b61e5e5f278593279c19c75c83d117a7238571e45c"
+    },
+    {
+      "bytes": 37257,
+      "path": "runtime/guest/guest_kernel.inc",
+      "sha256": "442dcfad4a24ab7a7f521ebde49d238ded4ed57ad15ca4f45349c8c3cfdff2d2"
+    },
+    {
+      "bytes": 7206,
+      "path": "runtime/guest/guest_memory.h",
+      "sha256": "274ea984983de6f97b803bd5280421b1453861fb6cdf90c7222e13139bb483d6"
+    },
+    {
+      "bytes": 8674,
+      "path": "runtime/guest/guest_modules.inc",
+      "sha256": "f532e7509edb49a886cbbf3b4a702b0d15a3375119abc45ca6789db957248f05"
+    },
+    {
+      "bytes": 37418,
+      "path": "runtime/guest/guest_network.inc",
+      "sha256": "5917a249e7eaff4164cd39511382b6c376ee40d7bb252185c1f8a39e533cddd8"
+    },
+    {
+      "bytes": 3699,
+      "path": "runtime/guest/guest_resources.inc",
+      "sha256": "c01fce52f3cefb187686ed5054bf013d5bf2a2417c4cf67f37835e718c29bab9"
+    },
+    {
+      "bytes": 100775,
+      "path": "runtime/guest/guest_runtime.cpp",
+      "sha256": "79d8516f06b7a94a2e6106f70929aac9c62e9869c36098abd7184715f9b05fba"
+    },
+    {
+      "bytes": 2158,
+      "path": "runtime/guest/guest_runtime.h",
+      "sha256": "a55ac589c160f466ae2bd9831e19a956ae344602d570d35a7961362932b5f6fb"
+    },
+    {
+      "bytes": 17986,
+      "path": "runtime/guest/guest_threads.inc",
+      "sha256": "a7996d1c2f97d311722eaa051c8439a2520b43f16d2811aa5aef8c0f7bfc243e"
+    },
+    {
+      "bytes": 16265,
+      "path": "runtime/guest/guest_window.inc",
+      "sha256": "b85eb5a74d02b204495889f46634f9e5a693c12b3a487d798ff9400ce913b442"
+    },
+    {
+      "bytes": 527,
+      "path": "runtime/guest/runtime_log.h",
+      "sha256": "407ab3a6b542cff5ad3cfdc1b552d2f9eb4345bc259608b206fb5690b5e7977c"
+    },
+    {
+      "bytes": 2004,
+      "path": "runtime/guest/vertex_formats.h",
+      "sha256": "068792711f09aafff6a7bb2eabb802af02b47391bf55665b09771cdc5f4f7206"
+    },
+    {
+      "bytes": 6766,
+      "path": "runtime/host/as2_controls.h",
+      "sha256": "9bfcc10ae6a9c876d441dd54b2fdb47b7eee073d68a95bcbc08703b0ef8722ba"
+    },
+    {
+      "bytes": 46439,
+      "path": "runtime/host/main.cpp",
+      "sha256": "c6bbaa889bd72f9d4472faa2ea8e44ecc4eebd7778dbbc557eeeb4873f59b5b0"
+    },
+    {
+      "bytes": 10014,
+      "path": "runtime/host/sdl_gamepad.h",
+      "sha256": "6df2200ed7011a8db4844c1ce26af246f7957654c193d4c3a59a63606f7eb787"
+    },
+    {
+      "bytes": 14083,
+      "path": "runtime/native/as2_native.c",
+      "sha256": "44bf6b351e995e517263c7f964c1d6b4a9ad3885ac1ef1987d32c1805e2561ac"
+    },
+    {
+      "bytes": 10104,
+      "path": "runtime/native/fo2_video.c",
+      "sha256": "5e5966bd515b392bd3f3e247da1057be0ce3968d8232cdd0eb0336a9325d4ef5"
+    },
+    {
+      "bytes": 579,
+      "path": "runtime/native/nfs_exe_addr.h",
+      "sha256": "2daddaa1c2e003d144f03ddbc6c9023ceaf0576a9919e5ebf8fa33a59224434a"
+    },
+    {
+      "bytes": 997,
+      "path": "runtime/native/nfs_log.h",
+      "sha256": "8103f8811ea318c6a30db105af26e9ff0e8cdc6f47d23cfdd343b900dc1bd48b"
+    },
+    {
+      "bytes": 1294,
+      "path": "runtime/native/nfs_runtime.h",
+      "sha256": "b6fc30211591aa2c4d70911fcfa224c6073d39a69df97204782ba9fa39f35942"
+    },
+    {
+      "bytes": 1026,
+      "path": "runtime/native/nfs_widescreen.h",
+      "sha256": "1fb8ad8741edfd685662549634f54526a2e07fd2cda0a02913c9051f029b30ba"
+    },
+    {
+      "bytes": 9101,
+      "path": "runtime/native/vorbis_lookup_data.h",
+      "sha256": "23909e39dd8b5da5d04bb1629f6283c9f5d5c31ebf9c95b61ebc73f053309b58"
+    },
+    {
+      "bytes": 96719,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d.h",
+      "sha256": "257d132d19f6342a3de68aa2432f8623d46500bdeba8aa91f19f63a67d5f1732"
+    },
+    {
+      "bytes": 221481,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d10.h",
+      "sha256": "dbf132e3c2af75fbd7fbcac1a9c9daa77f40541e92e1525c2cace5cad81de641"
+    },
+    {
+      "bytes": 70922,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d10_1.h",
+      "sha256": "3808b7b3f9bdd482da71640cfe4dd2813dade4b9e16f90af6f38e3a516c66211"
+    },
+    {
+      "bytes": 2623,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d10_1shader.h",
+      "sha256": "f3aa1f0e8fae827429ee8b63b8e70874009e824cab44e90d72108a19cebf0b55"
+    },
+    {
+      "bytes": 49751,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d10effect.h",
+      "sha256": "e90f6cecebb7ff47543bd3312cd34069a979b643db1a39261ae25f561e919ba5"
+    },
+    {
+      "bytes": 1690,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d10misc.h",
+      "sha256": "b10c48c34b1b1f3ea1693c4fed5dd923490b451bc1492171c6537ef935a69384"
+    },
+    {
+      "bytes": 54607,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d10sdklayers.h",
+      "sha256": "48435f76a70fcc9195f934ec4262dd7e7355f765f406436c25c4a5c1d9801e4d"
+    },
+    {
+      "bytes": 8779,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d10shader.h",
+      "sha256": "57b8f0c6f02d0d97b72ffbe8f588c16b1b5c6db7e42d102f88965a20ca966d9e"
+    },
+    {
+      "bytes": 466195,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d11.h",
+      "sha256": "9d599f3f98eabd11d3a2f4fc004c0b82c621e17522a41f00e04b330747f9ba40"
+    },
+    {
+      "bytes": 229209,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d11_1.h",
+      "sha256": "699ea941ae02aa22b3829f8c7bd8fb70f47d441ebb87fe50caa0f4b5a2887050"
+    },
+    {
+      "bytes": 127950,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d11_2.h",
+      "sha256": "f372112bfe86d0bfdebdc886d46ea00d6fa98fd81330653475b245aab8e33271"
+    },
+    {
+      "bytes": 277661,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d11_3.h",
+      "sha256": "00e7b9d843cfc69bc276124b8dd8ff516f40a09f11d849a397ed285a4dbf44bc"
+    },
+    {
+      "bytes": 147777,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d11_4.h",
+      "sha256": "106aa27cb53e4e4b03dd4644683fb173ceaa4cb4db44b4dccf8a5f3afaf0367d"
+    },
+    {
+      "bytes": 105742,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d11sdklayers.h",
+      "sha256": "d1d38215abf525ee23143eb157e4420ae85783e2039527e897df4c02c9817ae0"
+    },
+    {
+      "bytes": 10212,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d11shader.h",
+      "sha256": "1ada21e28908f6d95e41a176261f6028819510a46d5659e08ba99e8c95750c0e"
+    },
+    {
+      "bytes": 78476,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d8.h",
+      "sha256": "430ef065b793391f00e787c2e56c60948100c023fd2324fca7fe7b46e4e52981"
+    },
+    {
+      "bytes": 12765,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d8caps.h",
+      "sha256": "accf384f302c6b52b366e63d2327ae66dd44f52f24b1b93cfe714515e6fba6a2"
+    },
+    {
+      "bytes": 39286,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d8types.h",
+      "sha256": "2f9cf8fa0c25bb767e660cb5d46e91aa5876dcb7d7620fd5db40744a1ef190d5"
+    },
+    {
+      "bytes": 161598,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d9.h",
+      "sha256": "16c7ff6d9cbb6ffbf3529fbe9a7745d6995c6b77fbeb0278c229c594d8774502"
+    },
+    {
+      "bytes": 21050,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d9caps.h",
+      "sha256": "0c8dc96d539e575b4a28f2b8d20f4a89dc9e74536a7501bb0d48a367ba45676f"
+    },
+    {
+      "bytes": 53453,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3d9types.h",
+      "sha256": "7b2294d91d2e0099498db1562dbd507b9d3e5da4141d93552611530250389eb0"
+    },
+    {
+      "bytes": 17562,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3dcaps.h",
+      "sha256": "b680ddd4bbc0345157ec0da7ce69a7bc8ae4e19fecf2952e045b4a723e40ee6e"
+    },
+    {
+      "bytes": 29562,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3dcommon.h",
+      "sha256": "b56f67e1acf32eb8e798fef4f4835ebe651ebcbd63a0764fe5573d385fcc981c"
+    },
+    {
+      "bytes": 7771,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3dcompiler.h",
+      "sha256": "65e92793c5d43895e8ec2949fd7c8b4a0d1e61a2f3026a924e68857c07561f9a"
+    },
+    {
+      "bytes": 17883,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3dhal.h",
+      "sha256": "3109254adf14db10c56ceb75fe9cd6d47e385334546db8937383d87e37f95195"
+    },
+    {
+      "bytes": 39028,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3drm.h",
+      "sha256": "8b2088599e53253b9d0be3252004d90e97a085e0bfd9affe820e8bb755242890"
+    },
+    {
+      "bytes": 15421,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3drmdef.h",
+      "sha256": "4f2213e5f37d49ad339df9b7a6fb800e305983d71f00050fe74b862b30274a22"
+    },
+    {
+      "bytes": 326925,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3drmobj.h",
+      "sha256": "490f355d6e46f9cd72e7153d417ef0e4e922f952faf7022f2384e98358c9813c"
+    },
+    {
+      "bytes": 41422,
+      "path": "runtime/sdk/include/dxvk/native/directx/d3dtypes.h",
+      "sha256": "557381d6f2d5a9b841f05a862d57b9395f8f1bca257e8ffa262c0cf402fefd97"
+    },
+    {
+      "bytes": 98719,
+      "path": "runtime/sdk/include/dxvk/native/directx/dxgi.h",
+      "sha256": "a77af01ccaa40794c05e5ba4f2561f8f2de313cd67e945a14ecfe1fd8ab73c3c"
+    },
+    {
+      "bytes": 89614,
+      "path": "runtime/sdk/include/dxvk/native/directx/dxgi1_2.h",
+      "sha256": "d0d7e0799e3dd3812279f3ea3d61e656c8afa9bd694a56da85a3c6a0df45ead4"
+    },
+    {
+      "bytes": 82385,
+      "path": "runtime/sdk/include/dxvk/native/directx/dxgi1_3.h",
+      "sha256": "c7a7bc0b8b5ef8f4aa8eb3afc5bb85f7fdd87549c0a6f8f540b74cd3e4c393b1"
+    },
+    {
+      "bytes": 59125,
+      "path": "runtime/sdk/include/dxvk/native/directx/dxgi1_4.h",
+      "sha256": "ba4bd238364b7b4a63f59d0cde96855acc6630cef8dcaf5ba555d2904482ea95"
+    },
+    {
+      "bytes": 61423,
+      "path": "runtime/sdk/include/dxvk/native/directx/dxgi1_5.h",
+      "sha256": "21fecc95b82938e51cce29db81fd482ce9dadfe77215f4101780ec3f5814b9e3"
+    },
+    {
+      "bytes": 60793,
+      "path": "runtime/sdk/include/dxvk/native/directx/dxgi1_6.h",
+      "sha256": "945c9fb29c573a4f330cc57aa2d5841d761f90ae07b341421de235cc56b8ba15"
+    },
+    {
+      "bytes": 2138,
+      "path": "runtime/sdk/include/dxvk/native/directx/dxgicommon.h",
+      "sha256": "051251d8e0a62434fe00fdb2dc32b6809927ec2aa3001ba0b65d5fc8ff64d254"
+    },
+    {
+      "bytes": 3847,
+      "path": "runtime/sdk/include/dxvk/native/directx/dxgidebug.h",
+      "sha256": "944d09fdb55748817c2efb590ed2f48eae4c025c0bd131e07bfaf0bb6e11a3fb"
+    },
+    {
+      "bytes": 5098,
+      "path": "runtime/sdk/include/dxvk/native/directx/dxgiformat.h",
+      "sha256": "69958f34f46d3d05572deaf840b187fb0987ad6f4308321723903111bf957eb5"
+    },
+    {
+      "bytes": 2281,
+      "path": "runtime/sdk/include/dxvk/native/directx/dxgitype.h",
+      "sha256": "dc69a0690da9a11dbe09c20796434e12d9b22d57f684b4379001ced8b06a95d4"
+    },
+    {
+      "bytes": 28,
+      "path": "runtime/sdk/include/dxvk/native/windows/oaidl.h",
+      "sha256": "ef45de3eecebaf0b478215fa7cc79739eace8a46837b6098bf0c43202c0d9958"
+    },
+    {
+      "bytes": 28,
+      "path": "runtime/sdk/include/dxvk/native/windows/objbase.h",
+      "sha256": "ef45de3eecebaf0b478215fa7cc79739eace8a46837b6098bf0c43202c0d9958"
+    },
+    {
+      "bytes": 28,
+      "path": "runtime/sdk/include/dxvk/native/windows/ocidl.h",
+      "sha256": "ef45de3eecebaf0b478215fa7cc79739eace8a46837b6098bf0c43202c0d9958"
+    },
+    {
+      "bytes": 28,
+      "path": "runtime/sdk/include/dxvk/native/windows/ole2.h",
+      "sha256": "ef45de3eecebaf0b478215fa7cc79739eace8a46837b6098bf0c43202c0d9958"
+    },
+    {
+      "bytes": 285,
+      "path": "runtime/sdk/include/dxvk/native/windows/poppack.h",
+      "sha256": "d95242fc4eae4a97d0aa61c4d81446175e22e1d7b51977455fc29dcc19ffda05"
+    },
+    {
+      "bytes": 288,
+      "path": "runtime/sdk/include/dxvk/native/windows/pshpack4.h",
+      "sha256": "4c80237311c618ac06973beed050d8ad7eafb57e82687d7a2930298d1d1a6a16"
+    },
+    {
+      "bytes": 28,
+      "path": "runtime/sdk/include/dxvk/native/windows/rpc.h",
+      "sha256": "ef45de3eecebaf0b478215fa7cc79739eace8a46837b6098bf0c43202c0d9958"
+    },
+    {
+      "bytes": 28,
+      "path": "runtime/sdk/include/dxvk/native/windows/rpcndr.h",
+      "sha256": "ef45de3eecebaf0b478215fa7cc79739eace8a46837b6098bf0c43202c0d9958"
+    },
+    {
+      "bytes": 1132,
+      "path": "runtime/sdk/include/dxvk/native/windows/unknwn.h",
+      "sha256": "5d8644d3469f518afa520c6be049cc71a8e3ba668ba9f2744b22f575160ab6f9"
+    },
+    {
+      "bytes": 59,
+      "path": "runtime/sdk/include/dxvk/native/windows/windows.h",
+      "sha256": "781a9bc862b2a577bdc6a4c97afe77b41743e6610098649143ffc0af0b160586"
+    },
+    {
+      "bytes": 8702,
+      "path": "runtime/sdk/include/dxvk/native/windows/windows_base.h",
+      "sha256": "c3ec0890d74854d4db30c59132033e9e7835f086968ed1629519e29852c06b82"
+    },
+    {
+      "bytes": 632,
+      "path": "runtime/sdk/include/dxvk/native/wsi/native_sdl2.h",
+      "sha256": "84c37ca16febc89c491b93e98147cbeef7fa3c3c8ecd4efd49349ef24a976095"
+    },
+    {
+      "bytes": 162,
+      "path": "runtime/sdk/include/dxvk/native/wsi/native_wsi.h",
+      "sha256": "cfee65d80a7a8bb0ed5665094b806a89a21c77aa3bd76dee3efc9414c912edde"
+    },
+    {
+      "bytes": 4127,
+      "path": "runtime/sdk/include/dxvk/spirv/GLSL.std.450.h",
+      "sha256": "20f32378793c5f416bc0704f44345c2a14c99cba3f411e3beaf1bcea372d58ba"
+    },
+    {
+      "bytes": 2827,
+      "path": "runtime/sdk/include/dxvk/vulkan/vk_platform.h",
+      "sha256": "dfca6a95c7b511fdcf731d09c30fc145ef1801bef53799f4bcfdbe00a936cd48"
+    },
+    {
+      "bytes": 1477,
+      "path": "runtime/sdk/include/dxvk/vulkan/vulkan.h",
+      "sha256": "d8432ffbc254efe46ddf12fa9ccd42f89f8cb9a95be2b3bb9c052f0ca2271678"
+    },
+    {
+      "bytes": 4205,
+      "path": "runtime/sdk/include/dxvk/vulkan/vulkan_android.h",
+      "sha256": "158b47171d7e48c82e4484f74cf142e0488f7f6dc66247280b758ec6dcda8307"
+    },
+    {
+      "bytes": 640487,
+      "path": "runtime/sdk/include/dxvk/vulkan/vulkan_core.h",
+      "sha256": "1c688d7628c679816277e2186e7832c2d6e3eace0de20ff5e1c46ae88473cc83"
+    },
+    {
+      "bytes": 3979,
+      "path": "runtime/sdk/include/dxvk/vulkan/vulkan_native.h",
+      "sha256": "0d75faee2654e9aeea7bf2bcda0ce012bc15dfffc1d358db8d52ae90620ce662"
+    },
+    {
+      "bytes": 13477,
+      "path": "runtime/sdk/include/dxvk/vulkan/vulkan_win32.h",
+      "sha256": "428652600e7245708ead75bfadf2d9ff4f6c1da8e063479ad33d3d09230e699d"
+    },
+    {
+      "bytes": 1784,
+      "path": "runtime/sdk/include/dxvk/vulkan/vulkan_xlib.h",
+      "sha256": "d95e8829be236202890a6a8277f8bb35a9b22ad680f8393e8006ea6b168e0a67"
+    },
+    {
+      "bytes": 2713,
+      "path": "runtime/sdk/include/win32hle/pe_format.h",
+      "sha256": "2b387b6af548aa935544bd7bad74d5c6480054e491d96a818809ddd4078d224f"
+    },
+    {
+      "bytes": 466,
+      "path": "third_party/mojoshader/AGENTS.md",
+      "sha256": "5fdf6f21a22257480f45a19a20771d913b0765e3479d71e3732d9c9af75deb33"
+    },
+    {
+      "bytes": 466,
+      "path": "third_party/mojoshader/CLAUDE.md",
+      "sha256": "5fdf6f21a22257480f45a19a20771d913b0765e3479d71e3732d9c9af75deb33"
+    },
+    {
+      "bytes": 72949,
+      "path": "third_party/mojoshader/GL/gl.h",
+      "sha256": "b8dc4c7b9b8e4d6949b1aa734badd36a3c0edc799b36f0b49bb78881708fa64d"
+    },
+    {
+      "bytes": 656649,
+      "path": "third_party/mojoshader/GL/glext.h",
+      "sha256": "75c22af3e38c4657b871afb9d553b473d86406eea5c2feccf4dd0e2619eb4b08"
+    },
+    {
+      "bytes": 886,
+      "path": "third_party/mojoshader/LICENSE.txt",
+      "sha256": "a783cf2a552bacda09ff62961a1aa6c947cd26d4c6657446873c8e9d04303b85"
+    },
+    {
+      "bytes": 141231,
+      "path": "third_party/mojoshader/mojoshader.c",
+      "sha256": "c9460322e05cbd1b42867b42c270a365b71f4ccdbccf1f18504824a2b0c63596"
+    },
+    {
+      "bytes": 122274,
+      "path": "third_party/mojoshader/mojoshader.h",
+      "sha256": "35c9b65e6b36dc8cc2749ce90aab1c1ef51c150f3f06692dbf97fadad8fcc022"
+    },
+    {
+      "bytes": 32113,
+      "path": "third_party/mojoshader/mojoshader_common.c",
+      "sha256": "e82a55370b6e7f165aec5b9ba187475b2b3824e5230caf874c8c123f525bdd15"
+    },
+    {
+      "bytes": 25378,
+      "path": "third_party/mojoshader/mojoshader_internal.h",
+      "sha256": "c3ed809ab377fcc530c262e22100b8c3e9d40cbd6b48a2b6544d0746c62be878"
+    },
+    {
+      "bytes": 149,
+      "path": "third_party/mojoshader/mojoshader_version.h",
+      "sha256": "c94365833f63f51786fb1142922a2209c3bcc663c616967a4755d3cffd5a6968"
+    },
+    {
+      "bytes": 12026,
+      "path": "third_party/mojoshader/profiles/mojoshader_profile.h",
+      "sha256": "0694d036ad82dbf3ec5525c9cc71b0c81d9cf58b75b0037a67de7cd74030fad6"
+    },
+    {
+      "bytes": 14170,
+      "path": "third_party/mojoshader/profiles/mojoshader_profile_common.c",
+      "sha256": "0f079f84e706c52c93197253a7416d6927e52acafc8d0262afc3c1b9e9d6b85a"
+    },
+    {
+      "bytes": 93928,
+      "path": "third_party/mojoshader/profiles/mojoshader_profile_glsl.c",
+      "sha256": "d9b3c4472f5c6256b3d4707e0e8535e51ef57dcd70d9bf14db0edb866a0e4e84"
+    },
+    {
+      "bytes": 7940,
+      "path": "third_party/mojoshader/profiles/mojoshader_profile_spirv.h",
+      "sha256": "b293b969e8a1e5314e9d9b9747d46e6a10f6cec1122509ef2fbcaeb155985207"
+    },
+    {
+      "bytes": 4127,
+      "path": "third_party/mojoshader/spirv/GLSL.std.450.h",
+      "sha256": "3f344a0f9138bee885065c584b857471e65aa5f85f9c40496f20b43128a8534f"
+    },
+    {
+      "bytes": 28399,
+      "path": "third_party/mojoshader/spirv/spirv.h",
+      "sha256": "ed0b4b06daf6fd0645471d8e24c518033dd16b921fa0de19305964ed149281e0"
+    },
+    {
+      "bytes": 53868,
+      "path": "third_party/mojoshader/spirv/spirv_cross_c.h",
+      "sha256": "f2145f5b4bb5191cd63ceb9ea2502e2ab401a32c28f68d52e9ca1d229e748fba"
+    },
+    {
+      "bytes": 199192,
+      "path": "third_party/stb/stb_truetype.h",
+      "sha256": "ecd30b05e0dd4fea3a13c26810dd9e1992dc379049482c393d5a19e6b5090aab"
+    }
+  ],
+  "port_commit": "309425a70954afb27c2fb39958369b51b924bfbe",
+  "translation_units": [
+    "runtime/guest/guest_runtime.cpp",
+    "runtime/guest/d3d9_bridge.cpp",
+    "runtime/native/as2_native.c",
+    "runtime/native/fo2_video.c"
+  ]
+}

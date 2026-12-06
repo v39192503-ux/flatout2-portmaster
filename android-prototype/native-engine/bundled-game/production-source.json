@@ -1,0 +1,6 @@
+{
+  "path": "android-prototype/app/src/flatout/com/BundledGame.java",
+  "sha256": "da8b48acce620f9a2871bcdec349d7dc2600336cbefbd9ffe7ebedc4dc812ae2",
+  "production_identity_source": "Unchanged app/src/flatout/com/GameData.java",
+  "synthetic_test_identity": "10-byte fixture only; does not replace production checks"
+}

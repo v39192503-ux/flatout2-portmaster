@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/data/user/0/io.hezeai.devkitjobs.preview/cache/flatout2-local-toolchain-20261115/bin/clang",
+    "--target=aarch64-linux-android29",
+    "--sysroot=/storage/emulated/0/FlatOut 2/android-prototype/local-toolchain/ndk29-target/sysroot",
+    "-resource-dir=/data/user/0/io.hezeai.devkitjobs.preview/cache/flatout2-local-toolchain-20261115/runtime/clang",
+    "--ld-path=/data/user/0/io.hezeai.devkitjobs.preview/cache/flatout2-local-toolchain-20261115/bin/ld.lld",
+    "-L/data/user/0/io.hezeai.devkitjobs.preview/cache/flatout2-local-toolchain-20261115/runtime/sysroot/usr/lib",
+    "--driver-mode=g++",
+    "-std=c++17",
+    "/storage/emulated/0/FlatOut 2/android-prototype/native-engine/persistent-buffer/probe.cpp",
+    "-shared",
+    "-fPIC",
+    "-stdlib=libc++",
+    "-Wl,-z,defs",
+    "-o",
+    "/storage/emulated/0/FlatOut 2/android-prototype/native-engine/persistent-buffer/probe.so",
+    "-lGLESv3",
+    "-lEGL",
+    "-O2"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": ""
+}

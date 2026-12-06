@@ -1,0 +1,526 @@
+{
+  "entries": [
+    {
+      "declaration_or_definition": "extern \"C\" void __gcov_dump(void) __attribute__((weak));  // libgcov, -fprofile-generate builds only",
+      "line": 5,
+      "source": "runtime/host/main.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" int __llvm_profile_write_file(void) __attribute__((weak));  // clang profile runtime (pgo_clang_vm.sh gen)",
+      "line": 6,
+      "source": "runtime/host/main.cpp"
+    },
+    {
+      "declaration_or_definition": "extern uint32_t g_nfsScreenRotation;  // d3d9_gles.cpp",
+      "line": 34,
+      "source": "runtime/host/main.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" {",
+      "line": 59,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern uint32_t g_cpuid_edx1;   // the lifted code's CPUID leaf 1 EDX (recomp_types.h; guest_kernel.inc, cpuidMaskInit)",
+      "line": 90,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void nfsWaitAdd(int kind,uint64_t ns);",
+      "line": 160,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" bool nfsIsGameThread();",
+      "line": 161,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void nfsCsWait(uint32_t address,uint64_t ns);",
+      "line": 162,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" int nfs_fx_cap_depth = 0;",
+      "line": 164,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void nfs_fx_capture(uint32_t, const uint32_t*, uint32_t, int) {}",
+      "line": 165,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" int nfs_fx_cap_depth;",
+      "line": 482,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void nfs_fx_capture(uint32_t token,const uint32_t* args,uint32_t count,int deferred);",
+      "line": 483,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" const char nfs_exe_lifted_from[] __attribute__((weak));   // recomp_variant.c",
+      "line": 710,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" __attribute__((used)) const char nfs_exe_built_for[] = NFS_EXE_BUILT_FOR;",
+      "line": 712,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" uint64_t nfsQpcNow(){return qpcRead();}",
+      "line": 998,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" const recomp_dispatch_entry_t d3dx_recomp_dispatch_table[];",
+      "line": 1001,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" const uint32_t d3dx_recomp_dispatch_count;",
+      "line": 1002,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" recomp_func_t recomp_lookup(uint32_t va) {",
+      "line": 1037,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" recomp_func_t recomp_lookup_manual(uint32_t va) {",
+      "line": 1062,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void nfsReportFreeLockedCalls(unsigned frames){",
+      "line": 1095,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" recomp_func_t recomp_lookup_import(uint32_t va) {",
+      "line": 1107,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void recomp_unresolved(const char* kind,uint32_t va,uint32_t from) {",
+      "line": 1143,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void recomp_unimpl(uint32_t va,const char* what) {",
+      "line": 1162,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void recomp_dump_trace(const char*) {}",
+      "line": 1165,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" int nfs_android_resolution(){",
+      "line": 1182,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" int nfsGuestDriving(){return inputDrivingMode.load()?1:0;}",
+      "line": 1341,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void nfsGuestFramePresented(){guestFramePresented();}",
+      "line": 1342,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" uint32_t g_cpuid_edx1;",
+      "line": 1345,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" int fo2_video_available(void);      // native/fo2_video.c",
+      "line": 1352,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void fo2_video_close(uint32_t player);",
+      "line": 1353,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" { uint32_t g_recomp_skip_function=0; } // a skippable function returns at once after its hook (config/skippable.txt)",
+      "line": 1355,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void recomp_hook(uint32_t va){",
+      "line": 1384,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" const uint32_t* guestCursorImage(int* width,int* height,int* hotX,int* hotY,float* x,float* y){",
+      "line": 1497,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" int as2CursorIsCrosshair(){return guestCursorIsCrosshair()?1:0;}   // for the D3D9 layer's overlay",
+      "line": 1510,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" bool nfsParallelGuest(){return parallelGuest;}",
+      "line": 1540,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" uint32_t getD3D9PresentCount();",
+      "line": 1547,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" int nfsD3dReplay(uint32_t token,const uint32_t* args){",
+      "line": 1568,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" int nfsD3dShortcutsEnabled();",
+      "line": 1576,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" int nfsD3dDeviceCallShortcut(uint32_t method,const uint32_t* args,uint32_t* count);",
+      "line": 1577,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" int nfsD3dReferenceShortcut(uint32_t kind,uint32_t method,const uint32_t* args,uint32_t* result);",
+      "line": 1589,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" recomp_func_t recomp_lookup_cacheable(uint32_t va){",
+      "line": 1609,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" recomp_func_t recomp_lookup_cacheable(uint32_t){return nullptr;}",
+      "line": 1622,
+      "source": "runtime/guest/guest_runtime.cpp"
+    },
+    {
+      "declaration_or_definition": "std::string connectGuestRuntime(const char* executable);",
+      "line": 6,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void requestGuestRuntimeStop();",
+      "line": 7,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void quiesceGuestFilesForExit(int timeoutMs);  // flush saves before quitting (see guest_runtime.cpp)",
+      "line": 8,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void setGuestPaused(bool paused);",
+      "line": 9,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void setGuestDisplaySize(unsigned width,unsigned height);",
+      "line": 10,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void setGuestKey(unsigned scan,bool down);",
+      "line": 11,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void clearGuestInput();",
+      "line": 12,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "bool guestDrivingControls();",
+      "line": 13,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "bool fo2InRace();   // FlatOut 2's physics stepped in the last 300 ms (config/hooks.txt 0x56C850)",
+      "line": 14,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void setGuestPad(const float axes[6],uint32_t buttons,int hatX,int hatY);",
+      "line": 17,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void setGuestPadConnected(bool connected);",
+      "line": 18,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "bool guestGamepadInUse();",
+      "line": 20,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void setGuestWidescreen(bool enabled);",
+      "line": 22,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void setGuestOnlineServer(const std::string& host);",
+      "line": 23,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void setGuestPointer(float x,float y,int phase);",
+      "line": 25,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void setGuestRightButton(bool down);",
+      "line": 27,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void turnGuestWheel(int notches);",
+      "line": 29,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void getGuestPointer(float& x,float& y);",
+      "line": 31,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "bool guestCursorIsCrosshair();",
+      "line": 33,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void typeGuestText(const std::vector<uint32_t>& characters);",
+      "line": 35,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void setGuestLanguage(const char* language);",
+      "line": 36,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void setGuestResolution(unsigned width,unsigned height);",
+      "line": 37,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "void setGuestFrameLimit(unsigned framesPerSecond);",
+      "line": 38,
+      "source": "runtime/guest/guest_runtime.h"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" IDirect3D9* Direct3DCreate9(UINT sdk);",
+      "line": 23,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void dxvkAndroidSetWindow(ANativeWindow* window);",
+      "line": 24,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" HWND dxvkAndroidGetWindowHandle();",
+      "line": 25,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void dxvkAndroidSetRenderSize(uint32_t width,uint32_t height);",
+      "line": 26,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" IDirect3D9* Direct3DCreate9_GLES(UINT sdk);",
+      "line": 29,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void glesAndroidSetWindow(void* window);",
+      "line": 30,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" HWND glesAndroidGetWindowHandle();",
+      "line": 31,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void glesAndroidSetRenderSize(uint32_t width,uint32_t height);",
+      "line": 32,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" uint32_t glesGetD3D9PresentCount();",
+      "line": 33,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" ANativeWindow* dxvkCreateTestWindow();",
+      "line": 52,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void dxvkDestroyTestWindow(ANativeWindow* window);",
+      "line": 53,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern thread_local bool g_glesDeferBufferGL;  // ports/r36s/d3d9_gles: buffers created off the render thread",
+      "line": 56,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern thread_local bool g_glesDeferTextureGL; // ports/r36s/d3d9_gles: 2D textures created off the render thread",
+      "line": 57,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" uint32_t nfsD3dTextureChurn(){return textureChurn.load(std::memory_order_acquire);}",
+      "line": 151,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" uint32_t nfsD3dObjectSerial(uint32_t handle){",
+      "line": 153,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" uint32_t getD3D9PresentCount();   // d3d9_gles.cpp",
+      "line": 305,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" uint32_t getD3D9PresentCount() {",
+      "line": 307,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void nfsGuestFramePresented();   // guest_kernel.inc: the game's clock, held back on slow frames",
+      "line": 495,
+      "source": "runtime/guest/d3d9_bridge.cpp"
+    },
+    {
+      "declaration_or_definition": "extern int nfs_android_resolution(void);",
+      "line": 16,
+      "source": "runtime/guest/arm64_guest.h"
+    },
+    {
+      "declaration_or_definition": "extern RECOMP_TLS uint32_t nfs_icall_va;",
+      "line": 63,
+      "source": "runtime/guest/arm64_guest.h"
+    },
+    {
+      "declaration_or_definition": "extern jmp_buf* as2_setjmp_slot(uint32_t guest_jmp_buf);",
+      "line": 383,
+      "source": "runtime/guest/arm64_guest.h"
+    },
+    {
+      "declaration_or_definition": "extern void as2_longjmp(void);",
+      "line": 384,
+      "source": "runtime/guest/arm64_guest.h"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void __gcov_dump(void) __attribute__((weak));  // libgcov, only in -fprofile-generate builds",
+      "line": 13,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" bool nfsParallelGuest();  // guest_runtime.cpp: guest threads run in parallel",
+      "line": 14,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void nfs_widescreen_set_resolution(unsigned width, unsigned height);",
+      "line": 49,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern std::atomic<long> g_gameTid;",
+      "line": 177,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void nfsReportFreeLockedCalls(unsigned frames);",
+      "line": 325,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void nfsCsWait(uint32_t address, uint64_t ns) { std::lock_guard<std::mutex> l(g_csWaitMutex); g_csWait[address] += ns; }",
+      "line": 326,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void nfsWaitAdd(int kind, uint64_t ns) { g_waitNs[kind].fetch_add(ns, std::memory_order_relaxed); g_waitFrameNs[kind].fetch_add(ns, std::memory_order_relaxed); }",
+      "line": 327,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" bool nfsIsGameThread() { static thread_local long tid = syscall(SYS_gettid); return tid == g_gameTid.load(std::memory_order_relaxed); }",
+      "line": 328,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void nfsSetPaceOnGameThread(bool on) { g_paceOnGameThread = on; }",
+      "line": 346,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void nfsEmulatePace() {",
+      "line": 347,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" {",
+      "line": 644,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" ptrdiff_t g_mem_base;",
+      "line": 692,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" const uint32_t* guestCursorImage(int* width, int* height, int* hotX, int* hotY, float* x, float* y);",
+      "line": 1656,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" int as2CursorIsCrosshair();   // the game's crosshair is up: playing (not in a menu)",
+      "line": 1657,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" void d3d9NoteGameThread() {",
+      "line": 1959,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" uint32_t getD3D9PresentCount() {",
+      "line": 1966,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    },
+    {
+      "declaration_or_definition": "extern \"C\" uint32_t glesGetD3D9PresentCount() {",
+      "line": 1970,
+      "source": "runtime/d3d9_gles/d3d9_gles.cpp"
+    }
+  ],
+  "port_commit": "309425a70954afb27c2fb39958369b51b924bfbe",
+  "scope": "Source-level declarations and single-line extern definitions, not a linker symbol-resolution result. Original source locations precede staging."
+}

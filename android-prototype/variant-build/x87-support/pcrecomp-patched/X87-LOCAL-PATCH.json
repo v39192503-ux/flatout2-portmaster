@@ -1,0 +1,20 @@
+{
+  "baseline_commit": "35548b8d0fd8aa853da67edcf7cd6134f6b9cdc7",
+  "changed_files": [
+    {
+      "after_sha256": "2bb729ef8bfe24251f3bca980a8af873f5f4ed9dcbb42746764ad9570da64aa8",
+      "before_sha256": "020c8ff6906ae567020af200cd093b79a79f057b9a9c875001050adf8c85de62",
+      "path": "tools/lift/lift32.py"
+    }
+  ],
+  "patch_sha256": "3a020556c72b69dc1ef7df17b26f9d00e0fd127d9a0b4e1e313f80999b869dfe",
+  "patched_fork_inventory_sha256": "61faa2073245a48b91c108cc43fbb8a49bbddf15547a9ed6366b596d4eb03082",
+  "pre_overlay_tree": "eb0a063ca15066f003c3d4be20a8ce0233c48896",
+  "runtime_headers_changed": false,
+  "schema": 1,
+  "sdk_commit": "50a2fe4b8037719c8ce577fbb4a471d5f2084d6b",
+  "source_files": 179,
+  "source_inventory_sha256": "bec40b095078b015d0031c3086bc17e01e14aab7592024f164a8f0aea82e95d3",
+  "upstream_reference_commit": "837e037f4cde5f077e47033875df48d224185a01",
+  "upstream_source_modified": false
+}

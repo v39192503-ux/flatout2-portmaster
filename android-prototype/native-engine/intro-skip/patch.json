@@ -1,0 +1,18 @@
+{
+  "license": "MIT",
+  "files_to_stage": [
+    "intro_skip.h"
+  ],
+  "edits": [
+    {
+      "path": "runtime/guest/guest_runtime.cpp",
+      "old": "extern \"C\" void recomp_hook(uint32_t va){",
+      "new": "#include \"intro_skip.h\"\nextern \"C\" void recomp_hook(uint32_t va){"
+    },
+    {
+      "path": "runtime/guest/guest_runtime.cpp",
+      "old": "        if(skip&&name&&std::memcmp(ptr(name,22),\"data/video/nvidia.avi\",22)==0){g_eax=0;g_recomp_skip_function=1;}",
+      "new": "        static const bool skipIntro=[]{const char* e=std::getenv(\"FO2_SKIP_INTRO\");return e&&e[0]=='1';}();\n        if(name&&((skipIntro&&memory&&memory->readable(name,24)&&fo2IsBootMovie(reinterpret_cast<const char*>(ptr(name,24)))) ||\n           (skip&&std::memcmp(ptr(name,22),\"data/video/nvidia.avi\",22)==0))){\n            std::printf(\"[FO2] skipped boot movie: %s\\n\",reinterpret_cast<const char*>(ptr(name,1)));\n            g_eax=0;g_recomp_skip_function=1;\n        }"
+    }
+  ]
+}

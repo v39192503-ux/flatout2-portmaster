@@ -1,0 +1,44 @@
+{
+  "license": "MIT",
+  "files_to_stage": [
+    "worker_lifecycle.h",
+    "worker_lifecycle.inc"
+  ],
+  "edits": [
+    {
+      "path": "runtime/guest/d3d9_bridge.cpp",
+      "old": "#include <unistd.h>",
+      "new": "#include <unistd.h>\n#if defined(FO2_ANDROID_SDL) && defined(NFS_R36S)\n#include \"worker_lifecycle.inc\"\n#endif"
+    },
+    {
+      "path": "runtime/guest/d3d9_bridge.cpp",
+      "old": "    rt::runOnRenderThread([]{shutdownD3D9BridgeNow();});rt::stop();return;",
+      "new": "#if defined(FO2_ANDROID_SDL)\n    fo2lifecycle::beforeDrain();\n#endif\n    rt::runOnRenderThread([]{shutdownD3D9BridgeNow();});rt::stop();return;"
+    },
+    {
+      "path": "runtime/guest/d3d9_render_thread.inc",
+      "old": "    while(running.load(std::memory_order_acquire)){",
+      "new": "    while(running.load(std::memory_order_acquire)){\n#if defined(FO2_ANDROID_SDL)\n        if(!fo2lifecycle::workerCheckpoint())break;\n#endif"
+    },
+    {
+      "path": "runtime/guest/d3d9_render_thread.inc",
+      "old": "    queue=new Cmd[queueSize];running=true;worker=std::thread(loop);",
+      "new": "    queue=new Cmd[queueSize];running=true;\n#if defined(FO2_ANDROID_SDL)\n    fo2lifecycle::workerStart();\n#endif\n    worker=std::thread(loop);"
+    },
+    {
+      "path": "runtime/guest/d3d9_render_thread.inc",
+      "old": "    drain();running=false;{std::lock_guard<std::mutex> l(wakeMutex);wakeCv.notify_all();}",
+      "new": "#if defined(FO2_ANDROID_SDL)\n    fo2lifecycle::beforeDrain();\n#endif\n    drain();running=false;\n#if defined(FO2_ANDROID_SDL)\n    fo2lifecycle::workerStop();\n#endif\n    {std::lock_guard<std::mutex> l(wakeMutex);wakeCv.notify_all();}"
+    },
+    {
+      "path": "runtime/host/main.cpp",
+      "old": "                case SDL_QUIT:\n                    g_running = false;",
+      "new": "#if defined(FO2_ANDROID_SDL) && defined(NFS_R36S)\n                case SDL_APP_WILLENTERBACKGROUND:\n                    fo2LifecyclePause();\n                    break;\n                case SDL_APP_DIDENTERFOREGROUND:\n                    fo2LifecycleResume();\n                    break;\n#endif\n                case SDL_QUIT:\n                    g_running = false;"
+    },
+    {
+      "path": "runtime/host/main.cpp",
+      "old": "#include <SDL2/SDL.h>",
+      "new": "#include <SDL2/SDL.h>\n#if defined(FO2_ANDROID_SDL) && defined(NFS_R36S)\nextern \"C\" void fo2LifecyclePause();\nextern \"C\" void fo2LifecycleResume();\n#endif"
+    }
+  ]
+}

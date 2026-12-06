@@ -1,0 +1,11 @@
+{
+  "execution": "private-cache ctypes dlopen Android ARM64 shared component",
+  "exit_code": 0,
+  "stdout": "return 0\nPASS menu/race/pause/resume/results/stunt/exit/unknown/bounds/staleness/concurrent atomic poll\n",
+  "stderr": "",
+  "earlier_attempts": [
+    "link failed missing target libc++ directory",
+    "shared-storage execution denied",
+    "custom standalone link crashed before main; reused proven component link recipe"
+  ]
+}

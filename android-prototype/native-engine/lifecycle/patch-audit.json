@@ -1,0 +1,30 @@
+[
+  {
+    "path": "runtime/guest/d3d9_bridge.cpp",
+    "matches": 1
+  },
+  {
+    "path": "runtime/guest/d3d9_bridge.cpp",
+    "matches": 1
+  },
+  {
+    "path": "runtime/guest/d3d9_render_thread.inc",
+    "matches": 1
+  },
+  {
+    "path": "runtime/guest/d3d9_render_thread.inc",
+    "matches": 1
+  },
+  {
+    "path": "runtime/guest/d3d9_render_thread.inc",
+    "matches": 1
+  },
+  {
+    "path": "runtime/host/main.cpp",
+    "matches": 1
+  },
+  {
+    "path": "runtime/host/main.cpp",
+    "matches": 1
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/data/user/0/io.hezeai.devkitjobs.preview/cache/flatout2-local-toolchain-20261115/bin/clang",
+    "--target=aarch64-linux-android29",
+    "--sysroot=/storage/emulated/0/FlatOut 2/android-prototype/local-toolchain/ndk29-target/sysroot",
+    "-resource-dir=/data/user/0/io.hezeai.devkitjobs.preview/cache/flatout2-local-toolchain-20261115/runtime/clang",
+    "--ld-path=/data/user/0/io.hezeai.devkitjobs.preview/cache/flatout2-local-toolchain-20261115/bin/ld.lld",
+    "-L/data/user/0/io.hezeai.devkitjobs.preview/cache/flatout2-local-toolchain-20261115/runtime/sysroot/usr/lib",
+    "--driver-mode=g++",
+    "-std=c++17",
+    "/storage/emulated/0/FlatOut 2/android-prototype/native-engine/hud-layout/test_hud_layout.cpp",
+    "-shared",
+    "-fPIC",
+    "-stdlib=libc++",
+    "-Wl,-z,defs",
+    "-o",
+    "/storage/emulated/0/FlatOut 2/android-prototype/native-engine/hud-layout/libtest_hud_layout.so",
+    "-O2"
+  ],
+  "exit_code": 0
+}

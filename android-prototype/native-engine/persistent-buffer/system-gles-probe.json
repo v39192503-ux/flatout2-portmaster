@@ -1,0 +1,18 @@
+{
+  "scope": "Exact C++ helper with real system GLES/EGL pbuffer; test proc resolver delegates to eglGetProcAddress; no Activity/game testing",
+  "results": [
+    {
+      "mode": "enabled",
+      "returncode": 0,
+      "stdout": "GL OpenGL ES 3.2 V@0800.72 (GIT@3967b80d3b, Ica4ce9bea6, 1770914544) (Date:02/12/26)\n[FO2 persistent] available: version=OpenGL ES 3.2 V@0800.72 (GIT@3967b80d3b, Ica4ce9bea6, 1770914544) (Date:02/12/26) GL_EXT_buffer_storage=1 storage_proc=1 map_proc=1 setting=default\n[FO2 persistent] enabled: coherent dynamic buffers, GPU finish before hazardous writes\n[FO2 persistent] allocation/map failed (0); recreated buffer for mutable fallback\npersistent helper probe passed: waits=6 writes=7 overlap pixels red/green, frame reuse blue, index blue, fallbacks=1\n",
+      "stderr": ""
+    },
+    {
+      "mode": "disabled",
+      "returncode": 0,
+      "stdout": "GL OpenGL ES 3.2 V@0800.72 (GIT@3967b80d3b, Ica4ce9bea6, 1770914544) (Date:02/12/26)\n[FO2 persistent] unsupported/disabled: version=OpenGL ES 3.2 V@0800.72 (GIT@3967b80d3b, Ica4ce9bea6, 1770914544) (Date:02/12/26) GL_EXT_buffer_storage=1 storage_proc=1 map_proc=1 setting=0\n",
+      "stderr": ""
+    }
+  ],
+  "passed": true
+}

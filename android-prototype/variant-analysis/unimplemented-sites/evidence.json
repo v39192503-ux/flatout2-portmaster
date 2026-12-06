@@ -1,0 +1,2741 @@
+{
+  "exe_md5": "40078c35de1366488d7c3dc761008cd4",
+  "exe_sha256": "612c6c45d6e675b11751fedb3a11d7674fa381cda1921ec852073464c3d5ba20",
+  "catalog_sha256": "c9a4c6cdcfc8a7063a916848c8694571a9215888372adf109eb43656b198dd01",
+  "sites": [
+    {
+      "site": 6370413,
+      "owner": 6370410,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 17509,
+      "holders": [
+        {
+          "owner": "0x61346a",
+          "block_start": "0x61346a",
+          "block_end": "0x613475",
+          "containing_instruction": {
+            "va": "0x61346d",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x61346a",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x61346d",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x61346f",
+              "bytes": "d8f8",
+              "text": "fdivr st(0)"
+            },
+            {
+              "va": "0x613471",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x613474",
+              "bytes": "c3",
+              "text": "ret "
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6370410,
+        "end": 6370415,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [],
+        "blocks": [
+          [
+            6370410,
+            6370421,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x613464",
+        "0x61346a",
+        "0x61346f",
+        "0x613475",
+        "0x61347a",
+        "0x613480",
+        "0x613486",
+        "0x61348c",
+        "0x613492"
+      ],
+      "nearby_bytes": "feffffd96c241cdef9c383ec2c83e03fff2485ae416800d8f083c42cc383c42ccd06d8f883c42cc383c42ccd06d8f083c42cc3def883c42cc3d8f883c42cc3de",
+      "absolute_pointer_locations": [
+        "0x6841b2"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x61346a",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x61346d",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6370424,
+      "owner": 6370421,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 17554,
+      "holders": [
+        {
+          "owner": "0x613475",
+          "block_start": "0x613475",
+          "block_end": "0x613480",
+          "containing_instruction": {
+            "va": "0x613478",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x613475",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x613478",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x61347a",
+              "bytes": "d8f0",
+              "text": "fdiv st(0)"
+            },
+            {
+              "va": "0x61347c",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x61347f",
+              "bytes": "c3",
+              "text": "ret "
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6370421,
+        "end": 6370426,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [],
+        "blocks": [
+          [
+            6370421,
+            6370432,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x613464",
+        "0x61346a",
+        "0x61346f",
+        "0x613475",
+        "0x61347a",
+        "0x613480",
+        "0x613486",
+        "0x61348c",
+        "0x613492"
+      ],
+      "nearby_bytes": "ec2c83e03fff2485ae416800d8f083c42cc383c42ccd06d8f883c42cc383c42ccd06d8f083c42cc3def883c42cc3d8f883c42cc3def083c42cc3db7c240cd9c0",
+      "absolute_pointer_locations": [
+        "0x6841ba"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x613475",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x613478",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6370481,
+      "owner": 6370478,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 17686,
+      "holders": [
+        {
+          "owner": "0x6134ae",
+          "block_start": "0x6134ae",
+          "block_end": "0x6134c9",
+          "containing_instruction": {
+            "va": "0x6134b1",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x6134ae",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x6134b1",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x6134b3",
+              "bytes": "db3c24",
+              "text": "fstp xword ptr [esp]"
+            },
+            {
+              "va": "0x6134b6",
+              "bytes": "db7c240c",
+              "text": "fstp xword ptr [esp + 0xc]"
+            },
+            {
+              "va": "0x6134ba",
+              "bytes": "e881feffff",
+              "text": "call 0x613340"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6370478,
+        "end": 6370483,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          6370112
+        ],
+        "blocks": [
+          [
+            6370478,
+            6370505,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x613480",
+        "0x613486",
+        "0x61348c",
+        "0x613492",
+        "0x6134ae",
+        "0x6134b3",
+        "0x6134c9",
+        "0x6134ce"
+      ],
+      "nearby_bytes": "c3db7c240cd9c0db3c24db7c2420e89cfeffffdb6c2420d9c983c42cc383c42ccd06db3c24db7c240ce881feffffdb6c240cd9c983c42cc383c42ccd06d9c9db",
+      "absolute_pointer_locations": [
+        "0x6841d2"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x6134ae",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x6134b1",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6370508,
+      "owner": 6370505,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 17741,
+      "holders": [
+        {
+          "owner": "0x6134c9",
+          "block_start": "0x6134c9",
+          "block_end": "0x6134ea",
+          "containing_instruction": {
+            "va": "0x6134cc",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x6134c9",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x6134cc",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x6134ce",
+              "bytes": "d9c9",
+              "text": "fxch st(1)"
+            },
+            {
+              "va": "0x6134d0",
+              "bytes": "db7c240c",
+              "text": "fstp xword ptr [esp + 0xc]"
+            },
+            {
+              "va": "0x6134d4",
+              "bytes": "d9c0",
+              "text": "fld st(0)"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6370505,
+        "end": 6370510,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          6370112
+        ],
+        "blocks": [
+          [
+            6370505,
+            6370538,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x6134ae",
+        "0x6134b3",
+        "0x6134c9",
+        "0x6134ce",
+        "0x6134ea"
+      ],
+      "nearby_bytes": "2cc383c42ccd06db3c24db7c240ce881feffffdb6c240cd9c983c42cc383c42ccd06d9c9db7c240cd9c0db3c24db7c2420e85efeffffdb6c242083c42cc3db3c",
+      "absolute_pointer_locations": [
+        "0x6841da"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x6134c9",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x6134cc",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6370625,
+      "owner": 6370622,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 17899,
+      "holders": [
+        {
+          "owner": "0x61353e",
+          "block_start": "0x61353e",
+          "block_end": "0x61355d",
+          "containing_instruction": {
+            "va": "0x613541",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x61353e",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x613541",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x613543",
+              "bytes": "db3c24",
+              "text": "fstp xword ptr [esp]"
+            },
+            {
+              "va": "0x613546",
+              "bytes": "d9c9",
+              "text": "fxch st(1)"
+            },
+            {
+              "va": "0x613548",
+              "bytes": "db7c240c",
+              "text": "fstp xword ptr [esp + 0xc]"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6370622,
+        "end": 6370627,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          6370112
+        ],
+        "blocks": [
+          [
+            6370622,
+            6370653,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x61350e",
+        "0x61351e",
+        "0x61353e",
+        "0x613543",
+        "0x61355d",
+        "0x613562"
+      ],
+      "nearby_bytes": "0cd9c9d9c0db3c24db7c2420e80efeffffd9c9db6c2420d9ca83c42cc383c42ccd06db3c24d9c9db7c240ce8effdffffd9c9db6c240cd9ca83c42cc383c42ccd",
+      "absolute_pointer_locations": [
+        "0x6841f2"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x61353e",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x613541",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6370656,
+      "owner": 6370653,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 17958,
+      "holders": [
+        {
+          "owner": "0x61355d",
+          "block_start": "0x61355d",
+          "block_end": "0x613582",
+          "containing_instruction": {
+            "va": "0x613560",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x61355d",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x613560",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x613562",
+              "bytes": "d9ca",
+              "text": "fxch st(2)"
+            },
+            {
+              "va": "0x613564",
+              "bytes": "db7c240c",
+              "text": "fstp xword ptr [esp + 0xc]"
+            },
+            {
+              "va": "0x613568",
+              "bytes": "d9c9",
+              "text": "fxch st(1)"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6370653,
+        "end": 6370658,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          6370112
+        ],
+        "blocks": [
+          [
+            6370653,
+            6370690,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x61353e",
+        "0x613543",
+        "0x61355d",
+        "0x613562",
+        "0x613582"
+      ],
+      "nearby_bytes": "2ccd06db3c24d9c9db7c240ce8effdffffd9c9db6c240cd9ca83c42cc383c42ccd06d9cadb7c240cd9c9d9c0db3c24db7c2420e8c8fdffffd9c9db6c242083c4",
+      "absolute_pointer_locations": [
+        "0x6841fa"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x61355d",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x613560",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6370789,
+      "owner": 6370786,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 18126,
+      "holders": [
+        {
+          "owner": "0x6135e2",
+          "block_start": "0x6135e2",
+          "block_end": "0x613601",
+          "containing_instruction": {
+            "va": "0x6135e5",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x6135e2",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x6135e5",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x6135e7",
+              "bytes": "db3c24",
+              "text": "fstp xword ptr [esp]"
+            },
+            {
+              "va": "0x6135ea",
+              "bytes": "d9ca",
+              "text": "fxch st(2)"
+            },
+            {
+              "va": "0x6135ec",
+              "bytes": "db7c240c",
+              "text": "fstp xword ptr [esp + 0xc]"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6370786,
+        "end": 6370791,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          6370112
+        ],
+        "blocks": [
+          [
+            6370786,
+            6370817,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x6135c2",
+        "0x6135e2",
+        "0x6135e7",
+        "0x613601",
+        "0x613606"
+      ],
+      "nearby_bytes": "0cd9cad9c0db3c24db7c2420e86afdffffd9cadb6c2420d9cb83c42cc383c42ccd06db3c24d9cadb7c240ce84bfdffffd9cadb6c240cd9cb83c42cc383c42ccd",
+      "absolute_pointer_locations": [
+        "0x684212"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x6135e2",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x6135e5",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6370820,
+      "owner": 6370817,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 18185,
+      "holders": [
+        {
+          "owner": "0x613601",
+          "block_start": "0x613601",
+          "block_end": "0x613626",
+          "containing_instruction": {
+            "va": "0x613604",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x613601",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x613604",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x613606",
+              "bytes": "d9cb",
+              "text": "fxch st(3)"
+            },
+            {
+              "va": "0x613608",
+              "bytes": "db7c240c",
+              "text": "fstp xword ptr [esp + 0xc]"
+            },
+            {
+              "va": "0x61360c",
+              "bytes": "d9ca",
+              "text": "fxch st(2)"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6370817,
+        "end": 6370822,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          6370112
+        ],
+        "blocks": [
+          [
+            6370817,
+            6370854,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x6135e2",
+        "0x6135e7",
+        "0x613601",
+        "0x613606",
+        "0x613626"
+      ],
+      "nearby_bytes": "2ccd06db3c24d9cadb7c240ce84bfdffffd9cadb6c240cd9cb83c42cc383c42ccd06d9cbdb7c240cd9cad9c0db3c24db7c2420e824fdffffd9cadb6c242083c4",
+      "absolute_pointer_locations": [
+        "0x68421a"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x613601",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x613604",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6370953,
+      "owner": 6370950,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 18353,
+      "holders": [
+        {
+          "owner": "0x613686",
+          "block_start": "0x613686",
+          "block_end": "0x6136a5",
+          "containing_instruction": {
+            "va": "0x613689",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x613686",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x613689",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x61368b",
+              "bytes": "db3c24",
+              "text": "fstp xword ptr [esp]"
+            },
+            {
+              "va": "0x61368e",
+              "bytes": "d9cb",
+              "text": "fxch st(3)"
+            },
+            {
+              "va": "0x613690",
+              "bytes": "db7c240c",
+              "text": "fstp xword ptr [esp + 0xc]"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6370950,
+        "end": 6370955,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          6370112
+        ],
+        "blocks": [
+          [
+            6370950,
+            6370981,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x613666",
+        "0x613686",
+        "0x61368b",
+        "0x6136a5",
+        "0x6136aa"
+      ],
+      "nearby_bytes": "0cd9cbd9c0db3c24db7c2420e8c6fcffffd9cbdb6c2420d9cc83c42cc383c42ccd06db3c24d9cbdb7c240ce8a7fcffffd9cbdb6c240cd9cc83c42cc383c42ccd",
+      "absolute_pointer_locations": [
+        "0x684232"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x613686",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x613689",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6370984,
+      "owner": 6370981,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 18412,
+      "holders": [
+        {
+          "owner": "0x6136a5",
+          "block_start": "0x6136a5",
+          "block_end": "0x6136ca",
+          "containing_instruction": {
+            "va": "0x6136a8",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x6136a5",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x6136a8",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x6136aa",
+              "bytes": "d9cc",
+              "text": "fxch st(4)"
+            },
+            {
+              "va": "0x6136ac",
+              "bytes": "db7c240c",
+              "text": "fstp xword ptr [esp + 0xc]"
+            },
+            {
+              "va": "0x6136b0",
+              "bytes": "d9cb",
+              "text": "fxch st(3)"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6370981,
+        "end": 6370986,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          6370112
+        ],
+        "blocks": [
+          [
+            6370981,
+            6371018,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x613686",
+        "0x61368b",
+        "0x6136a5",
+        "0x6136aa",
+        "0x6136ca"
+      ],
+      "nearby_bytes": "2ccd06db3c24d9cbdb7c240ce8a7fcffffd9cbdb6c240cd9cc83c42cc383c42ccd06d9ccdb7c240cd9cbd9c0db3c24db7c2420e880fcffffd9cbdb6c242083c4",
+      "absolute_pointer_locations": [
+        "0x68423a"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x6136a5",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x6136a8",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6371117,
+      "owner": 6371114,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 18580,
+      "holders": [
+        {
+          "owner": "0x61372a",
+          "block_start": "0x61372a",
+          "block_end": "0x613749",
+          "containing_instruction": {
+            "va": "0x61372d",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x61372a",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x61372d",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x61372f",
+              "bytes": "db3c24",
+              "text": "fstp xword ptr [esp]"
+            },
+            {
+              "va": "0x613732",
+              "bytes": "d9cc",
+              "text": "fxch st(4)"
+            },
+            {
+              "va": "0x613734",
+              "bytes": "db7c240c",
+              "text": "fstp xword ptr [esp + 0xc]"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6371114,
+        "end": 6371119,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          6370112
+        ],
+        "blocks": [
+          [
+            6371114,
+            6371145,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x61370a",
+        "0x61372a",
+        "0x61372f",
+        "0x613749",
+        "0x61374e"
+      ],
+      "nearby_bytes": "0cd9ccd9c0db3c24db7c2420e822fcffffd9ccdb6c2420d9cd83c42cc383c42ccd06db3c24d9ccdb7c240ce803fcffffd9ccdb6c240cd9cd83c42cc383c42ccd",
+      "absolute_pointer_locations": [
+        "0x684252"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x61372a",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x61372d",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6371148,
+      "owner": 6371145,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 18639,
+      "holders": [
+        {
+          "owner": "0x613749",
+          "block_start": "0x613749",
+          "block_end": "0x61376e",
+          "containing_instruction": {
+            "va": "0x61374c",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x613749",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x61374c",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x61374e",
+              "bytes": "d9cd",
+              "text": "fxch st(5)"
+            },
+            {
+              "va": "0x613750",
+              "bytes": "db7c240c",
+              "text": "fstp xword ptr [esp + 0xc]"
+            },
+            {
+              "va": "0x613754",
+              "bytes": "d9cc",
+              "text": "fxch st(4)"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6371145,
+        "end": 6371150,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          6370112
+        ],
+        "blocks": [
+          [
+            6371145,
+            6371182,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x61372a",
+        "0x61372f",
+        "0x613749",
+        "0x61374e",
+        "0x61376e"
+      ],
+      "nearby_bytes": "2ccd06db3c24d9ccdb7c240ce803fcffffd9ccdb6c240cd9cd83c42cc383c42ccd06d9cddb7c240cd9ccd9c0db3c24db7c2420e8dcfbffffd9ccdb6c242083c4",
+      "absolute_pointer_locations": [
+        "0x68425a"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x613749",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x61374c",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6371281,
+      "owner": 6371278,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 18807,
+      "holders": [
+        {
+          "owner": "0x6137ce",
+          "block_start": "0x6137ce",
+          "block_end": "0x6137ed",
+          "containing_instruction": {
+            "va": "0x6137d1",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x6137ce",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x6137d1",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x6137d3",
+              "bytes": "db3c24",
+              "text": "fstp xword ptr [esp]"
+            },
+            {
+              "va": "0x6137d6",
+              "bytes": "d9cd",
+              "text": "fxch st(5)"
+            },
+            {
+              "va": "0x6137d8",
+              "bytes": "db7c240c",
+              "text": "fstp xword ptr [esp + 0xc]"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6371278,
+        "end": 6371283,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          6370112
+        ],
+        "blocks": [
+          [
+            6371278,
+            6371309,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x6137ae",
+        "0x6137ce",
+        "0x6137d3",
+        "0x6137ed",
+        "0x6137f2"
+      ],
+      "nearby_bytes": "0cd9cdd9c0db3c24db7c2420e87efbffffd9cddb6c2420d9ce83c42cc383c42ccd06db3c24d9cddb7c240ce85ffbffffd9cddb6c240cd9ce83c42cc383c42ccd",
+      "absolute_pointer_locations": [
+        "0x684272"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x6137ce",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x6137d1",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6371312,
+      "owner": 6371309,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 18866,
+      "holders": [
+        {
+          "owner": "0x6137ed",
+          "block_start": "0x6137ed",
+          "block_end": "0x613812",
+          "containing_instruction": {
+            "va": "0x6137f0",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x6137ed",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x6137f0",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x6137f2",
+              "bytes": "d9ce",
+              "text": "fxch st(6)"
+            },
+            {
+              "va": "0x6137f4",
+              "bytes": "db7c240c",
+              "text": "fstp xword ptr [esp + 0xc]"
+            },
+            {
+              "va": "0x6137f8",
+              "bytes": "d9cd",
+              "text": "fxch st(5)"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6371309,
+        "end": 6371314,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          6370112
+        ],
+        "blocks": [
+          [
+            6371309,
+            6371346,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x6137ce",
+        "0x6137d3",
+        "0x6137ed",
+        "0x6137f2",
+        "0x613812"
+      ],
+      "nearby_bytes": "2ccd06db3c24d9cddb7c240ce85ffbffffd9cddb6c240cd9ce83c42cc383c42ccd06d9cedb7c240cd9cdd9c0db3c24db7c2420e838fbffffd9cddb6c242083c4",
+      "absolute_pointer_locations": [
+        "0x68427a"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x6137ed",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x6137f0",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6371445,
+      "owner": 6371442,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 19034,
+      "holders": [
+        {
+          "owner": "0x613872",
+          "block_start": "0x613872",
+          "block_end": "0x613891",
+          "containing_instruction": {
+            "va": "0x613875",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x613872",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x613875",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x613877",
+              "bytes": "db3c24",
+              "text": "fstp xword ptr [esp]"
+            },
+            {
+              "va": "0x61387a",
+              "bytes": "d9ce",
+              "text": "fxch st(6)"
+            },
+            {
+              "va": "0x61387c",
+              "bytes": "db7c240c",
+              "text": "fstp xword ptr [esp + 0xc]"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6371442,
+        "end": 6371447,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          6370112
+        ],
+        "blocks": [
+          [
+            6371442,
+            6371473,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x613852",
+        "0x613872",
+        "0x613877",
+        "0x613891",
+        "0x613896"
+      ],
+      "nearby_bytes": "0cd9ced9c0db3c24db7c2420e8dafaffffd9cedb6c2420d9cf83c42cc383c42ccd06db3c24d9cedb7c240ce8bbfaffffd9cedb6c240cd9cf83c42cc383c42ccd",
+      "absolute_pointer_locations": [
+        "0x684292"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x613872",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x613875",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6371476,
+      "owner": 6371473,
+      "mnemonic": "int 6",
+      "generated_file": "variant-build/local/generated/recomp_0034.c",
+      "line": 19093,
+      "holders": [
+        {
+          "owner": "0x613891",
+          "block_start": "0x613891",
+          "block_end": "0x6138b6",
+          "containing_instruction": {
+            "va": "0x613894",
+            "bytes": "cd06",
+            "text": "int 6"
+          },
+          "surrounding": [
+            {
+              "va": "0x613891",
+              "bytes": "83c42c",
+              "text": "add esp, 0x2c"
+            },
+            {
+              "va": "0x613894",
+              "bytes": "cd06",
+              "text": "int 6"
+            },
+            {
+              "va": "0x613896",
+              "bytes": "d9cf",
+              "text": "fxch st(7)"
+            },
+            {
+              "va": "0x613898",
+              "bytes": "db7c240c",
+              "text": "fstp xword ptr [esp + 0xc]"
+            },
+            {
+              "va": "0x61389c",
+              "bytes": "d9ce",
+              "text": "fxch st(6)"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6371473,
+        "end": 6371478,
+        "size": 5,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          6370112
+        ],
+        "blocks": [
+          [
+            6371473,
+            6371510,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x613872",
+        "0x613877",
+        "0x613891",
+        "0x613896",
+        "0x6138b6"
+      ],
+      "nearby_bytes": "2ccd06db3c24d9cedb7c240ce8bbfaffffd9cedb6c240cd9cf83c42cc383c42ccd06d9cfdb7c240cd9ced9c0db3c24db7c2420e894faffffd9cedb6c242083c4",
+      "absolute_pointer_locations": [
+        "0x68429a"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x613891",
+          "bytes": "83c42c",
+          "text": "add esp, 0x2c"
+        },
+        {
+          "va": "0x613894",
+          "bytes": "cd06",
+          "text": "int 6"
+        }
+      ]
+    },
+    {
+      "site": 6595136,
+      "owner": 6595136,
+      "mnemonic": "aam 0x13",
+      "generated_file": "variant-build/local/generated/recomp_0038.c",
+      "line": 105463,
+      "holders": [
+        {
+          "owner": "0x64a240",
+          "block_start": "0x64a240",
+          "block_end": "0x64a249",
+          "containing_instruction": {
+            "va": "0x64a240",
+            "bytes": "d413",
+            "text": "aam 0x13"
+          },
+          "surrounding": [
+            {
+              "va": "0x64a240",
+              "bytes": "d413",
+              "text": "aam 0x13"
+            },
+            {
+              "va": "0x64a242",
+              "bytes": "660000",
+              "text": "add byte ptr [eax], al"
+            },
+            {
+              "va": "0x64a245",
+              "bytes": "0000",
+              "text": "add byte ptr [eax], al"
+            },
+            {
+              "va": "0x64a247",
+              "bytes": "0003",
+              "text": "add byte ptr [ebx], al"
+            }
+          ]
+        }
+      ],
+      "catalog_function": {
+        "address": 6595136,
+        "end": 6595145,
+        "size": 9,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [],
+        "blocks": [
+          [
+            6595136,
+            6595145,
+            [],
+            0
+          ]
+        ]
+      },
+      "incoming_calls_to_owner": [],
+      "incoming_jumps_to_owner": [],
+      "nearby_function_entries": [
+        "0x64a210",
+        "0x64a216",
+        "0x64a21c",
+        "0x64a222",
+        "0x64a228",
+        "0x64a22e",
+        "0x64a234",
+        "0x64a23a",
+        "0x64a240"
+      ],
+      "nearby_bytes": "6500ff2504226500ff2508226500ff250c226500ff2510226500ff2514226500d41366000000000003ffff8000010000c41366000400000003ffff8000010000",
+      "absolute_pointer_locations": [
+        "0x6612d0"
+      ],
+      "entry_disassembly": [
+        {
+          "va": "0x64a240",
+          "bytes": "d413",
+          "text": "aam 0x13"
+        },
+        {
+          "va": "0x64a242",
+          "bytes": "660000",
+          "text": "add byte ptr [eax], al"
+        },
+        {
+          "va": "0x64a245",
+          "bytes": "0000",
+          "text": "add byte ptr [eax], al"
+        },
+        {
+          "va": "0x64a247",
+          "bytes": "0003",
+          "text": "add byte ptr [ebx], al"
+        }
+      ]
+    }
+  ],
+  "physics": {
+    "0x562da0": {
+      "catalog_function": {
+        "address": 5647776,
+        "end": 5648588,
+        "size": 812,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [],
+        "blocks": [
+          [
+            5647776,
+            5647864,
+            [
+              5647864,
+              5648581
+            ],
+            0
+          ],
+          [
+            5647864,
+            5647881,
+            [
+              5647881,
+              5648581
+            ],
+            0
+          ],
+          [
+            5647881,
+            5647964,
+            [
+              5647964,
+              5648581
+            ],
+            0
+          ],
+          [
+            5647964,
+            5647982,
+            [
+              5647982,
+              5648581
+            ],
+            0
+          ],
+          [
+            5647982,
+            5648065,
+            [
+              5648065,
+              5648581
+            ],
+            0
+          ],
+          [
+            5648065,
+            5648083,
+            [
+              5648083,
+              5648581
+            ],
+            0
+          ],
+          [
+            5648083,
+            5648227,
+            [
+              5648227,
+              5648581
+            ],
+            0
+          ],
+          [
+            5648227,
+            5648246,
+            [
+              5648246,
+              5648581
+            ],
+            0
+          ],
+          [
+            5648246,
+            5648394,
+            [
+              5648394,
+              5648581
+            ],
+            0
+          ],
+          [
+            5648394,
+            5648414,
+            [
+              5648414,
+              5648581
+            ],
+            0
+          ],
+          [
+            5648414,
+            5648558,
+            [
+              5648558,
+              5648581
+            ],
+            0
+          ],
+          [
+            5648558,
+            5648574,
+            [
+              5648574,
+              5648581
+            ],
+            0
+          ],
+          [
+            5648574,
+            5648581,
+            [],
+            1
+          ],
+          [
+            5648581,
+            5648588,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls": [
+        "0x5630d0",
+        "0x5635a6",
+        "0x56370e",
+        "0x563716"
+      ],
+      "incoming_jumps": [],
+      "entry_disassembly": [
+        {
+          "va": "0x562da0",
+          "bytes": "83ec38",
+          "text": "sub esp, 0x38"
+        },
+        {
+          "va": "0x562da3",
+          "bytes": "8b01",
+          "text": "mov eax, dword ptr [ecx]"
+        },
+        {
+          "va": "0x562da5",
+          "bytes": "89442408",
+          "text": "mov dword ptr [esp + 8], eax"
+        },
+        {
+          "va": "0x562da9",
+          "bytes": "8b4110",
+          "text": "mov eax, dword ptr [ecx + 0x10]"
+        },
+        {
+          "va": "0x562dac",
+          "bytes": "890424",
+          "text": "mov dword ptr [esp], eax"
+        },
+        {
+          "va": "0x562daf",
+          "bytes": "8b4120",
+          "text": "mov eax, dword ptr [ecx + 0x20]"
+        },
+        {
+          "va": "0x562db2",
+          "bytes": "53",
+          "text": "push ebx"
+        },
+        {
+          "va": "0x562db3",
+          "bytes": "8b5c2440",
+          "text": "mov ebx, dword ptr [esp + 0x40]"
+        },
+        {
+          "va": "0x562db7",
+          "bytes": "89442408",
+          "text": "mov dword ptr [esp + 8], eax"
+        },
+        {
+          "va": "0x562dbb",
+          "bytes": "d944240c",
+          "text": "fld dword ptr [esp + 0xc]"
+        },
+        {
+          "va": "0x562dbf",
+          "bytes": "d9442404",
+          "text": "fld dword ptr [esp + 4]"
+        },
+        {
+          "va": "0x562dc3",
+          "bytes": "d9442408",
+          "text": "fld dword ptr [esp + 8]"
+        },
+        {
+          "va": "0x562dc7",
+          "bytes": "d9442408",
+          "text": "fld dword ptr [esp + 8]"
+        },
+        {
+          "va": "0x562dcb",
+          "bytes": "dbf3",
+          "text": "fcomi st(3)"
+        },
+        {
+          "va": "0x562dcd",
+          "bytes": "dbc3",
+          "text": "fcmovnb st(0), st(3)"
+        },
+        {
+          "va": "0x562dcf",
+          "bytes": "dbf2",
+          "text": "fcomi st(2)"
+        },
+        {
+          "va": "0x562dd1",
+          "bytes": "dbc2",
+          "text": "fcmovnb st(0), st(2)"
+        },
+        {
+          "va": "0x562dd3",
+          "bytes": "d9cb",
+          "text": "fxch st(3)"
+        },
+        {
+          "va": "0x562dd5",
+          "bytes": "dbf1",
+          "text": "fcomi st(1)"
+        },
+        {
+          "va": "0x562dd7",
+          "bytes": "dac1",
+          "text": "fcmovb st(0), st(1)"
+        },
+        {
+          "va": "0x562dd9",
+          "bytes": "dbf2",
+          "text": "fcomi st(2)"
+        },
+        {
+          "va": "0x562ddb",
+          "bytes": "dac2",
+          "text": "fcmovb st(0), st(2)"
+        },
+        {
+          "va": "0x562ddd",
+          "bytes": "d95c2414",
+          "text": "fstp dword ptr [esp + 0x14]"
+        },
+        {
+          "va": "0x562de1",
+          "bytes": "ded9",
+          "text": "fcompp "
+        },
+        {
+          "va": "0x562de3",
+          "bytes": "d95c2410",
+          "text": "fstp dword ptr [esp + 0x10]"
+        },
+        {
+          "va": "0x562de7",
+          "bytes": "d9442410",
+          "text": "fld dword ptr [esp + 0x10]"
+        },
+        {
+          "va": "0x562deb",
+          "bytes": "d81f",
+          "text": "fcomp dword ptr [edi]"
+        },
+        {
+          "va": "0x562ded",
+          "bytes": "dfe0",
+          "text": "fnstsw ax"
+        },
+        {
+          "va": "0x562def",
+          "bytes": "f6c441",
+          "text": "test ah, 0x41"
+        },
+        {
+          "va": "0x562df2",
+          "bytes": "0f84cd020000",
+          "text": "je 0x5630c5"
+        },
+        {
+          "va": "0x562df8",
+          "bytes": "d9442414",
+          "text": "fld dword ptr [esp + 0x14]"
+        },
+        {
+          "va": "0x562dfc",
+          "bytes": "d81b",
+          "text": "fcomp dword ptr [ebx]"
+        },
+        {
+          "va": "0x562dfe",
+          "bytes": "dfe0",
+          "text": "fnstsw ax"
+        }
+      ],
+      "static_paths": [
+        {
+          "source": "0x56c850",
+          "path": [],
+          "visited_functions": 206,
+          "edges": "catalog calls_to and jump_targets; overapproximation, no runtime proof"
+        },
+        {
+          "source": "0x602638",
+          "path": [],
+          "visited_functions": 2799,
+          "edges": "catalog calls_to and jump_targets; overapproximation, no runtime proof"
+        }
+      ]
+    },
+    "0x56c850": {
+      "catalog_function": {
+        "address": 5687376,
+        "end": 5688838,
+        "size": 1462,
+        "entry_kind": "start",
+        "is_thunk": false,
+        "jump_targets": [],
+        "calls_to": [
+          5655072,
+          5660096,
+          5660432,
+          5673648,
+          5696080,
+          5715840,
+          6305248
+        ],
+        "blocks": [
+          [
+            5687376,
+            5687429,
+            [
+              5687429,
+              5687494
+            ],
+            0
+          ],
+          [
+            5687429,
+            5687440,
+            [
+              5687440
+            ],
+            0
+          ],
+          [
+            5687440,
+            5687468,
+            [
+              5687468,
+              5687481
+            ],
+            0
+          ],
+          [
+            5687468,
+            5687481,
+            [
+              5687481
+            ],
+            0
+          ],
+          [
+            5687481,
+            5687494,
+            [
+              5687440,
+              5687494
+            ],
+            0
+          ],
+          [
+            5687494,
+            5687558,
+            [
+              5687558,
+              5688153
+            ],
+            0
+          ],
+          [
+            5687558,
+            5687560,
+            [
+              5687568
+            ],
+            0
+          ],
+          [
+            5687568,
+            5687589,
+            [
+              5687589,
+              5688128
+            ],
+            0
+          ],
+          [
+            5687589,
+            5687606,
+            [
+              5687606
+            ],
+            0
+          ],
+          [
+            5687606,
+            5687625,
+            [
+              5687625,
+              5687703
+            ],
+            0
+          ],
+          [
+            5687625,
+            5687640,
+            [
+              5687640,
+              5687647
+            ],
+            0
+          ],
+          [
+            5687640,
+            5687647,
+            [
+              5687652
+            ],
+            0
+          ],
+          [
+            5687647,
+            5687652,
+            [
+              5687652
+            ],
+            0
+          ],
+          [
+            5687652,
+            5687661,
+            [
+              5687661,
+              5687696
+            ],
+            0
+          ],
+          [
+            5687661,
+            5687696,
+            [
+              5687696
+            ],
+            0
+          ],
+          [
+            5687696,
+            5687703,
+            [
+              5687703
+            ],
+            0
+          ],
+          [
+            5687703,
+            5687754,
+            [
+              5687754,
+              5687937
+            ],
+            0
+          ],
+          [
+            5687754,
+            5687760,
+            [
+              5687760
+            ],
+            0
+          ],
+          [
+            5687760,
+            5687777,
+            [
+              5687777,
+              5687919
+            ],
+            0
+          ],
+          [
+            5687777,
+            5687794,
+            [
+              5687794,
+              5687868
+            ],
+            0
+          ],
+          [
+            5687794,
+            5687808,
+            [
+              5687808,
+              5687815
+            ],
+            0
+          ],
+          [
+            5687808,
+            5687815,
+            [
+              5687821
+            ],
+            0
+          ],
+          [
+            5687815,
+            5687821,
+            [
+              5687821
+            ],
+            0
+          ],
+          [
+            5687821,
+            5687830,
+            [
+              5687830,
+              5687864
+            ],
+            0
+          ],
+          [
+            5687830,
+            5687864,
+            [
+              5687864
+            ],
+            0
+          ],
+          [
+            5687864,
+            5687868,
+            [
+              5687868
+            ],
+            0
+          ],
+          [
+            5687868,
+            5687886,
+            [
+              5687886,
+              5687919
+            ],
+            0
+          ],
+          [
+            5687886,
+            5687896,
+            [
+              5687896,
+              5687919
+            ],
+            0
+          ],
+          [
+            5687896,
+            5687919,
+            [
+              5687919
+            ],
+            0
+          ],
+          [
+            5687919,
+            5687930,
+            [
+              5687760,
+              5687930
+            ],
+            0
+          ],
+          [
+            5687930,
+            5687937,
+            [
+              5687937
+            ],
+            0
+          ],
+          [
+            5687937,
+            5687949,
+            [
+              5687606,
+              5687949
+            ],
+            0
+          ],
+          [
+            5687949,
+            5687962,
+            [
+              5687962,
+              5688107
+            ],
+            0
+          ],
+          [
+            5687962,
+            5687970,
+            [
+              5687970,
+              5688029
+            ],
+            0
+          ],
+          [
+            5687970,
+            5687997,
+            [
+              5687997,
+              5688117
+            ],
+            0
+          ],
+          [
+            5687997,
+            5688000,
+            [
+              5688000
+            ],
+            0
+          ],
+          [
+            5688000,
+            5688027,
+            [
+              5688000,
+              5688027
+            ],
+            0
+          ],
+          [
+            5688027,
+            5688029,
+            [
+              5688117
+            ],
+            0
+          ],
+          [
+            5688029,
+            5688042,
+            [
+              5688042,
+              5688117
+            ],
+            0
+          ],
+          [
+            5688042,
+            5688048,
+            [
+              5688048
+            ],
+            0
+          ],
+          [
+            5688048,
+            5688105,
+            [
+              5688048,
+              5688105
+            ],
+            0
+          ],
+          [
+            5688105,
+            5688107,
+            [
+              5688117
+            ],
+            0
+          ],
+          [
+            5688107,
+            5688117,
+            [
+              5688117
+            ],
+            0
+          ],
+          [
+            5688117,
+            5688128,
+            [
+              5688128
+            ],
+            0
+          ],
+          [
+            5688128,
+            5688153,
+            [
+              5687568,
+              5688153
+            ],
+            0
+          ],
+          [
+            5688153,
+            5688184,
+            [
+              5688184,
+              5688391
+            ],
+            0
+          ],
+          [
+            5688184,
+            5688186,
+            [
+              5688192
+            ],
+            0
+          ],
+          [
+            5688192,
+            5688230,
+            [
+              5688230,
+              5688366
+            ],
+            0
+          ],
+          [
+            5688230,
+            5688239,
+            [
+              5688239,
+              5688366
+            ],
+            0
+          ],
+          [
+            5688239,
+            5688266,
+            [
+              5688266,
+              5688349
+            ],
+            0
+          ],
+          [
+            5688266,
+            5688284,
+            [
+              5688284,
+              5688291
+            ],
+            0
+          ],
+          [
+            5688284,
+            5688291,
+            [
+              5688296
+            ],
+            0
+          ],
+          [
+            5688291,
+            5688296,
+            [
+              5688296
+            ],
+            0
+          ],
+          [
+            5688296,
+            5688305,
+            [
+              5688305,
+              5688349
+            ],
+            0
+          ],
+          [
+            5688305,
+            5688349,
+            [
+              5688349
+            ],
+            0
+          ],
+          [
+            5688349,
+            5688366,
+            [
+              5688366
+            ],
+            0
+          ],
+          [
+            5688366,
+            5688391,
+            [
+              5688192,
+              5688391
+            ],
+            0
+          ],
+          [
+            5688391,
+            5688421,
+            [
+              5688421,
+              5688768
+            ],
+            0
+          ],
+          [
+            5688421,
+            5688423,
+            [
+              5688432
+            ],
+            0
+          ],
+          [
+            5688423,
+            5688429,
+            [
+              5688432
+            ],
+            0
+          ],
+          [
+            5688432,
+            5688453,
+            [
+              5688453,
+              5688728
+            ],
+            0
+          ],
+          [
+            5688453,
+            5688465,
+            [
+              5688465,
+              5688728
+            ],
+            0
+          ],
+          [
+            5688465,
+            5688518,
+            [
+              5688518,
+              5688580
+            ],
+            0
+          ],
+          [
+            5688518,
+            5688571,
+            [
+              5688571,
+              5688580
+            ],
+            0
+          ],
+          [
+            5688571,
+            5688580,
+            [
+              5688589
+            ],
+            0
+          ],
+          [
+            5688580,
+            5688589,
+            [
+              5688589
+            ],
+            0
+          ],
+          [
+            5688589,
+            5688615,
+            [
+              5688615,
+              5688728
+            ],
+            0
+          ],
+          [
+            5688615,
+            5688625,
+            [
+              5688625,
+              5688631
+            ],
+            0
+          ],
+          [
+            5688625,
+            5688631,
+            [
+              5688631,
+              5688728
+            ],
+            0
+          ],
+          [
+            5688631,
+            5688641,
+            [
+              5688641,
+              5688714
+            ],
+            0
+          ],
+          [
+            5688641,
+            5688654,
+            [
+              5688654,
+              5688661
+            ],
+            0
+          ],
+          [
+            5688654,
+            5688661,
+            [
+              5688666
+            ],
+            0
+          ],
+          [
+            5688661,
+            5688666,
+            [
+              5688666
+            ],
+            0
+          ],
+          [
+            5688666,
+            5688675,
+            [
+              5688675,
+              5688710
+            ],
+            0
+          ],
+          [
+            5688675,
+            5688710,
+            [
+              5688710
+            ],
+            0
+          ],
+          [
+            5688710,
+            5688714,
+            [
+              5688714
+            ],
+            0
+          ],
+          [
+            5688714,
+            5688728,
+            [
+              5688728
+            ],
+            0
+          ],
+          [
+            5688728,
+            5688737,
+            [
+              5688737,
+              5688747
+            ],
+            0
+          ],
+          [
+            5688737,
+            5688747,
+            [
+              5688747
+            ],
+            0
+          ],
+          [
+            5688747,
+            5688768,
+            [
+              5688423,
+              5688768
+            ],
+            0
+          ],
+          [
+            5688768,
+            5688783,
+            [
+              5688783,
+              5688825
+            ],
+            0
+          ],
+          [
+            5688783,
+            5688785,
+            [
+              5688800
+            ],
+            0
+          ],
+          [
+            5688785,
+            5688794,
+            [
+              5688800
+            ],
+            0
+          ],
+          [
+            5688800,
+            5688825,
+            [
+              5688785,
+              5688825
+            ],
+            0
+          ],
+          [
+            5688825,
+            5688838,
+            [],
+            1
+          ]
+        ]
+      },
+      "incoming_calls": [
+        "0x4725c0"
+      ],
+      "incoming_jumps": [],
+      "entry_disassembly": [
+        {
+          "va": "0x56c850",
+          "bytes": "81ec14080000",
+          "text": "sub esp, 0x814"
+        },
+        {
+          "va": "0x56c856",
+          "bytes": "53",
+          "text": "push ebx"
+        },
+        {
+          "va": "0x56c857",
+          "bytes": "55",
+          "text": "push ebp"
+        },
+        {
+          "va": "0x56c858",
+          "bytes": "56",
+          "text": "push esi"
+        },
+        {
+          "va": "0x56c859",
+          "bytes": "57",
+          "text": "push edi"
+        },
+        {
+          "va": "0x56c85a",
+          "bytes": "8bbc2428080000",
+          "text": "mov edi, dword ptr [esp + 0x828]"
+        },
+        {
+          "va": "0x56c861",
+          "bytes": "33c0",
+          "text": "xor eax, eax"
+        },
+        {
+          "va": "0x56c863",
+          "bytes": "57",
+          "text": "push edi"
+        },
+        {
+          "va": "0x56c864",
+          "bytes": "898714f70000",
+          "text": "mov dword ptr [edi + 0xf714], eax"
+        },
+        {
+          "va": "0x56c86a",
+          "bytes": "898720070200",
+          "text": "mov dword ptr [edi + 0x20720], eax"
+        },
+        {
+          "va": "0x56c870",
+          "bytes": "e89b96ffff",
+          "text": "call 0x565f10"
+        },
+        {
+          "va": "0x56c875",
+          "bytes": "8bb7e0080000",
+          "text": "mov esi, dword ptr [edi + 0x8e0]"
+        },
+        {
+          "va": "0x56c87b",
+          "bytes": "8d87dc080000",
+          "text": "lea eax, [edi + 0x8dc]"
+        },
+        {
+          "va": "0x56c881",
+          "bytes": "3bf0",
+          "text": "cmp esi, eax"
+        },
+        {
+          "va": "0x56c883",
+          "bytes": "7441",
+          "text": "je 0x56c8c6"
+        },
+        {
+          "va": "0x56c885",
+          "bytes": "8bac242c080000",
+          "text": "mov ebp, dword ptr [esp + 0x82c]"
+        },
+        {
+          "va": "0x56c88c",
+          "bytes": "8d642400",
+          "text": "lea esp, [esp]"
+        },
+        {
+          "va": "0x56c890",
+          "bytes": "8b5e08",
+          "text": "mov ebx, dword ptr [esi + 8]"
+        },
+        {
+          "va": "0x56c893",
+          "bytes": "e88881ffff",
+          "text": "call 0x564a20"
+        },
+        {
+          "va": "0x56c898",
+          "bytes": "8b834c010000",
+          "text": "mov eax, dword ptr [ebx + 0x14c]"
+        },
+        {
+          "va": "0x56c89e",
+          "bytes": "85c0",
+          "text": "test eax, eax"
+        },
+        {
+          "va": "0x56c8a0",
+          "bytes": "c783ec00000000000000",
+          "text": "mov dword ptr [ebx + 0xec], 0"
+        },
+        {
+          "va": "0x56c8aa",
+          "bytes": "740d",
+          "text": "je 0x56c8b9"
+        }
+      ]
+    }
+  }
+}

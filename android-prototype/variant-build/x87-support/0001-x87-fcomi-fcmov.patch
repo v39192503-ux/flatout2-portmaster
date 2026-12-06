@@ -1,0 +1,47 @@
+--- a/tools/lift/lift32.py
++++ b/tools/lift/lift32.py
+@@ -1685,15 +1685,37 @@
+         # compare never ran (so _fpu_cmp kept its last value) and its two pops
+         # never happened, leaking two x87 slots per call. The Movies has 3,244
+         # of them; its audio code read every position/length ratio as 1.0.
+-        elif m in ('fcomip', 'fucomip', 'fcompp', 'fucompp'):
++        elif m in ('fcompp', 'fucompp'):
+             lines.append(f"_fpu_cmp = FPU_CMP(_st[0], _st[1]); {comment}")
+-            if m in ('fcompp', 'fucompp'):
+-                lines.append(f"fp_pop(); fp_pop();")
+-            else:
+-                lines.append(f"fp_pop();")
+-            lines.append("_flag_a = (uint32_t)_fpu_cmp; _flag_b = 0;")
+-            self._flag_state = ('fcom', '_fpu_cmp')
++            lines.append("fp_pop(); fp_pop();")
++
++        # Backport the genuine upstream837e037 FCOMI flag-image approach to the
++        # compatible NFS runtime helper. Keep modeled non-arithmetic flags and
++        # x87 condition codes; the existing non-trapping NaN model is unchanged.
++        elif m in ('fcomi', 'fucomi', 'fcompi', 'fucompi', 'fcomip', 'fucomip'):
++            source = self._fmt_fpu_src(ops)
++            lines.append(f"_flag_a = (recomp_eflags(_flag_k, _flag_a, _flag_b, _cf, _df) & ~0x8D5u) | "
++                         f"simd_comi_eflags(_st[0], {source}); _flag_b = 0; "
++                         f"_cf = _flag_a & 1u; {comment}")
++            lines.append("if (_fpu_cmp >= 0x10000) _fpu_cmp &= ~0x0200;")
++            if m in ('fcompi', 'fucompi', 'fcomip', 'fucomip'):
++                lines.append("fp_pop();")
++            self._flag_state = ('eflags', '_flag_a, _flag_b')
+             self._flag_seq += 1
++
++        # Conditions follow upstream837e037's CPU backend, through this backend's
++        # existing lazy integer-flag decoder. Assignment also carries the exact
++        # fild64 shadow; register aliases and all supported x87 windows stay valid.
++        elif m in ('fcmovb', 'fcmovnb', 'fcmove', 'fcmovne',
++                   'fcmovbe', 'fcmovnbe', 'fcmovu', 'fcmovnu'):
++            condition = {'fcmovb': 'jb', 'fcmovnb': 'jae', 'fcmove': 'je',
++                         'fcmovne': 'jne', 'fcmovbe': 'jbe', 'fcmovnbe': 'ja',
++                         'fcmovu': 'jp', 'fcmovnu': 'jnp'}[m]
++            source_index = ops[-1].reg - X86_REG_ST0
++            if not 0 <= source_index < 8:
++                raise ValueError(f"Invalid x87 conditional-move source: {insn}")
++            lines.append(f"if ({self._make_condition(condition)}) {{ _st[0] = _st[{source_index}]; "
++                         f"g_st_i64[0] = g_st_i64[{source_index}]; }} {comment}")
+ 
+         elif m in ('fcom', 'fcomp', 'fucom', 'fucomp'):
+             if ops:

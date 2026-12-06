@@ -1,0 +1,10 @@
+{
+  "source": "research/native-alternative/flatout2-portmaster-309425a70954afb27c2fb39958369b51b924bfbe",
+  "source_header_sha256": "c214988029f992522cbe87338a78f0e098146c46113d79b898db1a7dc7638bab",
+  "helper_sha256": "84f74f9a02bedc156404deddd96ee70e6597c5d61c84b7f879ac4db76ba34a02",
+  "fragment_sha256": "72dfd1f626f005db500e82cbfe13f43849ddf38c60b5abd922def8542eb2f725",
+  "specification": "https://registry.khronos.org/OpenGL/extensions/EXT/EXT_buffer_storage.txt",
+  "scope": "Dynamic vertex/index buffers only; system GLES >=3.1 and EXT_buffer_storage; same GL name retained after success",
+  "safety": "glFinish before DISCARD, plain writes, first NOOVERWRITE each frame, or tracked overlap; READONLY no-write; mapping failure recreates mutable name",
+  "replacement_count": 8
+}

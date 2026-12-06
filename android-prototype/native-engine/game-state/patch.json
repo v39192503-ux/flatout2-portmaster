@@ -1,0 +1,29 @@
+{
+  "license": "MIT",
+  "files_to_stage": [
+    "control_state.h",
+    "control_state.inc"
+  ],
+  "edits": [
+    {
+      "path": "runtime/guest/guest_runtime.cpp",
+      "old": "extern \"C\" void recomp_hook(uint32_t va){",
+      "new": "#include \"control_state.inc\"\nextern \"C\" void recomp_hook(uint32_t va){"
+    },
+    {
+      "path": "runtime/guest/guest_runtime.cpp",
+      "old": "if(va==0x0056C850u){\n        lastRacePhysics.store",
+      "new": "if(va==0x0056C850u){\n        fo2ControlPhysics.fetch_add(1,std::memory_order_relaxed);\n        lastRacePhysics.store"
+    },
+    {
+      "path": "runtime/guest/guest_runtime.cpp",
+      "old": "#include \"guest_runtime.h\"",
+      "new": "#include \"guest_runtime.h\"\nextern \"C\" void fo2ControlFrameSnapshot();"
+    },
+    {
+      "path": "runtime/guest/guest_runtime.cpp",
+      "old": "if(token==0x7e002110u)guestFrameLog();",
+      "new": "if(token==0x7e002110u){fo2ControlFrameSnapshot();guestFrameLog();}"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "exe": "/storage/emulated/0/FlatOut 2/Files/FlatOut2.exe",
+  "bytes": 2990080,
+  "sha256": "612c6c45d6e675b11751fedb3a11d7674fa381cda1921ec852073464c3d5ba20",
+  "checks": [
+    {
+      "va": "0x4b9a1f",
+      "bytes": "d8055cc58d00",
+      "meaning": "DamageOffset X added to viewport origin for opponent group"
+    },
+    {
+      "va": "0x4b9a31",
+      "bytes": "d90560c58d00",
+      "meaning": "DamageOffset Y added to viewport bottom for opponent group"
+    },
+    {
+      "va": "0x4b9ded",
+      "bytes": "e87e570000",
+      "meaning": "opponent draw 4BF570 uses common parent anchor"
+    },
+    {
+      "va": "0x4b9e03",
+      "bytes": "e868570000",
+      "meaning": "second/fading opponent draw uses same common anchor"
+    },
+    {
+      "va": "0x4b9e30",
+      "bytes": "d905b0c58d00",
+      "meaning": "CrashOffset X loaded for separate hit-award group"
+    },
+    {
+      "va": "0x4b9e42",
+      "bytes": "d905b4c58d00",
+      "meaning": "CrashOffset Y loaded for separate hit-award group"
+    },
+    {
+      "va": "0x4b9e62",
+      "bytes": "e859710000",
+      "meaning": "hit-award draw 4C0FC0 receives translated common anchor"
+    },
+    {
+      "va": "0x460418",
+      "bytes": "d95c240c",
+      "meaning": "music draw stores its local width/640 scale"
+    },
+    {
+      "va": "0x460426",
+      "bytes": "d95c2410",
+      "meaning": "music draw stores its local height/480 scale"
+    },
+    {
+      "va": "0x4b9f0e",
+      "bytes": "83e0fe83c802",
+      "meaning": "position title selects right alignment mode 2"
+    },
+    {
+      "va": "0x4ba042",
+      "bytes": "83e2fe83ca02",
+      "meaning": "position numerals select right alignment mode 2"
+    },
+    {
+      "va": "0x4b9fab",
+      "bytes": "83e2fc",
+      "meaning": "lap title selects left alignment mode 0"
+    },
+    {
+      "va": "0x4ba18e",
+      "bytes": "83e2fc",
+      "meaning": "lap numeral selects left alignment mode 0"
+    },
+    {
+      "va": "0x54f2d3",
+      "bytes": "8b44245083e0038944",
+      "meaning": "text draw masks horizontal alignment low two bits"
+    },
+    {
+      "va": "0x54f326",
+      "bytes": "83f802750bd9442448d8642420d95e44",
+      "meaning": "mode 2 subtracts measured text width from supplied anchor"
+    },
+    {
+      "va": "0x4b9f01",
+      "bytes": "d90510c78d00",
+      "meaning": "position title X loaded"
+    },
+    {
+      "va": "0x4ba067",
+      "bytes": "d90518c78d00",
+      "meaning": "position value X loaded"
+    },
+    {
+      "va": "0x4b9b1e",
+      "bytes": "d80594c48d00",
+      "meaning": "MeterOffset X added to received right anchor"
+    },
+    {
+      "va": "0x4b9b2c",
+      "bytes": "d90598c48d00",
+      "meaning": "MeterOffset Y loaded before bottom-anchor addition"
+    },
+    {
+      "va": "0x4b9b41",
+      "bytes": "e85a430000",
+      "meaning": "calls complete gauge group 0x4BDEA0"
+    },
+    {
+      "va": "0x4b9bb0",
+      "bytes": "d90564c68d00",
+      "meaning": "RaceMapOffset X loaded"
+    },
+    {
+      "va": "0x4b9bce",
+      "bytes": "d90568c68d00",
+      "meaning": "RaceMapOffset Y loaded"
+    },
+    {
+      "va": "0x4bdf53",
+      "bytes": "d9059cc48d00",
+      "meaning": "needle center X relative to received gauge anchor"
+    },
+    {
+      "va": "0x4bdf76",
+      "bytes": "d905a0c48d00",
+      "meaning": "needle center Y relative to received gauge anchor"
+    },
+    {
+      "va": "0x4bdfc4",
+      "bytes": "e8f7020000",
+      "meaning": "gauge group calls nitro routine 0x4BE2C0"
+    },
+    {
+      "va": "0x4bdfe0",
+      "bytes": "d90534c58d00",
+      "meaning": "speed text X relative offset"
+    },
+    {
+      "va": "0x4be638",
+      "bytes": "e843670000",
+      "meaning": "nitro routine creates real particles with 0x4C4D80"
+    }
+  ],
+  "virtual_canvas": [
+    640,
+    480
+  ],
+  "writes": [
+    {
+      "va": "0x8dc55c",
+      "name": "Settings.HUD.DamageOffset[0]",
+      "value": 190
+    },
+    {
+      "va": "0x8dc5b0",
+      "name": "Settings.HUD.CrashOffset[0]",
+      "transform": "originalCrashX + 190 - originalDamageX"
+    },
+    {
+      "va": "0x8dc498",
+      "name": "Settings.HUD.MeterOffset[1]",
+      "value": -386
+    },
+    {
+      "va": "0x8dc668",
+      "name": "Settings.HUD.RaceMapOffset[1]",
+      "value": -380
+    },
+    {
+      "va": "0x8dc710",
+      "name": "Settings.HUD.RacePositionTitleOffset[0]",
+      "transform": "originalTitleX + 640*56/932"
+    },
+    {
+      "va": "0x8dc718",
+      "name": "Settings.HUD.RacePositionOffset[0]",
+      "transform": "originalValueX + 640*56/932"
+    }
+  ],
+  "limits": [
+    "Code/coordinate audit only; not installed game visual evidence.",
+    "Map target is its whole canvas anchor; actual track geometry inside it varies by track.",
+    "Lap, background bars, derby, stunt and split-screen layouts remain unmodified."
+  ]
+}

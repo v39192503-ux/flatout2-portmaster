@@ -1,0 +1,39 @@
+[
+  {
+    "commit": "837e037f4cde5f077e47033875df48d224185a01",
+    "path": "tools/lift/lift32.py",
+    "repository": "https://github.com/sp00nznet/pcrecomp",
+    "sha256": "65954d35bef32a416144f5b0e90b65147e51cf287f3066a26a8ebfc00b6383bd"
+  },
+  {
+    "commit": "837e037f4cde5f077e47033875df48d224185a01",
+    "path": "tools/lift/lift32_cpu.py",
+    "repository": "https://github.com/sp00nznet/pcrecomp",
+    "sha256": "45a292abe090aea4d67db1a0e84bb0bb78a4921f9a0d4334bf81107bb2f4a5f0"
+  },
+  {
+    "commit": "837e037f4cde5f077e47033875df48d224185a01",
+    "path": "LICENSE",
+    "repository": "https://github.com/sp00nznet/pcrecomp",
+    "sha256": "de6601cea3a6bf2d821b6b89f59b9d6e719cc017e530bcb4bbe2fcf7306e6dda"
+  },
+  {
+    "pages": [
+      "3-382",
+      "3-387",
+      "3-388"
+    ],
+    "primary_reference": "Intel SDM Volume2A",
+    "revision": "253666-086US December2024",
+    "url": "https://cdrdv2-public.intel.com/843847/253666-sdm-vol-2a-dec-24.pdf"
+  },
+  {
+    "primary_reference": "Intel SDM Volume1",
+    "revision": "December2024",
+    "sections": [
+      "Table8-5",
+      "Table8-7"
+    ],
+    "url": "https://cdrdv2-public.intel.com/843827/253665-sdm-vol-1-dec-24.pdf"
+  }
+]

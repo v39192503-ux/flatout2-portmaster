@@ -1,0 +1,16 @@
+{
+  "sha256": {
+    "android-prototype/local-toolchain/SDL2-2.32.10/src/video/android/SDL_androidevents.c": "02e68fe213b0a24b6799f2705caada8a2db6b13bab0f30ca8bd2b579977eb528",
+    "android-prototype/local-toolchain/SDL2-2.32.10/src/core/android/SDL_android.c": "4fff263fb1e8343f100603fcfebea4fa376b8bf9dd73d3fc7c917ead3ffa6bc5",
+    "android-prototype/local-toolchain/SDL2-2.32.10/src/video/SDL_video.c": "5bfa785be78fbf897332a8b41982c164e81c617e596010c3574babd8fe7fb858",
+    "android-prototype/local-toolchain/SDL2-2.32.10/src/events/SDL_events.c": "ced97c9db06e000b48f89647102788f8ab643eed1ea5791bce78a78bd298b36a",
+    "research/native-alternative/flatout2-portmaster-309425a70954afb27c2fb39958369b51b924bfbe/runtime/host/main.cpp": "c6bbaa889bd72f9d4472faa2ea8e44ecc4eebd7778dbbc557eeeb4873f59b5b0",
+    "research/native-alternative/flatout2-portmaster-309425a70954afb27c2fb39958369b51b924bfbe/runtime/guest/d3d9_render_thread.inc": "a722b5f08d098264a51c4a58dfc8cdc0ed6ab90790bedb8ab969dda5b308cb64",
+    "research/native-alternative/flatout2-portmaster-309425a70954afb27c2fb39958369b51b924bfbe/runtime/d3d9_gles/d3d9_gles.cpp": "3b9fe67d159011842f3ecf84e0dbbb2f85feadc5ecf60f26da752e554096943c",
+    "android-prototype/native-engine/lifecycle/worker_lifecycle.h": "f14fb398dc0a991d54dea13be04e865fee0c461833a47bac963ba9a0fc9e4e78",
+    "android-prototype/native-engine/lifecycle/worker_lifecycle.inc": "dc0e8956dcfe62e7d7c434f6daf1f0cd2a64c4ccb1a204661440b595a0a864dd",
+    "android-prototype/native-engine/lifecycle/patch.json": "488c085f4a2c93dfc03cd87b5fa5c95d548db5de6e7614a4152efc31bc0e86d1",
+    "android-prototype/native-engine/lifecycle/test_worker_lifecycle.cpp": "86b01835201863506283c5141d6cc47e32c8dc8ac42fe2705d13a797d20ebf0b"
+  },
+  "scope": "Read-only pinned source audit and exact native gate component; no real Android window/EGL lifecycle execution"
+}

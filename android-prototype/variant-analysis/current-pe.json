@@ -1,0 +1,646 @@
+{
+  "md5": "40078c35de1366488d7c3dc761008cd4",
+  "sha256": "612c6c45d6e675b11751fedb3a11d7674fa381cda1921ec852073464c3d5ba20",
+  "size": 2990080,
+  "machine": "0x14c",
+  "characteristics": "0x10e",
+  "timestamp": 1159529149,
+  "image_base": "0x400000",
+  "entry": "0x602638",
+  "image_size": 5505024,
+  "dll_characteristics": "0x0",
+  "sections": [
+    {
+      "name": ".text",
+      "va": 4198400,
+      "virtual_size": 2428377,
+      "raw_size": 2428928,
+      "raw_offset": 4096,
+      "flags": "0x60000020"
+    },
+    {
+      "name": ".rdata",
+      "va": 6627328,
+      "virtual_size": 188584,
+      "raw_size": 192512,
+      "raw_offset": 2433024,
+      "flags": "0x40000040"
+    },
+    {
+      "name": ".data",
+      "va": 6819840,
+      "virtual_size": 2632676,
+      "raw_size": 118784,
+      "raw_offset": 2625536,
+      "flags": "0xc0000040"
+    },
+    {
+      "name": ".tls",
+      "va": 9453568,
+      "virtual_size": 9,
+      "raw_size": 4096,
+      "raw_offset": 2744320,
+      "flags": "0xc0000040"
+    },
+    {
+      "name": "TORQ_CX_",
+      "va": 9457664,
+      "virtual_size": 12368,
+      "raw_size": 16384,
+      "raw_offset": 2748416,
+      "flags": "0xc0000040"
+    },
+    {
+      "name": "WILK_DX_",
+      "va": 9474048,
+      "virtual_size": 160,
+      "raw_size": 4096,
+      "raw_offset": 2764800,
+      "flags": "0xc0000040"
+    },
+    {
+      "name": ".rsrc",
+      "va": 9478144,
+      "virtual_size": 77888,
+      "raw_size": 81920,
+      "raw_offset": 2768896,
+      "flags": "0x40000040"
+    },
+    {
+      "name": ".reloc",
+      "va": 9560064,
+      "virtual_size": 138160,
+      "raw_size": 139264,
+      "raw_offset": 2850816,
+      "flags": "0x42000040"
+    }
+  ],
+  "directories": {
+    "0": [
+      0,
+      0
+    ],
+    "1": [
+      2616352,
+      260
+    ],
+    "2": [
+      5283840,
+      77888
+    ],
+    "3": [
+      0,
+      0
+    ],
+    "4": [
+      0,
+      0
+    ],
+    "5": [
+      5365760,
+      112188
+    ],
+    "6": [
+      2434048,
+      28
+    ],
+    "7": [
+      0,
+      0
+    ],
+    "8": [
+      0,
+      0
+    ],
+    "9": [
+      2461388,
+      24
+    ],
+    "10": [
+      0,
+      0
+    ],
+    "11": [
+      0,
+      0
+    ],
+    "12": [
+      2433024,
+      1012
+    ],
+    "13": [
+      0,
+      0
+    ],
+    "14": [
+      0,
+      0
+    ],
+    "15": [
+      0,
+      0
+    ]
+  },
+  "imports": [
+    {
+      "dll": "WINMM.dll",
+      "count": 23,
+      "iat": "0x6522c8",
+      "names": [
+        "timeGetDevCaps",
+        "timeBeginPeriod",
+        "timeEndPeriod",
+        "mciSendCommandA",
+        "waveOutGetDevCapsA",
+        "waveOutGetNumDevs",
+        "waveOutOpen",
+        "waveOutClose",
+        "waveOutPrepareHeader",
+        "waveOutUnprepareHeader",
+        "waveOutWrite",
+        "waveOutReset",
+        "waveOutGetPosition",
+        "waveInAddBuffer",
+        "waveInPrepareHeader",
+        "waveInUnprepareHeader",
+        "waveInGetDevCapsA",
+        "waveInGetNumDevs",
+        "waveInReset",
+        "waveInClose",
+        "waveInOpen",
+        "waveInStart",
+        "timeGetTime"
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "count": 116,
+      "iat": "0x65202c",
+      "names": [
+        "LeaveCriticalSection",
+        "EnterCriticalSection",
+        "SetEvent",
+        "CreateEventA",
+        "CreateThread",
+        "SetThreadPriority",
+        "WaitForSingleObject",
+        "CloseHandle",
+        "GetSystemTime",
+        "WideCharToMultiByte",
+        "SystemTimeToFileTime",
+        "FileTimeToLocalFileTime",
+        "FileTimeToSystemTime",
+        "DeleteFileA",
+        "FindFirstFileA",
+        "FindNextFileA",
+        "FindClose",
+        "CompareStringW",
+        "DeleteCriticalSection",
+        "GetEnvironmentStringsW",
+        "FreeEnvironmentStringsW",
+        "GetEnvironmentStrings",
+        "FreeEnvironmentStringsA",
+        "UnhandledExceptionFilter",
+        "GetModuleFileNameA",
+        "IsBadWritePtr",
+        "VirtualFree",
+        "HeapCreate",
+        "HeapDestroy",
+        "GetStdHandle",
+        "SetHandleCount",
+        "VirtualQuery",
+        "GetSystemInfo",
+        "VirtualAlloc",
+        "VirtualProtect",
+        "TlsGetValue",
+        "InitializeCriticalSection",
+        "CreateDirectoryA",
+        "GetLocalTime",
+        "Sleep",
+        "QueryPerformanceCounter",
+        "QueryPerformanceFrequency",
+        "TlsSetValue",
+        "TlsFree",
+        "GetUserDefaultLangID",
+        "GetVersionExA",
+        "GetFullPathNameA",
+        "CompareStringA",
+        "GetLocaleInfoA",
+        "SetLastError",
+        "TlsAlloc",
+        "HeapSize",
+        "GetCPInfo",
+        "LCMapStringW",
+        "LCMapStringA",
+        "RaiseException",
+        "RtlUnwind",
+        "GetFileType",
+        "PeekNamedPipe",
+        "GetFileInformationByHandle",
+        "GetTimeZoneInformation",
+        "GetDriveTypeA",
+        "HeapReAlloc",
+        "HeapAlloc",
+        "GetCurrentProcess",
+        "TerminateProcess",
+        "GetCommandLineA",
+        "GetStartupInfoA",
+        "HeapFree",
+        "GlobalFree",
+        "GlobalAlloc",
+        "VirtualLock",
+        "OpenFile",
+        "GetSystemDirectoryA",
+        "GetWindowsDirectoryA",
+        "ResetEvent",
+        "DeviceIoControl",
+        "SetEnvironmentVariableA",
+        "SetEndOfFile",
+        "GetLocaleInfoW",
+        "IsBadCodePtr",
+        "IsBadReadPtr",
+        "GetOEMCP",
+        "GetACP",
+        "IsValidCodePage",
+        "IsValidLocale",
+        "EnumSystemLocalesA",
+        "GetUserDefaultLCID",
+        "GetStringTypeW",
+        "GetStringTypeA",
+        "GetCurrentDirectoryA",
+        "SetUnhandledExceptionFilter",
+        "SetStdHandle",
+        "GetCurrentProcessId",
+        "GetSystemTimeAsFileTime",
+        "InterlockedExchange",
+        "InterlockedIncrement",
+        "InterlockedDecrement",
+        "GetTempPathA",
+        "TerminateThread",
+        "GetTickCount",
+        "FreeLibrary",
+        "GetModuleHandleA",
+        "GetProcAddress",
+        "LoadLibraryA",
+        "GetFileSize",
+        "GetCurrentThreadId",
+        "FlushFileBuffers",
+        "WriteFile",
+        "CreateFileA",
+        "GetOverlappedResult",
+        "SetFilePointer",
+        "GetLastError",
+        "ReadFile",
+        "MultiByteToWideChar",
+        "ExitProcess"
+      ]
+    },
+    {
+      "dll": "USER32.dll",
+      "count": 39,
+      "iat": "0x652228",
+      "names": [
+        "MessageBoxA",
+        "PeekMessageA",
+        "TranslateMessage",
+        "DispatchMessageA",
+        "LoadCursorA",
+        "PostQuitMessage",
+        "SetCursor",
+        "DefWindowProcA",
+        "LoadImageA",
+        "DialogBoxParamA",
+        "CharLowerBuffA",
+        "LoadIconA",
+        "EndDialog",
+        "SendMessageA",
+        "GetDlgItem",
+        "EnableWindow",
+        "SendDlgItemMessageA",
+        "WaitMessage",
+        "ToUnicode",
+        "ShowCursor",
+        "GetKeyState",
+        "SetWindowsHookExA",
+        "GetKeyboardLayout",
+        "UnhookWindowsHookEx",
+        "CallNextHookEx",
+        "GetForegroundWindow",
+        "ToAscii",
+        "GetSystemMetrics",
+        "RegisterClassA",
+        "CreateWindowExA",
+        "ShowWindow",
+        "UpdateWindow",
+        "SetFocus",
+        "GetClassNameA",
+        "DestroyWindow",
+        "UnregisterClassA",
+        "GetWindowRect",
+        "GetTitleBarInfo",
+        "SendDlgItemMessageW"
+      ]
+    },
+    {
+      "dll": "GDI32.dll",
+      "count": 2,
+      "iat": "0x652020",
+      "names": [
+        "DeleteObject",
+        "GetStockObject"
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "count": 7,
+      "iat": "0x652000",
+      "names": [
+        "RegCreateKeyExA",
+        "RegEnumKeyA",
+        "RegOpenKeyA",
+        "RegCloseKey",
+        "RegQueryValueExA",
+        "RegOpenKeyExA",
+        "RegSetValueExA"
+      ]
+    },
+    {
+      "dll": "SHELL32.dll",
+      "count": 1,
+      "iat": "0x652220",
+      "names": [
+        "ShellExecuteA"
+      ]
+    },
+    {
+      "dll": "ole32.dll",
+      "count": 5,
+      "iat": "0x6523dc",
+      "names": [
+        "CoUninitialize",
+        "CoInitializeEx",
+        "CoInitialize",
+        "CoCreateInstance",
+        "CLSIDFromString"
+      ]
+    },
+    {
+      "dll": "WS2_32.dll",
+      "count": 36,
+      "iat": "0x652328",
+      "names": [
+        "WSAResetEvent",
+        "#116",
+        "#103",
+        "#108",
+        "#23",
+        "#10",
+        "#21",
+        "#2",
+        "#4",
+        "#111",
+        "#13",
+        "#19",
+        "#16",
+        "#15",
+        "#14",
+        "#12",
+        "#151",
+        "WSAStringToAddressA",
+        "#57",
+        "#9",
+        "#8",
+        "#52",
+        "#11",
+        "WSAGetOverlappedResult",
+        "WSAWaitForMultipleEvents",
+        "WSARecvFrom",
+        "WSASendTo",
+        "#20",
+        "WSACloseEvent",
+        "WSACreateEvent",
+        "#6",
+        "#7",
+        "#18",
+        "#3",
+        "#17",
+        "#115"
+      ]
+    },
+    {
+      "dll": "d3d9.dll",
+      "count": 1,
+      "iat": "0x6523bc",
+      "names": [
+        "Direct3DCreate9"
+      ]
+    },
+    {
+      "dll": "d3dx9_30.dll",
+      "count": 3,
+      "iat": "0x6523c4",
+      "names": [
+        "D3DXLoadSurfaceFromMemory",
+        "D3DXSaveSurfaceToFileA",
+        "D3DXCreateEffect"
+      ]
+    },
+    {
+      "dll": "iphlpapi.dll",
+      "count": 1,
+      "iat": "0x6523d4",
+      "names": [
+        "GetAdaptersInfo"
+      ]
+    },
+    {
+      "dll": "MSACM32.dll",
+      "count": 7,
+      "iat": "0x652200",
+      "names": [
+        "acmStreamSize",
+        "acmFormatSuggest",
+        "acmStreamClose",
+        "acmStreamUnprepareHeader",
+        "acmStreamConvert",
+        "acmStreamPrepareHeader",
+        "acmStreamOpen"
+      ]
+    }
+  ],
+  "address_checks": [
+    {
+      "va": "0x4207aa",
+      "tags": [
+        "hooks.txt"
+      ],
+      "section": ".text",
+      "file_offset": 133034,
+      "bytes": "e8 fa 9b 1f 00 e8 3c 9a 1f 00 83 f8 02 75 3e 3b eb 74 3a 33 c0 b9 18 00 00 00 8d 7c 24 18 f3 ab",
+      "before": "88 00 00 00 68 00 20 00 00 6a 40 52"
+    },
+    {
+      "va": "0x451386",
+      "tags": [
+        "hooks.txt"
+      ],
+      "section": ".text",
+      "file_offset": 332678,
+      "bytes": "e8 f5 d8 13 00 5f 5e 5d 8b c3 5b 83 c4 4c c2 10 00 90 07 11 45 00 19 11 45 00 2b 11 45 00 3d 11",
+      "before": "8d 00 85 c0 75 06 89 1d 1c a6 8d 00"
+    },
+    {
+      "va": "0x4c8320",
+      "tags": [
+        "hooks.txt"
+      ],
+      "section": ".text",
+      "file_offset": 820000,
+      "bytes": "8a 86 a0 02 00 00 53 33 db 3a c3 74 6e 38 5e 5c 74 41 8b 86 ac 02 00 00 3b c3 74 0f 50 e8 0e 03",
+      "before": "cc cc cc cc cc cc cc cc cc cc cc cc"
+    },
+    {
+      "va": "0x4c8890",
+      "tags": [
+        "overrides.txt"
+      ],
+      "section": ".text",
+      "file_offset": 821392,
+      "bytes": "83 ec 34 53 8b d8 8b 8b d0 00 00 00 b8 01 00 00 00 3b c8 89 83 a8 02 00 00 7d 07 33 c0 5b 83 c4",
+      "before": "cc cc cc cc cc cc cc cc cc cc cc cc"
+    },
+    {
+      "va": "0x4c8f00",
+      "tags": [
+        "hooks.txt",
+        "skippable.txt"
+      ],
+      "section": ".text",
+      "file_offset": 823040,
+      "bytes": "81 ec 98 00 00 00 55 8b ac 24 a0 00 00 00 83 7d 00 00 56 75 1f 68 10 03 00 00 e8 af a6 13 00 83",
+      "before": "4c 5e 5b 83 c4 30 c2 08 00 cc cc cc"
+    },
+    {
+      "va": "0x524260",
+      "tags": [
+        "runtime-dependency"
+      ],
+      "section": ".text",
+      "file_offset": 1196640,
+      "bytes": "8b 44 24 08 8b 08 56 68 00 02 00 00 8d 70 04 56 51 e8 2a 83 02 00 8b 4c 24 10 89 01 8b 0d 88 a6",
+      "before": "cc cc cc cc cc cc cc cc cc cc cc cc"
+    },
+    {
+      "va": "0x524276",
+      "tags": [
+        "hooks.txt"
+      ],
+      "section": ".text",
+      "file_offset": 1196662,
+      "bytes": "8b 4c 24 10 89 01 8b 0d 88 a6 8d 00 85 c9 74 0e 8b 15 8c a6 8d 00 52 50 56 ff d1 83 c4 0c 8b c6",
+      "before": "00 00 8d 70 04 56 51 e8 2a 83 02 00"
+    },
+    {
+      "va": "0x562000",
+      "tags": [
+        "x87_float.txt"
+      ],
+      "section": ".text",
+      "file_offset": 1449984,
+      "bytes": "89 4c 24 74 8b 0a 52 ff 51 48 8b f8 85 ff 7c 0a 83 3e 00 b8 05 40 00 80 74 02 8b c7 5f 5e 5d 5b",
+      "before": "38 00 00 00 c7 44 24 70 04 00 00 00"
+    },
+    {
+      "va": "0x56c850",
+      "tags": [
+        "hooks.txt",
+        "skippable.txt"
+      ],
+      "section": ".text",
+      "file_offset": 1493072,
+      "bytes": "81 ec 14 08 00 00 53 55 56 57 8b bc 24 28 08 00 00 33 c0 57 89 87 14 f7 00 00 89 87 20 07 02 00",
+      "before": "f4 ff ff e9 cb fb ff ff cc cc cc cc"
+    },
+    {
+      "va": "0x5b06a0",
+      "tags": [
+        "runtime-dependency"
+      ],
+      "section": ".text",
+      "file_offset": 1771168,
+      "bytes": "83 ec 1c 8b 54 24 24 a1 84 a7 8d 00 8b 08 55 8b 6c 24 24 52 8b 55 70 52 50 ff 51 18 33 d2 33 c9",
+      "before": "cc cc cc cc cc cc cc cc cc cc cc cc"
+    },
+    {
+      "va": "0x5b06fa",
+      "tags": [
+        "hooks.txt"
+      ],
+      "section": ".text",
+      "file_offset": 1771258,
+      "bytes": "81 7c 24 1c 00 02 00 00 0f 82 78 01 00 00 81 7c 24 20 80 01 00 00 0f 82 6a 01 00 00 8b 55 2c 8b",
+      "before": "56 51 8b 4c 24 3c 51 57 50 ff 52 1c"
+    },
+    {
+      "va": "0x5b0716",
+      "tags": [
+        "hooks.txt"
+      ],
+      "section": ".text",
+      "file_offset": 1771286,
+      "bytes": "8b 55 2c 8b 45 28 8d 75 28 2b d0 c1 fa 02 33 c9 85 d2 8b 54 24 28 76 38 8b ff 8b 18 8b 6c 24 1c",
+      "before": "24 20 80 01 00 00 0f 82 6a 01 00 00"
+    },
+    {
+      "va": "0x61a3a9",
+      "tags": [
+        "runtime-dependency"
+      ],
+      "section": ".text",
+      "file_offset": 2204585,
+      "bytes": "53 55 56 57 8b 7c 24 18 33 db 3b fb 89 1d bc 31 6a 00 0f 8c 07 06 00 00 8b 74 24 14 81 fe a0 0f",
+      "before": "ff ff ff 3b f0 7c be 5f 5e c2 04 00"
+    },
+    {
+      "va": "0x61ab73",
+      "tags": [
+        "hooks.txt"
+      ],
+      "section": ".text",
+      "file_offset": 2206579,
+      "bytes": "55 8b ec 83 ec 24 c6 45 ff 00 e8 98 26 00 00 8b 0d 70 45 68 00 39 41 1c 75 07 83 25 bc 31 6a 00",
+      "before": "58 32 6a 00 a3 10 46 68 00 c2 08 00"
+    },
+    {
+      "va": "0x8da61c",
+      "tags": [
+        "runtime-dependency"
+      ],
+      "section": ".data",
+      "file_offset": null,
+      "bytes": null,
+      "before": null
+    }
+  ],
+  "relocation_analysis": {
+    "blocks": 640,
+    "types": {
+      "3": 53228,
+      "0": 306
+    },
+    "targets_outside_sections": [],
+    "consumed_directory": true
+  },
+  "tls": {
+    "directory": [
+      "0x904000",
+      "0x904008",
+      "0x6a2d28",
+      "0x68133c",
+      "0x0",
+      "0x0"
+    ],
+    "callbacks": []
+  },
+  "entry_bytes": "6a 60 68 40 8e 65 00 e8 c4 3a 00 00 bf 94 00 00 00 8b c7 e8 60 1c 00 00 89 65 e8 8b f4 89 3e 56 ff 15 e0 20 65 00 8b 4e 10 89 0d d4 2c 6a 00 8b 46 04 a3 e0 2c 6a 00 8b 56 08 89 15 e4 2c 6a 00"
+}

@@ -1,0 +1,72 @@
+{
+  "exe_sha256": "612c6c45d6e675b11751fedb3a11d7674fa381cda1921ec852073464c3d5ba20",
+  "checks": [
+    {
+      "label": "0x45b2f8_racing8",
+      "address": "0x45b2f8",
+      "expected": "c7861c09000008000000",
+      "actual": "c7861c09000008000000",
+      "match": true
+    },
+    {
+      "label": "0x45b349_results9",
+      "address": "0x45b349",
+      "expected": "c7861c09000009000000",
+      "actual": "c7861c09000009000000",
+      "match": true
+    },
+    {
+      "label": "0x46d22f_inputOff",
+      "address": "0x46d22f",
+      "expected": "399d78030000",
+      "actual": "399d78030000",
+      "match": true
+    },
+    {
+      "label": "0x4935be_menuName",
+      "address": "0x4935be",
+      "expected": "6840ff6600",
+      "actual": "6840ff6600",
+      "match": true
+    },
+    {
+      "label": "0x493a94_menuName",
+      "address": "0x493a94",
+      "expected": "6840ff6600",
+      "actual": "6840ff6600",
+      "match": true
+    },
+    {
+      "label": "0x56c850_physics",
+      "address": "0x56c850",
+      "expected": "81ec14080000",
+      "actual": "81ec14080000",
+      "match": true
+    }
+  ],
+  "generated_files": {
+    "recomp_0114.c": "e38149e89fadb94527a69d2276bb0213724fa4faecb3249a483580b182c6525c",
+    "recomp_0124.c": "85db682b3afd3241024de9565f33560c3ed972d1e2368dd68a58dde9977fdf5e",
+    "recomp_0125.c": "30cb356ae1c24e5d66595895ba7976b678fab1a59a0e83272963fc766f4e12ee",
+    "recomp_0146.c": "e2cd4e4c3237f470cd60aa75c81c98f0478729dcbbf1d9d24fd5727915737057",
+    "recomp_0147.c": "799ca48fa05b969c7920d595c7d8f8fb0054de602d9796f26611dcd5b091eabe",
+    "recomp_0148.c": "fb9061c5528199f4684fa909abacb0e3222ce820b078b804cdad26389575278f",
+    "recomp_0222.c": "c871a76c78cd643f8a0e5a33d9e595e925187b411e9ddb8b517c3cad58b6ca0a",
+    "recomp_0669.c": "ead5c05650139c0be8ad7b6ad71ba4caa5f44adb2ca606be83d8ea0384ca3feb"
+  },
+  "patch_original_patterns_unique": true,
+  "scope": "Exact binary/source context audit; semantic naming cross checked pinned flatout2-vr source; no installed gameplay run",
+  "integration": {
+    "snapshot_path": "owner guest_runtime.cpp d3dDispatch Present token 0x7e002110 before defer",
+    "not_worker_dispatch": true,
+    "declaration": "extern C fo2ControlFrameSnapshot before anonymous namespace",
+    "syntax_exit_code": 0,
+    "native_component_exit_code": 0
+  },
+  "component_hashes": {
+    "control_state.h": "b3fc82d58d7b7b4e5fccf867839c21e84fb5396bd877a91049db5f2ab241575c",
+    "control_state.inc": "d9e6aebf79f7918c65dc542e857cbb9e94bc54a755d67ecacb4be43db88fa0b6",
+    "patch.json": "b2ee64ca982658b63f47437136c4538ece6163093f3ef83689639d6a89c4c61c",
+    "test_control_state.cpp": "8e9b23a3b798bd2f6f4a0134cdcc3a13ee022ebc0d6a6f7658db81b160a4d861"
+  }
+}

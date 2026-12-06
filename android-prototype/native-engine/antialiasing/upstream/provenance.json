@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/mattdesl/glsl-fxaa",
+  "commit": "6cf589554e182fc50ef8ec962e4550184cf4c940",
+  "files": [
+    {
+      "path": "fxaa.glsl",
+      "url": "https://raw.githubusercontent.com/mattdesl/glsl-fxaa/6cf589554e182fc50ef8ec962e4550184cf4c940/fxaa.glsl",
+      "sha256": "64ce9324771891eb1187e62fb2b7f010f60fe841ae85a722bb4e471b9fd0e86d"
+    },
+    {
+      "path": "LICENSE.md",
+      "url": "https://raw.githubusercontent.com/mattdesl/glsl-fxaa/6cf589554e182fc50ef8ec962e4550184cf4c940/LICENSE.md",
+      "sha256": "91515553fda3d86e82454bab0eb876a2cb9a31c0dcb8be640870fed624e53697"
+    }
+  ]
+}

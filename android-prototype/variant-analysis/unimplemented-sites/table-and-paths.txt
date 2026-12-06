@@ -1,0 +1,131 @@
+REGION 0x613457-0x613480
+00613457 sub esp, 0x2c
+0061345a and eax, 0x3f
+0061345d jmp dword ptr [eax*4 + 0x6841ae]
+00613464 fdiv st(0)
+00613466 add esp, 0x2c
+00613469 ret 
+0061346a add esp, 0x2c
+0061346d int 6
+0061346f fdivr st(0)
+00613471 add esp, 0x2c
+00613474 ret 
+00613475 add esp, 0x2c
+00613478 int 6
+0061347a fdiv st(0)
+0061347c add esp, 0x2c
+0061347f ret 
+REGION 0x563760-0x5637b0
+00563760 mov eax, dword ptr [edi + 4]
+00563763 mov dword ptr [esp + 0x34], ecx
+00563767 mov ecx, dword ptr [edi + 8]
+0056376a mov dword ptr [esp + 0x24], edx
+0056376e mov edx, dword ptr [edi]
+00563770 mov dword ptr [esp + 0x3c], ebx
+00563774 mov ebx, dword ptr [edi + 0x18]
+00563777 test ebx, ebx
+00563779 mov dword ptr [esp + 0x70], edx
+0056377d mov edx, dword ptr [edi + 0xc]
+00563780 mov dword ptr [esp + 0x74], eax
+00563784 mov eax, dword ptr [edi + 0x10]
+00563787 mov dword ptr [esp + 0x78], ecx
+0056378b mov ecx, dword ptr [edi + 0x14]
+0056378e mov dword ptr [esp + 0x80], edx
+00563795 mov dword ptr [esp + 0x84], eax
+0056379c mov dword ptr [esp + 0x88], ecx
+005637a3 jne 0x5635a6
+005637a9 mov eax, dword ptr [esp + 0x1c]
+005637ad test eax, eax
+REGION 0x42bcc0-0x42bd00
+0042bcc0 push ebp
+0042bcc1 lea ebp, [esp - 0x78]
+0042bcc5 sub esp, 0xdc
+0042bccb fld dword ptr [edi + 0x1db4]
+0042bcd1 lea eax, [edi + 0x1b0]
+0042bcd7 fmul dword ptr [eax + 0x14]
+0042bcda mov dword ptr [ebp + 0x34], eax
+0042bcdd mov eax, dword ptr [0x8da758]
+0042bce2 mov ecx, dword ptr [eax + 0x24]
+0042bce5 fmul dword ptr [0x67ddd0]
+0042bceb mov dword ptr [ebp - 4], eax
+0042bcee add eax, 0x1b4
+0042bcf3 push ebx
+0042bcf4 mov dword ptr [ebp + 0x38], eax
+0042bcf7 fstp dword ptr [ebp + 0x4c]
+0042bcfa push esi
+0042bcfb mov eax, 0x1040
+FLOAT DIVISION TABLE at0x6841ae (64 dword entries)
+0 0x6841ae -> 0x613464 relocated=True
+1 0x6841b2 -> 0x61346a relocated=True
+2 0x6841b6 -> 0x61346f relocated=True
+3 0x6841ba -> 0x613475 relocated=True
+4 0x6841be -> 0x61347a relocated=True
+5 0x6841c2 -> 0x613480 relocated=True
+6 0x6841c6 -> 0x613486 relocated=True
+7 0x6841ca -> 0x61348c relocated=True
+8 0x6841ce -> 0x613492 relocated=True
+9 0x6841d2 -> 0x6134ae relocated=True
+10 0x6841d6 -> 0x6134b3 relocated=True
+11 0x6841da -> 0x6134c9 relocated=True
+12 0x6841de -> 0x6134ce relocated=True
+13 0x6841e2 -> 0x6134ea relocated=True
+14 0x6841e6 -> 0x6134fa relocated=True
+15 0x6841ea -> 0x61350e relocated=True
+16 0x6841ee -> 0x61351e relocated=True
+17 0x6841f2 -> 0x61353e relocated=True
+18 0x6841f6 -> 0x613543 relocated=True
+19 0x6841fa -> 0x61355d relocated=True
+20 0x6841fe -> 0x613562 relocated=True
+21 0x684202 -> 0x613582 relocated=True
+22 0x684206 -> 0x613596 relocated=True
+23 0x68420a -> 0x6135ae relocated=True
+24 0x68420e -> 0x6135c2 relocated=True
+25 0x684212 -> 0x6135e2 relocated=True
+26 0x684216 -> 0x6135e7 relocated=True
+27 0x68421a -> 0x613601 relocated=True
+28 0x68421e -> 0x613606 relocated=True
+29 0x684222 -> 0x613626 relocated=True
+30 0x684226 -> 0x61363a relocated=True
+31 0x68422a -> 0x613652 relocated=True
+32 0x68422e -> 0x613666 relocated=True
+33 0x684232 -> 0x613686 relocated=True
+34 0x684236 -> 0x61368b relocated=True
+35 0x68423a -> 0x6136a5 relocated=True
+36 0x68423e -> 0x6136aa relocated=True
+37 0x684242 -> 0x6136ca relocated=True
+38 0x684246 -> 0x6136de relocated=True
+39 0x68424a -> 0x6136f6 relocated=True
+40 0x68424e -> 0x61370a relocated=True
+41 0x684252 -> 0x61372a relocated=True
+42 0x684256 -> 0x61372f relocated=True
+43 0x68425a -> 0x613749 relocated=True
+44 0x68425e -> 0x61374e relocated=True
+45 0x684262 -> 0x61376e relocated=True
+46 0x684266 -> 0x613782 relocated=True
+47 0x68426a -> 0x61379a relocated=True
+48 0x68426e -> 0x6137ae relocated=True
+49 0x684272 -> 0x6137ce relocated=True
+50 0x684276 -> 0x6137d3 relocated=True
+51 0x68427a -> 0x6137ed relocated=True
+52 0x68427e -> 0x6137f2 relocated=True
+53 0x684282 -> 0x613812 relocated=True
+54 0x684286 -> 0x613826 relocated=True
+55 0x68428a -> 0x61383e relocated=True
+56 0x68428e -> 0x613852 relocated=True
+57 0x684292 -> 0x613872 relocated=True
+58 0x684296 -> 0x613877 relocated=True
+59 0x68429a -> 0x613891 relocated=True
+60 0x68429e -> 0x613896 relocated=True
+61 0x6842a2 -> 0x6138b6 relocated=True
+62 0x6842a6 -> 0x6138ca relocated=True
+63 0x6842aa -> 0x6138e2 relocated=True
+INT SEED ORIGINS
+PHYSICS CALLERS / ALIASES
+0x5630d0 entry_kind=start callers=['0x42bcc0', '0x4c1f70', '0x4c2246', '0x4c2323', '0x4c2714', '0x4c2798', '0x4c27b1'] parents=[]
+0x42bcc0 entry_kind=start callers=['0x42b440', '0x42b660'] parents=[]
+0x4c1f70 entry_kind=start callers=['0x4c1ef0'] parents=[]
+0x4c2246 entry_kind=alias callers=[] parents=['0x4c1f70']
+0x4c2323 entry_kind=alias callers=[] parents=['0x4c1f70', '0x4c2246']
+0x4c2714 entry_kind=alias callers=[] parents=['0x4c1f70', '0x4c2246', '0x4c2323', '0x4c2798', '0x4c27b1']
+0x4c2798 entry_kind=alias callers=[] parents=['0x4c1f70', '0x4c2246', '0x4c2323', '0x4c2714', '0x4c27b1']
+0x4c27b1 entry_kind=alias callers=[] parents=['0x4c1f70', '0x4c2246', '0x4c2323', '0x4c2714', '0x4c2798']

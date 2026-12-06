@@ -1,0 +1,266 @@
+{
+  "status": "FlatOut 2 v0.7.1 uses the gamepad touch visibility toggle in both menus and races",
+  "application": {
+    "package": "flatout.com",
+    "versionName": "0.7.1",
+    "versionCode": 17,
+    "abi": "arm64-v8a",
+    "minSdk": 29,
+    "targetSdk": 35
+  },
+  "execution_location": "All new code generation, engine compilation and APK building on Android phone. No remote computation.",
+  "components": [
+    {
+      "name": "FlatOut2 PortMaster runtime",
+      "source": "https://github.com/badcats72/flatout2-portmaster",
+      "commit": "309425a70954afb27c2fb39958369b51b924bfbe",
+      "license": "MIT handwritten runtime; game/D3DX derivatives proprietary",
+      "local_changes": "native-engine/stage_integration.py and Android SDL_main wrapper; originals preserved"
+    },
+    {
+      "name": "SDL2",
+      "version": "2.32.10",
+      "library_sha256": "50a9142f9652c791c8021af803dea1f64dcb1d58ae262a58caa089d281af9ece",
+      "source_sha256": "5f5993c530f084535c65a6879e9b26ad441169b3e25d789d83287040a9ca5165",
+      "license": "zlib",
+      "provenance": "Previously built/verified Android arm64/API29 library retained before phone-only instruction; no new server build"
+    },
+    {
+      "name": "pcrecomp/NFS SDK",
+      "baseline": "35548b8d0fd8aa853da67edcf7cd6134f6b9cdc7",
+      "fourteen_patch_tree": "eb0a063ca15066f003c3d4be20a8ce0233c48896",
+      "sdk_commit": "50a2fe4b8037719c8ce577fbb4a471d5f2084d6b",
+      "local_x87_patch_sha256": "3a020556c72b69dc1ef7df17b26f9d00e0fd127d9a0b4e1e313f80999b869dfe",
+      "license": "MIT",
+      "note": "local x87 support explicitly versioned; runtime ABIheaders unchanged"
+    },
+    {
+      "name": "MojoShader",
+      "source": "pinned port third_party/mojoshader",
+      "license": "zlib",
+      "modified": false
+    },
+    {
+      "name": "libc++_shared.so",
+      "version": "NDK29.0.14206865",
+      "sha256": "0c52cfab2df0d957d8b346a2bdc5ae8d71feca2591924d77e1cd724d5bf74352",
+      "license": "LLVM Apache2.0 with exceptions; bundled NDK notices"
+    },
+    {
+      "name": "Graphics",
+      "implementation": "existing native D3D9/GLES renderer +MojoShader shader translation",
+      "driver": "system Android EGL/GLES, Adreno830; no driver replacement",
+      "device_probe": "android-prototype/local-toolchain/system-gles-probe.json",
+      "note": "No Wine/WineD3D/DXVK/Turnip/Gladio/Box64/Factory components in this APK path"
+    },
+    {
+      "name": "SDL disabled-HID JNI compatibility",
+      "version": "SDL2 2.32.10 unchanged official disabled branch",
+      "library": "libSDLhidcompat.so",
+      "sha256": "75409590a727894c9802309d7ba6c115c9ce35d10d334de478d230519d7832d6",
+      "bytes": 6592,
+      "source_sha256": "5fe7d091550e467df6bdc21b1d0b66ded245a366946803d97ca69f34ded7d131",
+      "license": "SDL zlib; Valve notice retained",
+      "raw_HID_backend": false,
+      "ordinary_Android_gamepads": "SDLControllerManager unchanged"
+    },
+    {
+      "name": "libavcodec.so",
+      "version": "FFmpeg7.1.1 VP3-only AndroidARM64",
+      "license": "LGPL2.1or later",
+      "sha256": "96f0c24aadbd69cec4f5336feaddb1f630ebfa9cb532219f9e673c2cfaa445a3",
+      "bytes": 365472,
+      "source": "https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz",
+      "build": "video-runtime/README.md"
+    },
+    {
+      "name": "libavutil.so",
+      "version": "FFmpeg7.1.1 VP3-only AndroidARM64",
+      "license": "LGPL2.1or later",
+      "sha256": "06a0fd4ddab41d2b833b96e790602c9b1d7952844c01641b6511999e3b228f69",
+      "bytes": 694784,
+      "source": "https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz",
+      "build": "video-runtime/README.md"
+    },
+    {
+      "name": "Game-state/HUD source research",
+      "source": "https://github.com/Saikava/flatout2-vr",
+      "commit": "3b609a6dc2e75ec16ca6849cc94929031ba074e2",
+      "license": "MIT",
+      "note": "Address/field reference; exact current EXE audited independently; native helpers staged separately"
+    },
+    {
+      "name": "Final-backbuffer FXAA",
+      "source": "https://github.com/mattdesl/glsl-fxaa",
+      "commit": "6cf589554e182fc50ef8ec962e4550184cf4c940",
+      "source_sha256": "64ce9324771891eb1187e62fb2b7f010f60fe841ae85a722bb4e471b9fd0e86d",
+      "license": "MIT repository + embedded BSD-3-Clause algorithm",
+      "local_changes": "native-engine/antialiasing/README.md",
+      "binary_notices": [
+        "assets/licenses/FXAA-MIT.txt",
+        "assets/licenses/FXAA-BSD-3-Clause.txt"
+      ]
+    }
+  ],
+  "build_tools": {
+    "clang": "21.1.8 nativeAndroid arm64 (DevKitcatalog21-r2)",
+    "lld": "21.1.8 nativeAndroid arm64",
+    "NDK_target_sysroot": "29.0.14206865 API29; x86host executables not used",
+    "tool_archive_sha256": "368bfc822fb6be9e622e3b9b9213ca313804c7c3f5c98502ef2c484b741f38cd",
+    "shared_tool_install": false
+  },
+  "inputs": {
+    "exe_md5": "40078c35de1366488d7c3dc761008cd4",
+    "exe_sha256": "612c6c45d6e675b11751fedb3a11d7674fa381cda1921ec852073464c3d5ba20",
+    "dll_sha256": "5edeed79f2359527a55b8189cfa8b9b121cd608d44eead905a0f3436938ad532",
+    "source_game_archives_bundled": false,
+    "original_files_or_saves_modified": false
+  },
+  "phone_tests": {
+    "menu": "v0.4 user gameplay confirmation retained; v0.5 pending",
+    "race": "v0.5 control and HUD change pending",
+    "image": "v0.5 HUD/projection/Canvas visual matching pending",
+    "sound": "v0.5 not newly tested",
+    "touch_gamepad": "new touch component tests passed; actual multitouch/gamepad pending",
+    "save_relaunch": "private copy and import Worker preserved; actual update/save test pending",
+    "background_exit_recovery": "touch release implemented; full native lifecycle remains a phone gate"
+  },
+  "generation": {
+    "manifest": "variant-build/local-split-generated/generated-manifest.json",
+    "exe_functions": 16034,
+    "dll_functions": 4872,
+    "lift_failures": 0,
+    "actual_C_units": 1551,
+    "source_partition": "Whole-function split proof retained for the baseline; v0.3 recomp_0100.c aspect stores/calls intentionally overridden, recorded in generated-manifest.json and reports/phone-run-20261116/aspect-patch/proof.json",
+    "unimplemented": {
+      "exe": {
+        "int": 16,
+        "override": 1,
+        "aam": 1
+      },
+      "dll": {
+        "3dnow": 2462,
+        "aas": 1
+      }
+    },
+    "notes": "Intentional division traps retained; AAM/AAS are decoded data aliases; optional3DNow installer gated off by existing native-probed CPUID/HLE; full indirect execution not verified."
+  },
+  "engine": {
+    "sha256": "83c26adac10598ea6e8565ad1b74fb0f7f7cefe9141221199c0c681d03f95db1",
+    "bytes": 85351320,
+    "native_units_compiled": 1562,
+    "gameplay_tested": false,
+    "runpath": "none; nativeClangTermux/rtlib automaticrpaths explicitlydisabled atlink",
+    "final_error_probes": "reports/v070/native/runtime-probe.json",
+    "native_options_probes": "reports/v070/native/runtime-probe.json",
+    "checks_reused_from": "Strict content/toolchain/dependency/object reuse in build/native-local; fresh release exact-helper EGL pixels and runtime startup probes in reports/v070/native; original stable gameplay is historical user evidence only",
+    "release_diagnostics": "native-engine/release_diagnostics.py staged policy; wrapper creates no log directory/file or redirects stdout/stderr; expensive active profiler/PERF/GPU/audio telemetry removed; OS startup errors remain"
+  },
+  "crash_fix": {
+    "original_log": "phone-crash-20261116/imported-flatout2-logs.zip",
+    "observed": "v0.1 import committed; no game-entry trace before process stops",
+    "confirmed_defect": "Java HIDDeviceManager constructor requires8JNIexports missing from HIDAPI=OFF SDL build",
+    "evidence": "phone-crash-20261116/sdl-jni-before.json",
+    "diagnostics": "Historical pre-v0.7.0 behavior; app-owned crash/logcat/ApplicationExitInfo collection removed for v0.7.0",
+    "game_engine_changed": true,
+    "note": "HID compatibility repair itself did not change game engine; v0.3 includes separately recorded rendering/video/CPU changes"
+  },
+  "baseline": {
+    "cpu": "game-process threads0-5; Prime6/7 excluded",
+    "default_render": "640x480",
+    "available_render": [
+      "Custom",
+      "640x480",
+      "720x480",
+      "960x540",
+      "1280x720",
+      "1600x720",
+      "current physical device mode"
+    ],
+    "fps_choices": [
+      30,
+      60,
+      100
+    ],
+    "default_fps": 30,
+    "anisotropy": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "default_af": 1,
+    "vp3_video_default": true,
+    "msaa_implemented": false,
+    "setup": "Android prelaunch settings; originalWin32dialog is not implemented",
+    "aspect_choices": [
+      "Auto",
+      "4:3",
+      "5:4",
+      "16:9",
+      "16:10",
+      "20:9",
+      "21:9"
+    ],
+    "render_bounds": {
+      "width": [
+        320,
+        4096
+      ],
+      "height": [
+        240,
+        2160
+      ],
+      "landscape": true,
+      "max_pixels": 8388608
+    },
+    "aspect_fit": "Largest exact integer ratio within requested bounds; camera uses effective numeric width/height, presenter preserves aspect"
+  },
+  "graphics_buffer_repair": {
+    "implementation": "GL_EXT_buffer_storage persistent-coherent dynamic vertex and index buffers; conservative GPU finish before hazard, mutable fallback",
+    "fragment_sha256": "72dfd1f626f005db500e82cbfe13f43849ddf38c60b5abd922def8542eb2f725",
+    "provenance": "native-engine/persistent-buffer/provenance.json",
+    "component_tests": "native-engine/persistent-buffer/system-gles-probe.json",
+    "performance_scope": "160 small updates/1MiB buffer + actual GPU draws in EGL microprobe; not gameplay FPS",
+    "installed_game_tested": false
+  },
+  "touch_controls": {
+    "reference_sha256": "fe265cf837f255f59cb0881df207bbd1b1f193ee59e3da7099e8c567aca73a84",
+    "style": "Canvas vectors, measured932x421 reference space, white outlines, yellow nitro, transparent dark fill",
+    "state": "owner-thread current-EXE GameFlow/race/player-input/menu-callback/physics snapshot; atomic UI poll; no pause-button toggle",
+    "bindings": "Up gas; Down brake; Left/Right steering/menu; LCtrl nitro; Space handbrake; R reset; C camera; Esc menu/back; Enter selection",
+    "release_policy": "mode/resize/focus/pause/cancel releases keys and quarantines held pointers",
+    "phone_tested": false
+  },
+  "hud_layout": {
+    "implementation": "Actual loaded Settings.HUD guest coordinate floats, no imitation instruments; original values restored outside ordinary single-view races",
+    "meterY_address": "0x8DC498",
+    "meterY_target": -386,
+    "mapY_address": "0x8DC668",
+    "mapY_target": -380,
+    "position_titleX_address": "0x8DC710",
+    "position_valueX_address": "0x8DC718",
+    "position_titleX_target": "640*56/932",
+    "limits": "map geometry varies by track; lap/background unchanged, visual fitting and nonordinary modes require phone checks"
+  },
+  "fps_readout": {
+    "position": "bottom center",
+    "source": "native renderer completed swap count, >=500ms sample; not cap label or View frame rate",
+    "phone_tested": false
+  },
+  "private_bundle": {
+    "optional": true,
+    "schema_version": 1,
+    "manifest_asset": "bundled-game/manifest.json",
+    "user_authorized_personal_build": true,
+    "existing_game_location": "internal files/game; valid existing copy skips extraction",
+    "excluded": [
+      "original Savegame",
+      "plugins and proxy DLLs",
+      "BAT and alternate language sets",
+      "keys/secrets"
+    ],
+    "no_distribution_authorized": true
+  }
+}

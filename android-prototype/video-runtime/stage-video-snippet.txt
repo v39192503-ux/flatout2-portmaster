@@ -1,0 +1,59 @@
+    # Android VP3 playback uses the isolated, pinned FFmpeg7.1.1 build. Official
+    # headers were probed on this phone: ctx codec_tag28; packet data24,size32;
+    # frame data0,linesize64,extended96,width104,height108,samples112,format116.
+    # Refuse another ABI under Android instead of trusting a matching SONAME.
+    video = 'runtime/native/fo2_video.c'
+    replace(video, '#include <stdint.h>', '#include <stdint.h>\n#include <limits.h>')
+    replace(video, '    void (*packet_free)(void**);', '''    void (*packet_free)(void**);
+#if defined(FO2_ANDROID_SDL)
+    int (*new_packet)(void*, int);
+    void (*packet_unref)(void*);
+    unsigned (*codec_version)(void);
+    unsigned (*util_version)(void);
+#endif''')
+    replace(video, '    static const char* const pairs[][2] = {', '''    static const char* const pairs[][2] = {
+#if defined(FO2_ANDROID_SDL)
+        {"libavcodec.so", "libavutil.so"},
+#endif''')
+    replace(video, '        LOAD(lav, packet_free, "av_packet_free");', '''        LOAD(lav, packet_free, "av_packet_free");
+#if defined(FO2_ANDROID_SDL)
+        LOAD(lav, new_packet, "av_new_packet");
+        LOAD(lav, packet_unref, "av_packet_unref");
+        LOAD(lav, codec_version, "avcodec_version");
+        LOAD(util, util_version, "avutil_version");
+        if (ff.codec_version() != ((61u << 16) | (19u << 8) | 101u) ||
+            ff.util_version() != ((59u << 16) | (39u << 8) | 100u)) {
+            fprintf(stderr, "[FO2 VIDEO] rejected unverified FFmpeg ABI: %u/%u\\n",
+                    ff.codec_version(), ff.util_version());
+            continue;
+        }
+#endif''')
+    original_threads = '    { const char* e = getenv("FO2_VIDEO_THREADS"); if (e && e[0]) ff.opt_set(s->ctx, "threads", e, 0); }'
+    replace(video, original_threads, '''#if defined(FO2_ANDROID_SDL)
+    { const char* e = getenv("FO2_VIDEO_THREADS");
+      int threads = e && e[0] ? atoi(e) : 2;
+      if (threads < 1) threads = 1;
+      if (threads > 2) threads = 2;
+      char count[8]; snprintf(count, sizeof count, "%d", threads);
+      ff.opt_set(s->ctx, "threads", count, 0); }
+#else
+''' + original_threads + '\n#endif')
+    original_packet = '''            p->data = (uint8_t*)ADDR(data);
+            p->size = (int)size;
+            int sent = ff.send_packet(s->ctx, s->packet);
+            p->data = NULL; p->size = 0;'''
+    replace(video, original_packet, '''#if defined(FO2_ANDROID_SDL)
+            /* av_new_packet owns and zero-pads AV_INPUT_BUFFER_PADDING_SIZE bytes.
+             * Guest queue memory has no such guarantee; never expose it directly. */
+            ff.packet_unref(s->packet);
+            int sent = -1;
+            if (size <= INT_MAX && ff.new_packet(s->packet, (int)size) >= 0) {
+                memcpy(p->data, (const void*)ADDR(data), size);
+                sent = ff.send_packet(s->ctx, s->packet);
+            } else {
+                fprintf(stderr, "[FO2 VIDEO] packet allocation failed (%u bytes)\\n", size);
+            }
+            ff.packet_unref(s->packet);
+#else
+''' + original_packet + '\n#endif')
+

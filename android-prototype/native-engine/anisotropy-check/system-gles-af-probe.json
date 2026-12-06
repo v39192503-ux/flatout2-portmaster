@@ -1,0 +1,91 @@
+{
+  "scope": "Native Android DevKit 16x16 EGL pbuffer; real system GLES texture parameter readback; no Activity or gameplay",
+  "gl_vendor": "Qualcomm",
+  "gl_renderer": "Adreno (TM) 830",
+  "gl_version": "OpenGL ES 3.2 V@0800.72 (GIT@3967b80d3b, Ica4ce9bea6, 1770914544) (Date:02/12/26)",
+  "extension_present": true,
+  "maximum_anisotropy": 16.0,
+  "texture_parameter_tests": [
+    {
+      "target": "2D",
+      "requested": 1,
+      "clamped": 1.0,
+      "readback": 1.0,
+      "gl_error": 0,
+      "passed": true
+    },
+    {
+      "target": "2D",
+      "requested": 2,
+      "clamped": 2.0,
+      "readback": 2.0,
+      "gl_error": 0,
+      "passed": true
+    },
+    {
+      "target": "2D",
+      "requested": 4,
+      "clamped": 4.0,
+      "readback": 4.0,
+      "gl_error": 0,
+      "passed": true
+    },
+    {
+      "target": "2D",
+      "requested": 8,
+      "clamped": 8.0,
+      "readback": 8.0,
+      "gl_error": 0,
+      "passed": true
+    },
+    {
+      "target": "2D",
+      "requested": 16,
+      "clamped": 16.0,
+      "readback": 16.0,
+      "gl_error": 0,
+      "passed": true
+    },
+    {
+      "target": "cube",
+      "requested": 1,
+      "clamped": 1.0,
+      "readback": 1.0,
+      "gl_error": 0,
+      "passed": true
+    },
+    {
+      "target": "cube",
+      "requested": 2,
+      "clamped": 2.0,
+      "readback": 2.0,
+      "gl_error": 0,
+      "passed": true
+    },
+    {
+      "target": "cube",
+      "requested": 4,
+      "clamped": 4.0,
+      "readback": 4.0,
+      "gl_error": 0,
+      "passed": true
+    },
+    {
+      "target": "cube",
+      "requested": 8,
+      "clamped": 8.0,
+      "readback": 8.0,
+      "gl_error": 0,
+      "passed": true
+    },
+    {
+      "target": "cube",
+      "requested": 16,
+      "clamped": 16.0,
+      "readback": 16.0,
+      "gl_error": 0,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,12 @@
+{
+  "component": "Optional real GLES anisotropy override",
+  "source": "flatout2-portmaster@309425a70954afb27c2fb39958369b51b924bfbe",
+  "source_files": {
+    "runtime/d3d9_gles/d3d9_gles_resources.h": "c214988029f992522cbe87338a78f0e098146c46113d79b898db1a7dc7638bab",
+    "runtime/d3d9_gles/d3d9_gles.cpp": "3b9fe67d159011842f3ecf84e0dbbb2f85feadc5ecf60f26da752e554096943c"
+  },
+  "patch_file_sha256": "c055350f86caf6c36ceb3998d676c1fd8253d247836238eb4f023a1674516777",
+  "contract": "Native entry validates --af 1|2|4|8|16 and sets FO2_AF before host/context startup. Default1.",
+  "behavior": "Current context extension/max queried lazily on first texture apply. Clamp to finite driver max. Pertexture sentinel ensures first write. Point-filtered textures use1. First filtered GPU parameter readback logged. Missing extension does not call extension parameters.",
+  "scope": "Exact replacement fragments only; stage helper and upstream files untouched."
+}

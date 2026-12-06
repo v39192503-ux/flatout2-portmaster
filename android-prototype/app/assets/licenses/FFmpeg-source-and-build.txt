@@ -1,0 +1,4 @@
+FFmpeg7.1.1 LGPL2.1-or-later; shared VP3-only libraries, GPL/nonfree disabled.
+Source:https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz
+SHA256:733984395e0dbbe5c046abda2dc49a5544e7e0e1e2366bba849222ae9e3a03b1
+Complete retained source/build configuration/probes:android-prototype/video-runtime/README.md in the accompanying project. No game videos are bundled.

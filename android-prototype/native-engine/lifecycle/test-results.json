@@ -1,0 +1,10 @@
+{
+  "command": [
+    "python3",
+    "-c",
+    "import ctypes;print(\"return\",ctypes.CDLL('/data/user/0/io.hezeai.devkitjobs.preview/cache/flatout2-local-toolchain-20261115/v06-lifecycle-probe/libtest_worker_lifecycle.so').run_worker_lifecycle_tests())"
+  ],
+  "exit_code": 0,
+  "stdout": "return 0\nPASS100 pause/resume cycles, owner-only callbacks, no background commands, repeated/early pause, normal parked stop, timeout, detach/rebind loss, pause-during-attach race\n",
+  "stderr": ""
+}

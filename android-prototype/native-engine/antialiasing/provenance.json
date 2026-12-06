@@ -1,0 +1,15 @@
+{
+  "component": "FXAA final scaler adaptation",
+  "version": "2026-11-16-v06",
+  "files": {
+    "make_fragment.py": "5f5f0f4b80aafc3e3aec9efb2ba088c8e0be25f86dd372b3ec2cd3b00471830e",
+    "fxaa_helper.h": "21cb844cfd5d5dc99dd23d550ebdd71ba18045026a9e3df488483112564e80bd",
+    "patch.json": "9d1b5d7691a44d4382cfbb74d02ac09a45c66582ccdfdd2e914882912a8da921",
+    "probe_scaler.inc": "5a917e3209d12fbf1e9866ec43ce9b0655128c9360f9dbdb0683863c0c0f76d1",
+    "probe.cpp": "2c3961423d6d8240e7f624577ac8f46d051f75a25152b781d29be5876ff4a51b",
+    "run_probe.py": "6ce5c55c21e02f5167ecea0cf4f08fcfe9dac87950acd9b01c426abd82dcee86",
+    "upstream/fxaa.glsl": "64ce9324771891eb1187e62fb2b7f010f60fe841ae85a722bb4e471b9fd0e86d",
+    "upstream/LICENSE.md": "91515553fda3d86e82454bab0eb876a2cb9a31c0dcb8be640870fed624e53697",
+    "upstream/provenance.json": "d89b77f308a4e7fbd23e638f0639e6b44ff826b097292afcc34387c3274ac20c"
+  }
+}

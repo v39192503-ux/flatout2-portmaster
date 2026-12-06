@@ -1,0 +1,18 @@
+{
+  "command": [
+    "javac",
+    "-source",
+    "8",
+    "-target",
+    "8",
+    "-cp",
+    "/data/user/0/io.hezeai.devkitjobs.preview/files/runtime/android-sdk/platforms/android-35/android.jar",
+    "-d",
+    "/storage/emulated/0/FlatOut 2/android-prototype/native-engine/bundled-game/api35-classes",
+    "/storage/emulated/0/FlatOut 2/android-prototype/app/src/flatout/com/GameData.java",
+    "/storage/emulated/0/FlatOut 2/android-prototype/app/src/flatout/com/BundledGame.java"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "warning: [options] bootstrap class path is not set in conjunction with -source 8\n  not setting the bootstrap class path may lead to class files that cannot run on JDK 8\n    --release 8 is recommended instead of -source 8 -target 8 because it sets the bootstrap class path automatically\nwarning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\n4 warnings\n"
+}
