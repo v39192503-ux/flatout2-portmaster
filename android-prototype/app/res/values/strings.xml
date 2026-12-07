@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bundled_game_01" formatted="false">"Invalid bundled block name: "</string>
+    <string name="bundled_game_02" formatted="false">"Unknown compression of the bundled data."</string>
+    <string name="bundled_game_03" formatted="false">"Wrong uncompressed block length."</string>
+    <string name="bundled_game_04" formatted="false">"Invalid bundled game file: "</string>
+    <string name="bundled_game_05" formatted="false">"Wrong number of bundled blocks."</string>
+    <string name="bundled_game_06" formatted="false">"Block lengths do not match the file size: "</string>
+    <string name="bundled_game_07" formatted="false">"This bundled game version is not supported."</string>
+    <string name="bundled_game_08" formatted="false">"The bundled game file list is incomplete."</string>
+    <string name="bundled_game_09" formatted="false">"Duplicate file: "</string>
+    <string name="bundled_game_10" formatted="false">"The bundled data exceeds 4 GiB."</string>
+    <string name="bundled_game_11" formatted="false">"Duplicate block or too many bundled blocks."</string>
+    <string name="bundled_game_12" formatted="false">"Missing bundled file: "</string>
+    <string name="bundled_game_13" formatted="false">"Wrong SHA-256 in the bundled manifest."</string>
+    <string name="bundled_game_14" formatted="false">"Invalid integer field: "</string>
+    <string name="bundled_game_15" formatted="false">"Size out of the allowed range: "</string>
+    <string name="bundled_game_16" formatted="false">"Game preparation cancelled. Starting again will continue with the verified files."</string>
+    <string name="bundled_game_17" formatted="false">"Invalid game preparation file name."</string>
+    <string name="bundled_game_18" formatted="false">"Unsafe game preparation path: "</string>
+    <string name="bundled_game_19" formatted="false">"The bundled manifest exceeds 1 MiB."</string>
+    <string name="bundled_game_20" formatted="false">"The bundled game manifest is corrupted. Reinstall the APK: "</string>
+    <string name="bundled_game_21" formatted="false">"Block is longer than the manifest says: "</string>
+    <string name="bundled_game_22" formatted="false">"Compressed block is truncated: "</string>
+    <string name="bundled_game_23" formatted="false">"Compressed block is longer than the manifest says: "</string>
+    <string name="bundled_game_24" formatted="false">"Decompressed block is longer than the manifest says: "</string>
+    <string name="bundled_game_25" formatted="false">"Compressed block is corrupted: "</string>
+    <string name="bundled_game_26" formatted="false">"Extra bytes after the compressed block: "</string>
+    <string name="bundled_game_27" formatted="false">"Bundled block is corrupted: "</string>
+    <string name="bundled_game_28" formatted="false">". Reinstall the APK."</string>
+    <string name="bundled_game_29" formatted="false">"The APK is missing block "</string>
+    <string name="bundled_game_30" formatted="false">". Reinstall the full APK."</string>
+    <string name="bundled_game_31" formatted="false">"Block compression is corrupted: "</string>
+    <string name="bundled_game_32" formatted="false">"The existing game copy is corrupted. Its files and saves were left unchanged: "</string>
+    <string name="bundled_game_33" formatted="false">"This APK has no bundled game. Use folder import."</string>
+    <string name="bundled_game_34" formatted="false">"Could not create the game preparation folder."</string>
+    <string name="bundled_game_35" formatted="false">"Could not check the preparation folder."</string>
+    <string name="bundled_game_36" formatted="false">"Unknown file in the preparation folder: "</string>
+    <string name="bundled_game_37" formatted="false">"Not enough space to prepare the game. Free up another "</string>
+    <string name="bundled_game_38" formatted="false">" MiB."</string>
+    <string name="bundled_game_39" formatted="false">"Could not remove the incomplete prepared file: "</string>
+    <string name="bundled_game_40" formatted="false">"Could not replace the corrupted prepared file: "</string>
+    <string name="bundled_game_41" formatted="false">"Could not restart the incomplete file: "</string>
+    <string name="bundled_game_42" formatted="false">"File checksum mismatch: "</string>
+    <string name="bundled_game_43" formatted="false">"Could not save the prepared file: "</string>
+    <string name="bundled_game_44" formatted="false">"Saves were found in the preparation folder. They were left unchanged."</string>
+    <string name="bundled_game_45" formatted="false">"Could not create the saves folder."</string>
+    <string name="bundled_game_46" formatted="false">"Could not finish preparing the game. Launch again to retry."</string>
+    <string name="controls_editor_01" formatted="false">"Controls setup"</string>
+    <string name="controls_editor_02" formatted="false">"Race"</string>
+    <string name="controls_editor_03" formatted="false">"Menu"</string>
+    <string name="controls_editor_04" formatted="false">"Show button"</string>
+    <string name="controls_editor_05" formatted="false">"Drag the selected button on the layout"</string>
+    <string name="controls_editor_06" formatted="false">"Reset this layout"</string>
+    <string name="controls_editor_07" formatted="false">"Cancel"</string>
+    <string name="controls_editor_08" formatted="false">"Save"</string>
+    <string name="controls_editor_09" formatted="false">" (hidden)"</string>
+    <string name="controls_editor_10" formatted="false">"Select a button"</string>
+    <string name="controls_editor_11" formatted="false">"As in the game"</string>
+    <string name="controls_editor_12" formatted="false">"Circle"</string>
+    <string name="controls_editor_13" formatted="false">"Oval"</string>
+    <string name="controls_editor_14" formatted="false">"Square"</string>
+    <string name="controls_editor_15" formatted="false">"Rectangle"</string>
+    <string name="controls_editor_16" formatted="false">"Button shape"</string>
+    <string name="controls_editor_17" formatted="false">"Button: "</string>
+    <string name="controls_editor_18" formatted="false">"Shape: "</string>
+    <string name="controls_editor_19" formatted="false">"Width relative to height: "</string>
+    <string name="controls_editor_20" formatted="false">"Size: "</string>
+    <string name="controls_editor_21" formatted="false">"No buttons"</string>
+    <string name="controls_editor_22" formatted="false">"Shape"</string>
+    <string name="controls_editor_23" formatted="false">"Size"</string>
+    <string name="controls_layout_01" formatted="false">"Up"</string>
+    <string name="controls_layout_02" formatted="false">"Down"</string>
+    <string name="controls_layout_03" formatted="false">"Left"</string>
+    <string name="controls_layout_04" formatted="false">"Right"</string>
+    <string name="controls_layout_05" formatted="false">"Gas"</string>
+    <string name="controls_layout_06" formatted="false">"Enter"</string>
+    <string name="controls_layout_07" formatted="false">"Brake"</string>
+    <string name="controls_layout_08" formatted="false">"Back"</string>
+    <string name="controls_layout_09" formatted="false">"Handbrake"</string>
+    <string name="controls_layout_10" formatted="false">"Nitro"</string>
+    <string name="controls_layout_11" formatted="false">"Reset to track"</string>
+    <string name="controls_layout_12" formatted="false">"Camera"</string>
+    <string name="controls_layout_13" formatted="false">"Pause"</string>
+    <string name="controls_layout_14" formatted="false">"Show or hide on-screen controls"</string>
+    <string name="controls_layout_15" formatted="false">"Close game"</string>
+    <string name="controls_layout_16" formatted="false">"Customize on-screen buttons"</string>
+    <string name="controls_layout_17" formatted="false">"Delete profile (Del)"</string>
+    <string name="cpu_settings_01" formatted="false">"CPU cores"</string>
+    <string name="cpu_settings_02" formatted="false">"Auto - Android scheduler"</string>
+    <string name="cpu_settings_03" formatted="false">"Core list unavailable. Using Auto."</string>
+    <string name="cpu_settings_04" formatted="false">" · type unknown"</string>
+    <string name="flat_out_up_controls_01" formatted="false">"Reset to track (R)"</string>
+    <string name="flat_out_up_controls_02" formatted="false">"Rear-view mirror"</string>
+    <string name="flat_out_up_controls_03" formatted="false">"Handbrake"</string>
+    <string name="flat_out_up_controls_04" formatted="false">"Change view"</string>
+    <string name="game_activity_01" formatted="false">"Game file check failed."</string>
+    <string name="game_activity_02" formatted="false">"Close the game?"</string>
+    <string name="game_activity_03" formatted="false">"Yes"</string>
+    <string name="game_activity_04" formatted="false">"No"</string>
+    <string name="game_activity_05" formatted="false">"Could not close the game. Try again."</string>
+    <string name="game_data_01" formatted="false">"Unsupported or corrupted file: "</string>
+    <string name="game_data_02" formatted="false">"The game copy is missing a file: "</string>
+    <string name="game_data_03" formatted="false">"The game saves folder is missing."</string>
+    <string name="graphics_settings_01" formatted="false">"Anti-aliasing"</string>
+    <string name="graphics_settings_02" formatted="false">"Anisotropic filtering"</string>
+    <string name="graphics_settings_03" formatted="false">"Texture quality"</string>
+    <string name="graphics_settings_04" formatted="false">"Draw distance"</string>
+    <string name="graphics_settings_05" formatted="false">"Bloom and blur (experimental)"</string>
+    <string name="graphics_settings_06" formatted="false">"Track detail"</string>
+    <string name="graphics_settings_07" formatted="false">"Car and tire reflections"</string>
+    <string name="graphics_settings_08" formatted="false">"Off"</string>
+    <string name="graphics_settings_09" formatted="false">"1× (off)"</string>
+    <string name="graphics_settings_10" formatted="false">"Game default"</string>
+    <string name="graphics_settings_11" formatted="false">"Very low"</string>
+    <string name="graphics_settings_12" formatted="false">"Low"</string>
+    <string name="graphics_settings_13" formatted="false">"Medium"</string>
+    <string name="graphics_settings_14" formatted="false">"High"</string>
+    <string name="graphics_settings_15" formatted="false">"Very high"</string>
+    <string name="graphics_settings_16" formatted="false">"On"</string>
+    <string name="graphics_settings_17" formatted="false">"Low"</string>
+    <string name="graphics_settings_18" formatted="false">"Medium"</string>
+    <string name="graphics_settings_19" formatted="false">"High"</string>
+    <string name="graphics_settings_20" formatted="false">"Performance"</string>
+    <string name="graphics_settings_21" formatted="false">"Balanced"</string>
+    <string name="graphics_settings_22" formatted="false">"Ultra (very heavy)"</string>
+    <string name="graphics_settings_23" formatted="false">"Custom"</string>
+    <string name="launch_settings_01" formatted="false">"Device screen: %d × %d (≈%.1f:9)"</string>
+    <string name="launch_settings_02" formatted="false">"Invalid resolution format."</string>
+    <string name="launch_settings_03" formatted="false">"Choose an available resolution."</string>
+    <string name="launch_settings_04" formatted="false">"Choose an aspect ratio."</string>
+    <string name="launch_settings_05" formatted="false">"Custom resolution: width 320–4096, height 240–2160, landscape, up to 8 MP."</string>
+    <string name="launch_settings_06" formatted="false">"The resolution is outside the allowed limits."</string>
+    <string name="launch_settings_07" formatted="false">"The chosen aspect ratio gives too small a frame. Increase the resolution."</string>
+    <string name="launch_settings_08" formatted="false">"Enter a width of 320–4096 and a height of 240–2160: landscape, up to 8 MP."</string>
+    <string name="launch_settings_09" formatted="false">"Choose an available anti-aliasing level."</string>
+    <string name="launcher_activity_01" formatted="false">"Could not read the game package: "</string>
+    <string name="launcher_activity_02" formatted="false">"Saves folder"</string>
+    <string name="launcher_activity_03" formatted="false">"Game folder / continue import"</string>
+    <string name="launcher_activity_04" formatted="false">"Settings"</string>
+    <string name="launcher_activity_05" formatted="false">"Rendering resolution"</string>
+    <string name="launcher_activity_06" formatted="false">"Width × height, pixels"</string>
+    <string name="launcher_activity_07" formatted="false">"Width"</string>
+    <string name="launcher_activity_08" formatted="false">"Height"</string>
+    <string name="launcher_activity_09" formatted="false">"Aspect ratio"</string>
+    <string name="launcher_activity_10" formatted="false">"Frame rate limit"</string>
+    <string name="launcher_activity_11" formatted="false">"Graphics settings"</string>
+    <string name="launcher_activity_12" formatted="false">"A lower resolution reduces the load. The aspect ratio fits the exact ratio into the chosen resolution without stretching. Auto keeps the dimensions."</string>
+    <string name="launcher_activity_13" formatted="false">"Cancel copying"</string>
+    <string name="launcher_activity_14" formatted="false">"Stopping the copy…"</string>
+    <string name="launcher_activity_15" formatted="false">"Play"</string>
+    <string name="launcher_activity_16" formatted="false">"Preparing the game…"</string>
+    <string name="launcher_activity_17" formatted="false">"Cancel"</string>
+    <string name="launcher_activity_18" formatted="false">"Continue unpacking"</string>
+    <string name="launcher_activity_19" formatted="false">" custom resolution, pixels"</string>
+    <string name="launcher_activity_20" formatted="false">"FXAA smooths the finished frame, including in-game text. AF sharpens textures at an angle; the available level depends on the GPU."</string>
+    <string name="launcher_activity_21" formatted="false">"Apply"</string>
+    <string name="launcher_activity_22" formatted="false">"Choose the game\'s Files folder."</string>
+    <string name="launcher_activity_23" formatted="false">"The game is already imported. A separate copy inside the app is used; the source files and saves are not changed."</string>
+    <string name="launcher_activity_24" formatted="false">"Choose the game\'s Files folder. The verified files will be copied into the app. The original game and its saves stay unchanged."</string>
+    <string name="launcher_activity_25" formatted="false">"No folder selected"</string>
+    <string name="launcher_activity_26" formatted="false">"Game folder"</string>
+    <string name="launcher_activity_27" formatted="false">"Choose Files folder / continue copying"</string>
+    <string name="launcher_activity_28" formatted="false">"Replacing the ready copy is not available: the app keeps the imported data and a separate Savegame folder."</string>
+    <string name="launcher_activity_29" formatted="false">"Game files required"</string>
+    <string name="launcher_activity_30" formatted="false">"Close"</string>
+    <string name="launcher_activity_31" formatted="false">"The system folder picker is not available."</string>
+    <string name="launcher_activity_32" formatted="false">"Saves"</string>
+    <string name="launcher_activity_33" formatted="false">"Could not start the game: "</string>
+    <string name="launcher_activity_34" formatted="false">"No folder selected. Tap the folder icon to continue."</string>
+    <string name="launcher_activity_35" formatted="false">"Could not save the settings. Free up space and try again."</string>
+    <string name="launcher_activity_36" formatted="false">"Could not save the core selection. Choose Auto or the available cores."</string>
+    <string name="launcher_activity_37" formatted="false">"Checking the game before launch…"</string>
+    <string name="launcher_activity_38" formatted="false">"The build is missing the game engine libmain.so. Launch is not possible."</string>
+    <string name="launcher_activity_39" formatted="false">"Could not open the game: "</string>
+    <string name="launcher_activity_40" formatted="false">"Wait for the game to finish."</string>
+    <string name="launcher_activity_41" formatted="false">"Reading the selected folder…"</string>
+    <string name="launcher_activity_42" formatted="false">"Deletion in progress."</string>
+    <string name="launcher_activity_43" formatted="false">"Copying in progress."</string>
+    <string name="launcher_activity_44" formatted="false">"Cancel operation"</string>
+    <string name="launcher_activity_45" formatted="false">"The saves folder is not available yet: "</string>
+    <string name="launcher_activity_46" formatted="false">"Could not read the saves folder."</string>
+    <string name="launcher_activity_47" formatted="false">"The saves folder is empty."</string>
+    <string name="launcher_activity_48" formatted="false">"In the Savegame folder:\n"</string>
+    <string name="launcher_activity_49" formatted="false">"Copy to game"</string>
+    <string name="launcher_activity_50" formatted="false">"Move to game"</string>
+    <string name="launcher_activity_51" formatted="false">"Copy from game"</string>
+    <string name="launcher_activity_52" formatted="false">"Move from game"</string>
+    <string name="launcher_activity_53" formatted="false">"Delete item"</string>
+    <string name="launcher_activity_54" formatted="false">"Choose the folder with the Savegame contents. Items with matching names are not replaced."</string>
+    <string name="launcher_activity_55" formatted="false">"Choose the destination folder. A Savegame folder will be created in it."</string>
+    <string name="launcher_activity_56" formatted="false">" After the copy is verified, the source files will be deleted."</string>
+    <string name="launcher_activity_57" formatted="false">"Choose folder"</string>
+    <string name="launcher_activity_58" formatted="false">"Choose file"</string>
+    <string name="launcher_activity_59" formatted="false">"Delete?"</string>
+    <string name="launcher_activity_60" formatted="false">"Delete “"</string>
+    <string name="launcher_activity_61" formatted="false">"” and all its contents?"</string>
+    <string name="launcher_activity_62" formatted="false">"Delete"</string>
+    <string name="launcher_activity_63" formatted="false">"The system file picker is not available."</string>
+    <string name="launcher_activity_64" formatted="false">"Could not read the saves."</string>
+    <string name="launcher_activity_65" formatted="false">"The folder is empty."</string>
+    <string name="launcher_activity_66" formatted="false">"Could not read the folder."</string>
+    <string name="launcher_activity_67" formatted="false">"Choose items"</string>
+    <string name="launcher_activity_68" formatted="false">"Continue"</string>
+    <string name="launcher_activity_69" formatted="false">"Choose at least one item."</string>
+    <string name="launcher_activity_70" formatted="false">"After the copy is verified, the source files will be deleted and the folders will stay."</string>
+    <string name="launcher_activity_71" formatted="false">"After the copy is verified, the source items and their contents will be deleted."</string>
+    <string name="launcher_activity_72" formatted="false">"Move the selected items?"</string>
+    <string name="launcher_activity_73" formatted="false">" Selected: "</string>
+    <string name="launcher_activity_74" formatted="false">"Move"</string>
+    <string name="launcher_activity_75" formatted="false">"Files moved. The source folders were left in place."</string>
+    <string name="launcher_activity_76" formatted="false">"Operation finished."</string>
+    <string name="launcher_activity_77" formatted="false">"Operation stopped. "</string>
+    <string name="launcher_activity_78" formatted="false">"\nCheck both folders: the copy or some of the source items may remain."</string>
+    <string name="launcher_activity_79" formatted="false">"Preparing to unpack…"</string>
+    <string name="launcher_activity_80" formatted="false">"Unpacking the game — "</string>
+    <string name="launcher_activity_81" formatted="false">" MiB"</string>
+    <string name="launcher_activity_82" formatted="false">"The game is ready."</string>
+    <string name="launcher_activity_83" formatted="false">"Unpacking stopped: "</string>
+    <string name="launcher_activity_84" formatted="false">"Preparing to copy…"</string>
+    <string name="launcher_activity_85" formatted="false">"Copying cancelled. The finished files were kept. Choose the same folder to continue."</string>
+    <string name="launcher_activity_86" formatted="false">"Could not read "</string>
+    <string name="launcher_activity_87" formatted="false">"The game was copied. Tap “Play”."</string>
+    <string name="launcher_activity_88" formatted="false">"Game preparation stopped: "</string>
+    <string name="launcher_activity_89" formatted="false">"The game is already copied. The existing copy was kept."</string>
+    <string name="launcher_activity_90" formatted="false">"Could not open the file list of the selected folder."</string>
+    <string name="launcher_activity_91" formatted="false">"The file is empty or its size is unknown: "</string>
+    <string name="launcher_activity_92" formatted="false">"Several files with the same name were found: "</string>
+    <string name="launcher_activity_93" formatted="false">"A required file is missing from the selected folder: "</string>
+    <string name="launcher_activity_94" formatted="false">"Checking FlatOut2.exe and d3dx9_30.dll before copying…"</string>
+    <string name="launcher_activity_95" formatted="false">"Unsupported FlatOut2.exe. The Zoom Platform build is required: 3,004,832 bytes, MD5 1f8cae2b47276ca134750ba438aa35ca."</string>
+    <string name="launcher_activity_96" formatted="false">"Unsupported d3dx9_30.dll. The official x86 file is required: 2,388,176 bytes, SHA-256 5edeed79f2359527a55b8189cfa8b9b121cd608d44eead905a0f3436938ad532."</string>
+    <string name="launcher_activity_97" formatted="false">"Could not save the copy state."</string>
+    <string name="launcher_activity_98" formatted="false">"Could not create the copy folder."</string>
+    <string name="launcher_activity_99" formatted="false">"The total size of the selected files is too large."</string>
+    <string name="launcher_activity_100" formatted="false">"Not enough space for the app. Free space needed: "</string>
+    <string name="launcher_activity_101" formatted="false">" MiB. The finished files were kept; copying can be continued."</string>
+    <string name="launcher_activity_102" formatted="false">"Copying "</string>
+    <string name="launcher_activity_103" formatted="false">"The source file changed during copying: "</string>
+    <string name="launcher_activity_104" formatted="false">"The app ran out of space. Free up space and continue copying."</string>
+    <string name="launcher_activity_105" formatted="false">"Could not read the file completely: "</string>
+    <string name="launcher_activity_106" formatted="false">"Could not save the copied file: "</string>
+    <string name="launcher_activity_107" formatted="false">"Could not save the copied file state."</string>
+    <string name="launcher_activity_108" formatted="false">"Could not create the folder for new saves."</string>
+    <string name="launcher_activity_109" formatted="false">"Could not finish preparing the game. The copied files were kept."</string>
+    <string name="minimal_controls_view_01" formatted="false">"FlatOut 2 controls"</string>
+    <string name="minimal_controls_view_02" formatted="false">"GAS"</string>
+    <string name="minimal_controls_view_03" formatted="false">"BRAKE"</string>
+    <string name="save_transfer_01" formatted="false">"No safe saves folder is available."</string>
+    <string name="save_transfer_02" formatted="false">"Operation cancelled."</string>
+    <string name="save_transfer_03" formatted="false">"Invalid file name."</string>
+    <string name="save_transfer_04" formatted="false">"Invalid path in the saves: "</string>
+    <string name="save_transfer_05" formatted="false">"The provider returned an incomplete file list. Try again later."</string>
+    <string name="save_transfer_06" formatted="false">"Could not read the selected folder."</string>
+    <string name="save_transfer_07" formatted="false">"The provider returned an incomplete file: "</string>
+    <string name="save_transfer_08" formatted="false">"Invalid or duplicate name in the selected folder: "</string>
+    <string name="save_transfer_09" formatted="false">"No access to the selected folder."</string>
+    <string name="save_transfer_10" formatted="false">"The provider returned a file of a different size: "</string>
+    <string name="save_transfer_11" formatted="false">"Could not read the file."</string>
+    <string name="save_transfer_12" formatted="false">"Could not open the file."</string>
+    <string name="save_transfer_13" formatted="false">"Could not open the source file."</string>
+    <string name="save_transfer_14" formatted="false">"The folder structure is too deep."</string>
+    <string name="save_transfer_15" formatted="false">"Links are not allowed in the saves folder."</string>
+    <string name="save_transfer_16" formatted="false">"Unsupported file: "</string>
+    <string name="save_transfer_17" formatted="false">"Could not create: "</string>
+    <string name="save_transfer_18" formatted="false">"Verification error: "</string>
+    <string name="save_transfer_19" formatted="false">"Loop or folder structure too deep."</string>
+    <string name="save_transfer_20" formatted="false">"The contents changed during verification."</string>
+    <string name="save_transfer_21" formatted="false">"Unexpected name in the copy: "</string>
+    <string name="save_transfer_22" formatted="false">"Link not allowed: "</string>
+    <string name="save_transfer_23" formatted="false">"The structure changed: "</string>
+    <string name="save_transfer_24" formatted="false">"The file changed or failed verification: "</string>
+    <string name="save_transfer_25" formatted="false">"Could not reliably save the copy state."</string>
+    <string name="save_transfer_26" formatted="false">"Could not check unfinished save operations."</string>
+    <string name="save_transfer_27" formatted="false">"Invalid temporary saves folder."</string>
+    <string name="save_transfer_28" formatted="false">"Invalid saves journal."</string>
+    <string name="save_transfer_29" formatted="false">"Could not check the temporary folder."</string>
+    <string name="save_transfer_30" formatted="false">"Invalid saves copy folder."</string>
+    <string name="save_transfer_31" formatted="false">"Wrong saves journal."</string>
+    <string name="save_transfer_32" formatted="false">"Wrong saves journal size."</string>
+    <string name="save_transfer_33" formatted="false">"Wrong name in the saves journal."</string>
+    <string name="save_transfer_34" formatted="false">"Invalid link in the temporary folder."</string>
+    <string name="save_transfer_35" formatted="false">"Saves recovery conflict: "</string>
+    <string name="save_transfer_36" formatted="false">"Could not verify the copy."</string>
+    <string name="save_transfer_37" formatted="false">"The source files changed after copying."</string>
+    <string name="save_transfer_38" formatted="false">"One source file is listed several times."</string>
+    <string name="save_transfer_39" formatted="false">"The source file changed: "</string>
+    <string name="save_transfer_40" formatted="false">"The selected items changed."</string>
+    <string name="save_transfer_41" formatted="false">"The selected folder is empty."</string>
+    <string name="save_transfer_42" formatted="false">"Could not create the temporary folder."</string>
+    <string name="save_transfer_43" formatted="false">"Could not create the temporary copy folder."</string>
+    <string name="save_transfer_44" formatted="false">"Could not read the temporary folder."</string>
+    <string name="save_transfer_45" formatted="false">"The file already exists: "</string>
+    <string name="save_transfer_46" formatted="false">". Existing saves were not replaced."</string>
+    <string name="save_transfer_47" formatted="false">"Could not save the copy journal."</string>
+    <string name="save_transfer_48" formatted="false">"Could not finish copying: "</string>
+    <string name="save_transfer_49" formatted="false">"Could not finish the copy journal."</string>
+    <string name="save_transfer_50" formatted="false">"The copy was saved, but the provider does not allow deleting the source file: "</string>
+    <string name="save_transfer_51" formatted="false">"The copy was saved, but the source file changed: "</string>
+    <string name="save_transfer_52" formatted="false">"The copy was verified, but the source file could not be deleted: "</string>
+    <string name="save_transfer_53" formatted="false">"Duplicate name: "</string>
+    <string name="save_transfer_54" formatted="false">"Could not create the folder: "</string>
+    <string name="save_transfer_55" formatted="false">"Could not read the selected file."</string>
+    <string name="save_transfer_56" formatted="false">"The selected file is not available."</string>
+    <string name="save_transfer_57" formatted="false">"The provider did not return the whole file."</string>
+    <string name="save_transfer_58" formatted="false">"The file already exists. The save was left unchanged."</string>
+    <string name="save_transfer_59" formatted="false">"Could not prepare a temporary copy."</string>
+    <string name="save_transfer_60" formatted="false">"The file copy failed verification."</string>
+    <string name="save_transfer_61" formatted="false">"Could not save the verified copy."</string>
+    <string name="save_transfer_62" formatted="false">"The selected item disappeared: "</string>
+    <string name="save_transfer_63" formatted="false">"The name Savegame is already taken by a file."</string>
+    <string name="save_transfer_64" formatted="false">"Could not create the Savegame folder."</string>
+    <string name="save_transfer_65" formatted="false">"The provider changed the folder name. The created folder was left at the destination."</string>
+    <string name="save_transfer_66" formatted="false">"An item with this name already exists: "</string>
+    <string name="save_transfer_67" formatted="false">"Copying did not finish. The created items were left in the selected folder. "</string>
+    <string name="save_transfer_68" formatted="false">"Deleting a link is not allowed."</string>
+    <string name="save_transfer_69" formatted="false">"Could not read: "</string>
+    <string name="save_transfer_70" formatted="false">"Could not delete: "</string>
+    <string name="save_transfer_71" formatted="false">"Link in the temporary folder."</string>
+    <string name="save_transfer_72" formatted="false">"Could not clean the temporary folder."</string>
+    <string name="save_transfer_73" formatted="false">"Could not clean the temporary folder: "</string>
+    <string name="savegame_lock_01" formatted="false">"Saves are busy. Quit the game or wait for the operation to finish."</string>
+    <string name="language_label" formatted="false">"Language"</string>
+    <string name="language_system" formatted="false">"System default"</string>
+    <string name="language_en" formatted="false">"English"</string>
+    <string name="language_pt" formatted="false">"Português (Brasil)"</string>
+    <string name="language_restart" formatted="false">"Language changed. Reopening…"</string>
+</resources>

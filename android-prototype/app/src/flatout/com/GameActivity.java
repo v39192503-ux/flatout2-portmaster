@@ -164,7 +164,7 @@ public final class GameActivity extends SDLActivity {
     private LaunchSettings launchSettings = LaunchSettings.defaults();
     @Override public void loadLibraries() {
         // SDLActivity catches this before JNI setup, surface creation or SDLMain.
-        if (!preflightPassed) throw new IllegalStateException("Проверка файлов игры не пройдена.");
+        if (!preflightPassed) throw new IllegalStateException(L.s(R.string.game_activity_01));
         GameData.log(this, "SDL native libraries: begin");
         super.loadLibraries();
         GameData.log(this, "SDL native libraries: loaded");
@@ -257,14 +257,14 @@ public final class GameActivity extends SDLActivity {
         if(mode!=FRONT_END&&mode!=IN_GAME_MENU)return;
         controls.suspend();
         android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(this)
-                .setTitle("Закрыть игру?").create();
+                .setTitle(L.s(R.string.game_activity_02)).create();
         android.widget.LinearLayout buttons=new android.widget.LinearLayout(this);
         buttons.setOrientation(android.widget.LinearLayout.HORIZONTAL);
         buttons.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         android.widget.Button yes=new android.widget.Button(this);
-        yes.setText("Да");
+        yes.setText(L.s(R.string.game_activity_03));
         android.widget.Button no=new android.widget.Button(this);
-        no.setText("Нет");
+        no.setText(L.s(R.string.game_activity_04));
         buttons.addView(yes,new android.widget.LinearLayout.LayoutParams(0,-2,1));
         buttons.addView(no,new android.widget.LinearLayout.LayoutParams(0,-2,1));
         dialog.setView(buttons);
@@ -275,7 +275,7 @@ public final class GameActivity extends SDLActivity {
                 // The guest can terminate its process without returning a result.
                 GameExitRequest.confirm(getNoBackupFilesDir(),getIntent().getStringExtra(GameExitRequest.SESSION));
             } catch (IOException error) {
-                android.widget.Toast.makeText(this,"Не удалось закрыть игру. Повторите попытку.",android.widget.Toast.LENGTH_SHORT).show();
+                android.widget.Toast.makeText(this,L.s(R.string.game_activity_05),android.widget.Toast.LENGTH_SHORT).show();
                 return;
             }
             exitRequested=true;

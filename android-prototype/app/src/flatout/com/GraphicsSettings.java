@@ -4,15 +4,15 @@ import java.util.Arrays;
 
 /** Presets and editable values for the startup graphics dialog. */
 final class GraphicsSettings {
-    static final String[] TITLES={"Сглаживание", "Анизотропная фильтрация", "Качество текстур", "Дальность прорисовки", "Свечение и размытие (эксперимент)", "Детализация трассы", "Отражения кузова и шин"};
-    static final String[][] LABELS={{"Выкл.","FXAA"},{"1× (выкл.)","2×","4×","8×","16×"},{"По игре","Очень низкое","Низкое","Среднее","Высокое","Очень высокое"},distanceLabels(),{"Выкл.","Вкл."},{"По игре","Низкая","Средняя","Высокая"},{"Выкл.","Вкл."}};
+    static final String[] TITLES={L.s(R.string.graphics_settings_01), L.s(R.string.graphics_settings_02), L.s(R.string.graphics_settings_03), L.s(R.string.graphics_settings_04), L.s(R.string.graphics_settings_05), L.s(R.string.graphics_settings_06), L.s(R.string.graphics_settings_07)};
+    static final String[][] LABELS={{L.s(R.string.graphics_settings_08),"FXAA"},{L.s(R.string.graphics_settings_09),"2×","4×","8×","16×"},{L.s(R.string.graphics_settings_10),L.s(R.string.graphics_settings_11),L.s(R.string.graphics_settings_12),L.s(R.string.graphics_settings_13),L.s(R.string.graphics_settings_14),L.s(R.string.graphics_settings_15)},distanceLabels(),{L.s(R.string.graphics_settings_08),L.s(R.string.graphics_settings_16)},{L.s(R.string.graphics_settings_10),L.s(R.string.graphics_settings_17),L.s(R.string.graphics_settings_18),L.s(R.string.graphics_settings_19)},{L.s(R.string.graphics_settings_08),L.s(R.string.graphics_settings_16)}};
     private static final int[][] VALUES={{0,1},{1,2,4,8,16},{-1,0,1,2,3,4},distanceValues(),{0,1},{-1,0,1,2},{0,1}};
-    private static String[] distanceLabels(){String[] labels=new String[102];labels[0]="По игре";for(int i=0;i<=100;i++)labels[i+1]=Integer.toString(i);return labels;}
+    private static String[] distanceLabels(){String[] labels=new String[102];labels[0]=L.s(R.string.graphics_settings_10);for(int i=0;i<=100;i++)labels[i+1]=Integer.toString(i);return labels;}
     private static int[] distanceValues(){int[] values=new int[102];values[0]=-1;for(int i=0;i<=100;i++)values[i+1]=i;return values;}
     enum Preset {
-        PERFORMANCE("Производительность",new int[]{0,1,1,50,0,0,1}), BALANCE("Баланс",new int[]{0,4,2,80,0,1,1}),
-        ULTRA("Default",new int[]{0,1,-1,-1,0,-1,1}), LOWEST("Ультрa гoвнищe",new int[]{0,1,0,0,0,0,0}),
-        CUSTOM("Свои настройки",null);
+        PERFORMANCE(L.s(R.string.graphics_settings_20),new int[]{0,1,1,50,0,0,1}), BALANCE(L.s(R.string.graphics_settings_21),new int[]{0,4,2,80,0,1,1}),
+        ULTRA("Default",new int[]{0,1,-1,-1,0,-1,1}), LOWEST(L.s(R.string.graphics_settings_22),new int[]{0,1,0,0,0,0,0}),
+        CUSTOM(L.s(R.string.graphics_settings_23),null);
         final String title; final int[] values;
         Preset(String title,int[] values){this.title=title;this.values=values;}
     }

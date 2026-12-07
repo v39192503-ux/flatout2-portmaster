@@ -27,18 +27,18 @@ final class FlatOutUpControls {
 
     private static final Button[] BUTTONS = new Button[COUNT];
     static {
-        add(PAUSE, "Пауза", 111, WIDTH - BUTTON_EDGE_INSET - TOP_BUTTON_SIZE, 23,
+        add(PAUSE, L.s(R.string.controls_layout_13), 111, WIDTH - BUTTON_EDGE_INSET - TOP_BUTTON_SIZE, 23,
                 TOP_BUTTON_SIZE, TOP_BUTTON_SIZE, 40);
-        add(RESET, "Вернуть на трассу (R)", 46, BUTTON_EDGE_INSET, 23,
+        add(RESET, L.s(R.string.flat_out_up_controls_01), 46, BUTTON_EDGE_INSET, 23,
                 TOP_BUTTON_SIZE, TOP_BUTTON_SIZE, 56);
-        add(PAGE_DOWN, "Зеркало заднего вида", 93, 2472, 584, 133, 111, 15);
+        add(PAGE_DOWN, L.s(R.string.flat_out_up_controls_02), 93, 2472, 584, 133, 111, 15);
         add(NITRO, "NITRO", 113, 252, 532, 290, 138, 69);
-        add(LEFT, "Влево", 21, 183, 727, 207, 207, 104);
-        add(RIGHT, "Вправо", 22, 404, 727, 207, 207, 104);
-        add(BRAKE, "Тормоз", 20, 2078, 727, 207, 207, 104);
+        add(LEFT, L.s(R.string.controls_layout_03), 21, 183, 727, 207, 207, 104);
+        add(RIGHT, L.s(R.string.controls_layout_04), 22, 404, 727, 207, 207, 104);
+        add(BRAKE, L.s(R.string.controls_layout_07), 20, 2078, 727, 207, 207, 104);
         add(GAS, "Up", 19, 2299, 727, 207, 207, 104);
-        add(HANDBRAKE, "Ручник", 62, 2072, 1011, 290, 138, 69);
-        add(CAMERA, "Смена вида", 31, BUTTON_EDGE_INSET, HEIGHT - 18 - GEAR_SIZE,
+        add(HANDBRAKE, L.s(R.string.flat_out_up_controls_03), 62, 2072, 1011, 290, 138, 69);
+        add(CAMERA, L.s(R.string.flat_out_up_controls_04), 31, BUTTON_EDGE_INSET, HEIGHT - 18 - GEAR_SIZE,
                 GEAR_SIZE, GEAR_SIZE, (GEAR_SIZE + 1) / 2);
     }
 

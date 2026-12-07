@@ -347,11 +347,11 @@ public final class ControlsLayout {
             case DELETE_PROFILE:return race?0:112;default:return 0;}
     }
     public static String description(int id,boolean race) {
-        switch(id){case UP:return "Вверх";case DOWN:return "Вниз";case LEFT:return "Влево";case RIGHT:return "Вправо";case GAS:return race?"Газ":"Ввод";
-            case BRAKE:return race?"Тормоз":"Назад";case HANDBRAKE:return "Ручной тормоз";
-            case NITRO:return "Нитро";case RESET:return "Вернуть на трассу";case CAMERA:return "Камера";
-            case PAUSE:return "Пауза";case TOGGLE:return "Показать или скрыть экранное управление";
-            case EXIT:return "Закрыть игру";case EDITOR:return "Настроить экранные кнопки";case DELETE_PROFILE:return "Удалить профиль (Del)";
+        switch(id){case UP:return L.s(R.string.controls_layout_01);case DOWN:return L.s(R.string.controls_layout_02);case LEFT:return L.s(R.string.controls_layout_03);case RIGHT:return L.s(R.string.controls_layout_04);case GAS:return race?L.s(R.string.controls_layout_05):L.s(R.string.controls_layout_06);
+            case BRAKE:return race?L.s(R.string.controls_layout_07):L.s(R.string.controls_layout_08);case HANDBRAKE:return L.s(R.string.controls_layout_09);
+            case NITRO:return L.s(R.string.controls_layout_10);case RESET:return L.s(R.string.controls_layout_11);case CAMERA:return L.s(R.string.controls_layout_12);
+            case PAUSE:return L.s(R.string.controls_layout_13);case TOGGLE:return L.s(R.string.controls_layout_14);
+            case EXIT:return L.s(R.string.controls_layout_15);case EDITOR:return L.s(R.string.controls_layout_16);case DELETE_PROFILE:return L.s(R.string.controls_layout_17);
             default:return "";}
     }
 }

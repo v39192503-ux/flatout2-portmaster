@@ -35,7 +35,7 @@ final class LaunchSettings {
     private static final String KEY_TEXTURE="texture_quality", KEY_DISTANCE="view_distance", KEY_GRAPHICS_PRESET="graphics_preset", KEY_POST_PROCESSING="post_processing", KEY_TRACK_DETAIL="track_detail", KEY_CAR_REFLECTIONS="car_reflections";
     private static final String EXTRA_TEXTURE="flatout.com.texture_quality", EXTRA_DISTANCE="flatout.com.view_distance", EXTRA_GRAPHICS_PRESET="flatout.com.graphics_preset", EXTRA_POST_PROCESSING="flatout.com.post_processing", EXTRA_TRACK_DETAIL="flatout.com.track_detail", EXTRA_CAR_REFLECTIONS="flatout.com.car_reflections";
     static final String KEY_AA="antialiasing", EXTRA_AA="flatout.com.antialiasing";
-    static final String[] AA_VALUES={"off","fxaa"}, AA_LABELS={"Выкл.","FXAA"};
+    static final String[] AA_VALUES={"off","fxaa"}, AA_LABELS={L.s(R.string.graphics_settings_08),"FXAA"};
 
     private static void rebuildChoices(String device,String label){
         int n=FIXED_RENDERS.length+1+(device==null?0:1);RENDERS=new String[n];RENDER_LABELS=new String[n];
@@ -47,7 +47,7 @@ final class LaunchSettings {
         int w=Math.max(width,height),h=Math.min(width,height);if(!validDimensions(w,h))return;
         deviceWidth=w;deviceHeight=h;String numeric=w+"x"+h;
         for(String fixed:FIXED_RENDERS)if(fixed.equals(numeric)){rebuildChoices(null,null);return;}
-        rebuildChoices(numeric,String.format(Locale.ROOT,"Экран устройства: %d × %d (≈%.1f:9)",w,h,9.0*w/h));
+        rebuildChoices(numeric,String.format(Locale.ROOT,L.s(R.string.launch_settings_01),w,h,9.0*w/h));
     }
     static void configureDevice(Context context){WindowManager manager=(WindowManager)context.getSystemService(Context.WINDOW_SERVICE);if(manager!=null){Display display=manager.getDefaultDisplay();if(display!=null){Display.Mode mode=display.getMode();configureDevice(mode.getPhysicalWidth(),mode.getPhysicalHeight());}}}
     static boolean validDimensions(int width,int height){return width>=320&&width<=4096&&height>=240&&height<=2160&&width>=height&&(long)width*height<=8388608;}
@@ -55,18 +55,18 @@ final class LaunchSettings {
     private static boolean allowedAspect(String value){for(String a:ASPECTS)if(a.equals(value))return true;return false;}
     private static int safeFps(int fps){return fps==100?100:fps==60?60:30;}
     private static int safeAf(int candidate){for(int a:AF_LEVELS)if(a==candidate)return a;return 1;}
-    private static int[] dimensions(String numeric){if(numeric==null||!numeric.matches("[0-9]{3,4}x[0-9]{3,4}"))throw new IllegalArgumentException("Неверный формат разрешения.");String[] p=numeric.split("x");return new int[]{Integer.parseInt(p[0]),Integer.parseInt(p[1])};}
+    private static int[] dimensions(String numeric){if(numeric==null||!numeric.matches("[0-9]{3,4}x[0-9]{3,4}"))throw new IllegalArgumentException(L.s(R.string.launch_settings_02));String[] p=numeric.split("x");return new int[]{Integer.parseInt(p[0]),Integer.parseInt(p[1])};}
     private static int gcd(int a,int b){while(b!=0){int r=a%b;a=b;b=r;}return a;}
     /** UI factory rejects invalid choices; it never silently launches fallback resolution. */
     static LaunchSettings selected(String choice,int customWidth,int customHeight,String aspect,int fps,int af,boolean videos){
-        if(!allowedChoice(choice))throw new IllegalArgumentException("Выберите доступное разрешение.");
-        if(!allowedAspect(aspect))throw new IllegalArgumentException("Выберите формат кадра.");
-        if(!validDimensions(customWidth,customHeight))throw new IllegalArgumentException("Своё разрешение: ширина 320–4096, высота 240–2160, горизонтальный кадр, до 8 Мп.");
+        if(!allowedChoice(choice))throw new IllegalArgumentException(L.s(R.string.launch_settings_03));
+        if(!allowedAspect(aspect))throw new IllegalArgumentException(L.s(R.string.launch_settings_04));
+        if(!validDimensions(customWidth,customHeight))throw new IllegalArgumentException(L.s(R.string.launch_settings_05));
         int[] bounds="custom".equals(choice)?new int[]{customWidth,customHeight}:dimensions(choice);
-        if(!validDimensions(bounds[0],bounds[1]))throw new IllegalArgumentException("Разрешение выходит за допустимые границы.");
+        if(!validDimensions(bounds[0],bounds[1]))throw new IllegalArgumentException(L.s(R.string.launch_settings_06));
         int w=bounds[0],h=bounds[1];
         if(!"Auto".equals(aspect)){String[] parts=aspect.split(":");int n=Integer.parseInt(parts[0]),d=Integer.parseInt(parts[1]),g=gcd(n,d);n/=g;d/=g;int k=Math.min(w/n,h/d);w=k*n;h=k*d;}
-        if(!validDimensions(w,h))throw new IllegalArgumentException("Выбранный формат даёт слишком маленький кадр. Увеличьте разрешение.");
+        if(!validDimensions(w,h))throw new IllegalArgumentException(L.s(R.string.launch_settings_07));
         return new LaunchSettings(w+"x"+h,choice,customWidth,customHeight,aspect,safeFps(fps),safeAf(af),videos);
     }
     static LaunchSettings fromDraft(String choice,String width,String height,String aspect,int fps,int af,boolean videos,LaunchSettings previous){
@@ -74,7 +74,7 @@ final class LaunchSettings {
         int w=-1,h=-1;
         if(width.matches("[0-9]{3,4}")&&height.matches("[0-9]{3,4}")){w=Integer.parseInt(width);h=Integer.parseInt(height);}
         if(!validDimensions(w,h)){
-            if("custom".equals(choice))throw new IllegalArgumentException("Введите ширину 320–4096 и высоту 240–2160: горизонтальный кадр, до 8 Мп.");
+            if("custom".equals(choice))throw new IllegalArgumentException(L.s(R.string.launch_settings_08));
             LaunchSettings saved=previous==null?defaults():previous;w=saved.customWidth;h=saved.customHeight;
         }
         return selected(choice,w,h,aspect,fps,af,videos);
@@ -91,7 +91,7 @@ final class LaunchSettings {
         antialiasing=checked.value(0)==1?"fxaa":"off";textureQuality=checked.value(2);viewDistance=checked.value(3);graphicsPreset=checked.preset().name();postProcessing=checked.value(4)==1;trackDetail=checked.value(5);carReflections=checked.value(6)==1;
     }
     LaunchSettings withGraphics(int[] graphics,String preset){return new LaunchSettings(this,graphics,preset);}
-    LaunchSettings withAntialiasing(String aa){if(!"off".equals(aa)&&!"fxaa".equals(aa))throw new IllegalArgumentException("Выберите доступное сглаживание.");return withGraphics(new int[]{"fxaa".equals(aa)?1:0,anisotropy,textureQuality,viewDistance,postProcessing?1:0,trackDetail,carReflections?1:0},graphicsPreset);}
+    LaunchSettings withAntialiasing(String aa){if(!"off".equals(aa)&&!"fxaa".equals(aa))throw new IllegalArgumentException(L.s(R.string.launch_settings_09));return withGraphics(new int[]{"fxaa".equals(aa)?1:0,anisotropy,textureQuality,viewDistance,postProcessing?1:0,trackDetail,carReflections?1:0},graphicsPreset);}
     int[] graphicsValues(){return new int[]{aaIndex(),anisotropy,textureQuality,viewDistance,postProcessing?1:0,trackDetail,carReflections?1:0};}
     int aaIndex(){return "fxaa".equals(antialiasing)?1:0;}
     private static int[] readGraphics(String aa,int af,int texture,int distance,boolean effects,

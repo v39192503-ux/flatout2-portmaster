@@ -34,7 +34,7 @@ final class SavegameLock implements AutoCloseable {
     }
 
     private static IOException busy() {
-        return new IOException("Сохранения заняты. Завершите игру или дождитесь окончания операции.");
+        return new IOException(L.s(R.string.savegame_lock_01));
     }
 
     @Override public void close() throws IOException {

@@ -121,10 +121,10 @@ public final class ControlsEditor {
             sidebar.setMotionEventSplittingEnabled(false);
             sidebar.setPadding(dp(8), dp(6), dp(8), dp(6));
             root.addView(sidebar, new LinearLayout.LayoutParams(dp(245), -1));
-            TextView title = label("Настройка управления", 18);
+            TextView title = label(L.s(R.string.controls_editor_01), 18);
             sidebar.addView(title);
             LinearLayout tabs = new LinearLayout(context);
-            raceTab = button("Гонка"); menuTab = button("Меню");
+            raceTab = button(L.s(R.string.controls_editor_02)); menuTab = button(L.s(R.string.controls_editor_03));
             tabs.addView(raceTab, new LinearLayout.LayoutParams(0, dp(48), 1));
             tabs.addView(menuTab, new LinearLayout.LayoutParams(0, dp(48), 1));
             sidebar.addView(tabs);
@@ -144,7 +144,7 @@ public final class ControlsEditor {
             panel.setMotionEventSplittingEnabled(false);
             options.addView(panel);
             visibility = new Switch(context);
-            visibility.setText("Показывать кнопку");
+            visibility.setText(L.s(R.string.controls_editor_04));
             visibility.setTextColor(Color.WHITE);
             visibility.setMinHeight(dp(44));
             panel.addView(visibility);
@@ -192,9 +192,9 @@ public final class ControlsEditor {
                 @Override public void onStartTrackingTouch(SeekBar bar) { preview.cancelDrag(); }
                 @Override public void onStopTrackingTouch(SeekBar bar) { }
             });
-            TextView hint = label("Перетащите выбранную кнопку на схеме", 13);
+            TextView hint = label(L.s(R.string.controls_editor_05), 13);
             panel.addView(hint);
-            Button reset = button("Сбросить эту раскладку");
+            Button reset = button(L.s(R.string.controls_editor_06));
             panel.addView(reset);
             reset.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
@@ -204,7 +204,7 @@ public final class ControlsEditor {
                 }
             });
             LinearLayout actions = new LinearLayout(context);
-            Button cancel = button("Отмена"), save = button("Сохранить");
+            Button cancel = button(L.s(R.string.controls_editor_07)), save = button(L.s(R.string.controls_editor_08));
             actions.addView(cancel, new LinearLayout.LayoutParams(0, dp(50), 1));
             actions.addView(save, new LinearLayout.LayoutParams(0, dp(50), 1));
             sidebar.addView(actions);
@@ -264,14 +264,14 @@ public final class ControlsEditor {
             for (int i = 0; i < choices.length; i++) {
                 int id = choices[i];
                 labels[i] = ControlsLayout.descriptionFor(id, category, draft.isFlatOutUp())
-                        + (draft.isHidden(category, id) ? " (скрыта)" : "");
+                        + (draft.isHidden(category, id) ? L.s(R.string.controls_editor_09) : "");
             }
-            showChoices("Выберите кнопку", labels, (dialog, which) -> {
+            showChoices(L.s(R.string.controls_editor_10), labels, (dialog, which) -> {
                 if (race == category && which >= 0 && which < choices.length) select(choices[which]);
             });
         }
         private static final String[] SHAPE_NAMES = {
-                "Как в игре", "Круг", "Овал", "Квадрат", "Прямоугольник"
+                L.s(R.string.controls_editor_11), L.s(R.string.controls_editor_12), L.s(R.string.controls_editor_13), L.s(R.string.controls_editor_14), L.s(R.string.controls_editor_15)
         };
         private static final ControlCustomization.ButtonShape[] SHAPES = {
                 ControlCustomization.ButtonShape.DEFAULT, ControlCustomization.ButtonShape.CIRCLE,
@@ -283,7 +283,7 @@ public final class ControlsEditor {
             preview.cancelDrag();
             final boolean category = race;
             final int id = selected;
-            showChoices("Форма кнопки", SHAPE_NAMES, (dialog, which) -> {
+            showChoices(L.s(R.string.controls_editor_16), SHAPE_NAMES, (dialog, which) -> {
                 if (race == category && selected == id && which >= 0 && which < SHAPES.length) {
                     draft.setShape(category, id, SHAPES[which]);
                     refreshSelection();
@@ -293,7 +293,7 @@ public final class ControlsEditor {
         private void showChoices(String title, String[] items, DialogInterface.OnClickListener selectItem) {
             if (choicesDialog != null) return;
             choicesDialog = new AlertDialog.Builder(context).setTitle(title).setItems(items, selectItem)
-                    .setNegativeButton("Отмена", null).create();
+                    .setNegativeButton(L.s(R.string.controls_editor_07), null).create();
             choicesDialog.setOnDismissListener(dialog -> {
                 if (choicesDialog == dialog) choicesDialog = null;
             });
@@ -307,29 +307,29 @@ public final class ControlsEditor {
             visibility.setEnabled(enabled);
             shapeButton.setEnabled(enabled);
             if (enabled) {
-                controls.setText("Кнопка: " + ControlsLayout.descriptionFor(selected, race, draft.isFlatOutUp())
-                        + (draft.isHidden(race, selected) ? " (скрыта)" : "") + " ▾");
+                controls.setText(L.s(R.string.controls_editor_17) + ControlsLayout.descriptionFor(selected, race, draft.isFlatOutUp())
+                        + (draft.isHidden(race, selected) ? L.s(R.string.controls_editor_09) : "") + " ▾");
                 ControlCustomization.ButtonShape selectedShape = draft.shape(race, selected);
                 int shapeIndex = 0;
                 for (int i = 0; i < SHAPES.length; i++)
                     if (SHAPES[i] == selectedShape) shapeIndex = i;
-                shapeButton.setText("Форма: " + SHAPE_NAMES[shapeIndex] + " ▾");
+                shapeButton.setText(L.s(R.string.controls_editor_18) + SHAPE_NAMES[shapeIndex] + " ▾");
                 boolean hasAspect = selectedShape.hasAspectRatio();
                 aspectLabel.setVisibility(hasAspect ? View.VISIBLE : View.GONE);
                 aspect.setVisibility(hasAspect ? View.VISIBLE : View.GONE);
                 float ratio = draft.aspectRatio(race, selected);
-                aspectLabel.setText("Ширина от высоты: " + Math.round(ratio * 100) + "%");
+                aspectLabel.setText(L.s(R.string.controls_editor_19) + Math.round(ratio * 100) + "%");
                 aspect.setProgress(Math.round((ratio - ControlCustomization.MIN_ASPECT_RATIO) * 100));
                 int percent = Math.round(draft.size(race, selected) * 100);
-                sizeLabel.setText("Размер: " + percent + "%");
+                sizeLabel.setText(L.s(R.string.controls_editor_20) + percent + "%");
                 size.setProgress(percent - MIN_PERCENT);
                 visibility.setChecked(!draft.isHidden(race, selected));
             } else {
-                controls.setText("Нет кнопок");
-                shapeButton.setText("Форма");
+                controls.setText(L.s(R.string.controls_editor_21));
+                shapeButton.setText(L.s(R.string.controls_editor_22));
                 aspectLabel.setVisibility(View.GONE);
                 aspect.setVisibility(View.GONE);
-                sizeLabel.setText("Размер");
+                sizeLabel.setText(L.s(R.string.controls_editor_23));
                 visibility.setChecked(false);
             }
             updating = false;

@@ -74,12 +74,12 @@ public final class CpuSettings {
         private boolean updating;
         private Selection(Context context,LinearLayout parent) {
             this.context=context;
-            TextView title=new TextView(context);title.setText("Ядра процессора");parent.addView(title);
-            auto=new CheckBox(context);auto.setText("Авто — планировщик Android");parent.addView(auto);
+            TextView title=new TextView(context);title.setText(L.s(R.string.cpu_settings_01));parent.addView(title);
+            auto=new CheckBox(context);auto.setText(L.s(R.string.cpu_settings_02));parent.addView(auto);
             String restored=saved(context);TreeSet<Integer> chosen=restored.equals("auto")?new TreeSet<Integer>():parse(restored);
             TreeSet<Integer> detected;
             try {detected=available();} catch(IllegalArgumentException e) {
-                detected=new TreeSet<>();TextView error=new TextView(context);error.setText("Список ядер недоступен. Используется Авто.");parent.addView(error);
+                detected=new TreeSet<>();TextView error=new TextView(context);error.setText(L.s(R.string.cpu_settings_03));parent.addView(error);
             }
             boolean oryon=Build.VERSION.SDK_INT>=31 && Build.SOC_MODEL.toUpperCase(java.util.Locale.ROOT).startsWith("SM8750");
             long maxCapacity=0,minCapacity=Long.MAX_VALUE;
@@ -90,7 +90,7 @@ public final class CpuSettings {
                 String label="CPU "+id;
                 if(oryon && capacity>0 && minCapacity<maxCapacity) label+=capacity==maxCapacity?" · Prime (Oryon)":" · Performance (Oryon)";
                 else if(capacity>0) label+=" · capacity "+capacity;
-                else label+=" · тип неизвестен";
+                else label+=L.s(R.string.cpu_settings_04);
                 if(freq>0) label+=String.format(java.util.Locale.ROOT," · %.2f GHz",freq/1000000.0);
                 box.setText(label);box.setChecked(chosen.contains(id));ids.add(id);boxes.add(box);parent.addView(box);
                 box.setOnCheckedChangeListener((button,checked)->{if(updating)return;updating=true;if(checked)auto.setChecked(false);else if(!anyChecked())auto.setChecked(true);updating=false;});

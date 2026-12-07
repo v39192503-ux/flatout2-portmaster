@@ -8,6 +8,6 @@
             <solid android:color="@android:color/transparent" />
         </shape>
     </item>
-    <item><bitmap android:src="@drawable/launcher_art" android:gravity="fill"
+    <item><bitmap android:src="@drawable/port_icon_art" android:gravity="fill"
         android:filter="true" android:antialias="true" /></item>
 </layer-list>

@@ -66,7 +66,7 @@ public final class LauncherActivity extends Activity {
         ImageView artwork=new ImageView(this);
         try(InputStream input=getAssets().open("loading-background.png")){artwork.setImageDrawable(android.graphics.drawable.Drawable.createFromStream(input,"loading-background"));}catch(IOException error){GameData.log(this,"Loading background unavailable: "+error.getMessage());}
         artwork.setScaleType(ImageView.ScaleType.FIT_XY);root.addView(artwork,new FrameLayout.LayoutParams(-1,-1));
-        try{bundleAvailable=BundledGame.inspect(this)!=null;}catch(Exception error){bundleAvailable=true;notice="Не удалось прочитать комплект игры: "+error.getMessage();}
+        try{bundleAvailable=BundledGame.inspect(this)!=null;}catch(Exception error){bundleAvailable=true;notice=L.s(R.string.launcher_activity_01)+error.getMessage();}
 
         root.setOnApplyWindowInsetsListener((view,insets)->{
             if(settingsPanel!=null)settingsPanel.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());
@@ -75,49 +75,49 @@ public final class LauncherActivity extends Activity {
             return insets;
         });
         LinearLayout content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);content.setPadding(dp(20),dp(14),dp(20),dp(90));content.setBackgroundColor(0xBB080808);
-        LinearLayout saveButton=new LinearLayout(this);saveButton.setOrientation(LinearLayout.HORIZONTAL);saveButton.setGravity(Gravity.CENTER_VERTICAL);saveButton.setPadding(dp(12),0,dp(12),0);saveButton.setBackground(ripple(outline(Color.BLACK)));saveButton.setContentDescription("Папка сохранений");saveButton.setClickable(true);saveButton.setFocusable(true);saveButton.setOnClickListener(v->showSaves());
-        TextView saveLabel=label("Папка сохранений",15);saveButton.addView(saveLabel);ImageView saveIcon=new ImageView(this);saveIcon.setImageDrawable(new FolderIconDrawable());LinearLayout.LayoutParams iconParams=new LinearLayout.LayoutParams(dp(24),dp(24));iconParams.leftMargin=dp(8);saveButton.addView(saveIcon,iconParams);saveButtonView=saveButton;
+        LinearLayout saveButton=new LinearLayout(this);saveButton.setOrientation(LinearLayout.HORIZONTAL);saveButton.setGravity(Gravity.CENTER_VERTICAL);saveButton.setPadding(dp(12),0,dp(12),0);saveButton.setBackground(ripple(outline(Color.BLACK)));saveButton.setContentDescription(L.s(R.string.launcher_activity_02));saveButton.setClickable(true);saveButton.setFocusable(true);saveButton.setOnClickListener(v->showSaves());
+        TextView saveLabel=label(L.s(R.string.launcher_activity_02),15);saveButton.addView(saveLabel);ImageView saveIcon=new ImageView(this);saveIcon.setImageDrawable(new FolderIconDrawable());LinearLayout.LayoutParams iconParams=new LinearLayout.LayoutParams(dp(24),dp(24));iconParams.leftMargin=dp(8);saveButton.addView(saveIcon,iconParams);saveButtonView=saveButton;
         LinearLayout heading=new LinearLayout(this);heading.setGravity(Gravity.CENTER_VERTICAL);
         TextView title=label("FlatOut 2",26);heading.addView(title,new LinearLayout.LayoutParams(0,-2,1));
-        ImageButton folder=new ImageButton(this);folder.setImageDrawable(new FolderIconDrawable());folder.setBackground(outline(Color.BLACK));folder.setPadding(dp(12),dp(12),dp(12),dp(12));folder.setContentDescription("Папка игры / продолжить импорт");folder.setOnClickListener(v->showFolderDialog());if(!bundleAvailable)heading.addView(folder,new LinearLayout.LayoutParams(dp(48),dp(48)));content.addView(heading);
-        TextView subtitle=label("Настройки",18);subtitle.setPadding(0,dp(14),0,dp(14));content.addView(subtitle);
+        ImageButton folder=new ImageButton(this);folder.setImageDrawable(new FolderIconDrawable());folder.setBackground(outline(Color.BLACK));folder.setPadding(dp(12),dp(12),dp(12),dp(12));folder.setContentDescription(L.s(R.string.launcher_activity_03));folder.setOnClickListener(v->showFolderDialog());if(!bundleAvailable)heading.addView(folder,new LinearLayout.LayoutParams(dp(48),dp(48)));content.addView(heading);
+        TextView subtitle=label(L.s(R.string.launcher_activity_04),18);subtitle.setPadding(0,dp(14),0,dp(14));content.addView(subtitle);
         LaunchSettings current=LaunchSettings.load(this);
         int[] savedGraphics=state==null?null:state.getIntArray("graphics_values");
         try{graphics=new GraphicsSettings.Selection(savedGraphics==null?current.graphicsValues():savedGraphics,state==null?current.graphicsPreset:state.getString("graphics_preset"));}catch(IllegalArgumentException error){graphics=new GraphicsSettings.Selection(current.graphicsValues(),current.graphicsPreset);}
-        resolution=setting(content,"Разрешение рендеринга",LaunchSettings.RENDER_LABELS,current.renderIndex());
+        resolution=setting(content,L.s(R.string.launcher_activity_05),LaunchSettings.RENDER_LABELS,current.renderIndex());
         customFields=new LinearLayout(this);customFields.setOrientation(LinearLayout.VERTICAL);
-        TextView dimensionsLabel=label("Ширина × высота, пиксели",13);dimensionsLabel.setPadding(0,dp(8),0,dp(4));customFields.addView(dimensionsLabel);
+        TextView dimensionsLabel=label(L.s(R.string.launcher_activity_06),13);dimensionsLabel.setPadding(0,dp(8),0,dp(4));customFields.addView(dimensionsLabel);
         LinearLayout numbers=new LinearLayout(this);numbers.setGravity(Gravity.CENTER_VERTICAL);
-        customWidth=numericField("Ширина",current.customWidth);customHeight=numericField("Высота",current.customHeight);
+        customWidth=numericField(L.s(R.string.launcher_activity_07),current.customWidth);customHeight=numericField(L.s(R.string.launcher_activity_08),current.customHeight);
         numbers.addView(customWidth,new LinearLayout.LayoutParams(0,dp(52),1));TextView times=label(" × ",20);numbers.addView(times);numbers.addView(customHeight,new LinearLayout.LayoutParams(0,dp(52),1));customFields.addView(numbers);content.addView(customFields);
         customFields.setVisibility(resolution.getSelectedItemPosition()==0?View.VISIBLE:View.GONE);
         resolution.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){public void onNothingSelected(AdapterView<?> p){}public void onItemSelected(AdapterView<?> p,View v,int position,long id){customFields.setVisibility(position==0?View.VISIBLE:View.GONE);}});
-        aspect=setting(content,"Формат кадра",LaunchSettings.ASPECTS,current.aspectIndex());
-        fps=setting(content,"Ограничение частоты кадров",new String[]{"30 FPS","60 FPS","100 FPS"},current.fps==100?2:current.fps==60?1:0);
-        Button graphicsButton=action("Настройки графики",v->showGraphics(graphics.values(),graphics.preset().name()));graphicsButton.setBackground(ripple(outline(Color.BLACK)));content.addView(graphicsButton,new LinearLayout.LayoutParams(-1,dp(50)));
+        aspect=setting(content,L.s(R.string.launcher_activity_09),LaunchSettings.ASPECTS,current.aspectIndex());
+        fps=setting(content,L.s(R.string.launcher_activity_10),new String[]{"30 FPS","60 FPS","100 FPS"},current.fps==100?2:current.fps==60?1:0);
+        Button graphicsButton=action(L.s(R.string.launcher_activity_11),v->showGraphics(graphics.values(),graphics.preset().name()));graphicsButton.setBackground(ripple(outline(Color.BLACK)));content.addView(graphicsButton,new LinearLayout.LayoutParams(-1,dp(50)));
         cpuSelection=CpuSettings.addTo(this,content);
-        TextView help=label("Меньшее разрешение снижает нагрузку. Формат кадра вписывает точное соотношение в выбранное разрешение без растяжения. Auto сохраняет размеры.",13);help.setTextColor(0xFFAAAAAA);help.setPadding(0,dp(8),0,dp(8));content.addView(help);
+        TextView help=label(L.s(R.string.launcher_activity_12),13);help.setTextColor(0xFFAAAAAA);help.setPadding(0,dp(8),0,dp(8));content.addView(help);
         if(state!=null){customWidth.setText(state.getString("custom_width",Integer.toString(current.customWidth)));customHeight.setText(state.getString("custom_height",Integer.toString(current.customHeight)));aspect.setSelection(Math.max(0,Math.min(LaunchSettings.ASPECTS.length-1,state.getInt("aspect",current.aspectIndex()))));resolution.setSelection(Math.max(0,Math.min(LaunchSettings.RENDERS.length-1,state.getInt("render",current.renderIndex()))));fps.setSelection(Math.max(0,Math.min(2,state.getInt("fps",current.fps==100?2:current.fps==60?1:0))));}
         status=label("",14);status.setPadding(0,dp(12),0,dp(8));status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);content.addView(status);
         progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);progress.setMax(1000);content.addView(progress);
-        cancel=action("Отменить копирование",v->{Worker w=worker;if(w!=null&&w.running){w.cancel.set(true);show("Останавливаем копирование…",w.permille);}});content.addView(cancel);
+        cancel=action(L.s(R.string.launcher_activity_13),v->{Worker w=worker;if(w!=null&&w.running){w.cancel.set(true);show(L.s(R.string.launcher_activity_14),w.permille);}});content.addView(cancel);
         ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.addView(content);FrameLayout.LayoutParams settingsParams=new FrameLayout.LayoutParams(Math.max(dp(320),getResources().getDisplayMetrics().widthPixels*52/100),-1,Gravity.LEFT);root.addView(scroll,settingsParams);settingsPanel=scroll;FrameLayout.LayoutParams saveButtonParams=new FrameLayout.LayoutParams(-2,dp(48),Gravity.TOP|Gravity.RIGHT);saveButtonParams.setMargins(0,dp(14),dp(16),0);root.addView(saveButton,saveButtonParams);
-        play=action("Играть",v->saveAndPlay());play.setTextSize(20);play.setBackground(outline(Color.BLACK));
+        play=action(L.s(R.string.launcher_activity_15),v->saveAndPlay());play.setTextSize(20);play.setBackground(outline(Color.BLACK));
         FrameLayout.LayoutParams playParams=new FrameLayout.LayoutParams(dp(160),dp(60),Gravity.BOTTOM|Gravity.RIGHT);playParams.setMargins(0,0,dp(16),dp(16));root.addView(play,playParams);
         preparation=new FrameLayout(this);preparation.setBackgroundColor(0x22000000);
         LinearLayout unpackBox=new LinearLayout(this);unpackBox.setOrientation(LinearLayout.VERTICAL);unpackBox.setPadding(dp(32),dp(16),dp(32),dp(20));unpackBox.setBackgroundColor(0xBB080808);
-        unpackStatus=label("Подготовка игры…",18);unpackStatus.setTextColor(0xFFFFD23C);unpackStatus.setGravity(Gravity.CENTER);unpackBox.addView(unpackStatus);
+        unpackStatus=label(L.s(R.string.launcher_activity_16),18);unpackStatus.setTextColor(0xFFFFD23C);unpackStatus.setGravity(Gravity.CENTER);unpackBox.addView(unpackStatus);
         unpackProgress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);unpackProgress.setMax(1000);unpackProgress.setProgressTintList(android.content.res.ColorStateList.valueOf(0xFFFFAF16));unpackBox.addView(unpackProgress);
         LinearLayout unpackActions=new LinearLayout(this);unpackActions.setGravity(Gravity.CENTER);
-        unpackCancel=action("Отменить",v->{BundleWorker work=bundleWorker;if(work!=null)work.cancel.set(true);});unpackActions.addView(unpackCancel);
-        unpackRetry=action("Продолжить распаковку",v->startBundlePreparation());unpackActions.addView(unpackRetry);unpackBox.addView(unpackActions);
+        unpackCancel=action(L.s(R.string.launcher_activity_17),v->{BundleWorker work=bundleWorker;if(work!=null)work.cancel.set(true);});unpackActions.addView(unpackCancel);
+        unpackRetry=action(L.s(R.string.launcher_activity_18),v->startBundlePreparation());unpackActions.addView(unpackRetry);unpackBox.addView(unpackActions);
         FrameLayout.LayoutParams unpackParams=new FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM);unpackParams.setMargins(dp(48),0,dp(48),dp(32));preparation.addView(unpackBox,unpackParams);root.addView(preparation,new FrameLayout.LayoutParams(-1,-1));
         setContentView(root);root.requestApplyInsets();refresh();
         if(state!=null&&state.getBoolean("graphics_open",false)){int[] edit=state.getIntArray("graphics_edit");if(edit!=null)try{showGraphics(edit,state.getString("graphics_edit_preset"));}catch(IllegalArgumentException ignored){}}
         if(bundleAvailable&&!GameData.game(this).exists()&&bundleWorker==null&&notice==null)root.post(()->startBundlePreparation());
         if(!bundleAvailable&&!GameData.game(this).exists()&&!pickerPending&&(worker==null||!worker.running))root.post(()->{if(!isFinishing()&&!isDestroyed())showFolderDialog();});
     }
-    private EditText numericField(String name,int value){EditText field=new EditText(this);field.setText(Integer.toString(value));field.setTextColor(Color.WHITE);field.setSingleLine(true);field.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);field.setContentDescription(name+" своего разрешения, пиксели");field.setHint(name);field.setHintTextColor(0xFF999999);field.setPadding(dp(12),0,dp(12),0);field.setBackground(outline(Color.BLACK));return field;}
+    private EditText numericField(String name,int value){EditText field=new EditText(this);field.setText(Integer.toString(value));field.setTextColor(Color.WHITE);field.setSingleLine(true);field.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);field.setContentDescription(name+L.s(R.string.launcher_activity_19));field.setHint(name);field.setHintTextColor(0xFF999999);field.setPadding(dp(12),0,dp(12),0);field.setBackground(outline(Color.BLACK));return field;}
     private Button action(String text,View.OnClickListener click){Button b=new Button(this);b.setText(text);b.setTextColor(Color.WHITE);b.setBackgroundColor(Color.TRANSPARENT);b.setAllCaps(false);b.setMinHeight(dp(48));b.setOnClickListener(click);return b;}
     private Spinner setting(LinearLayout parent,String title,String[] choices,int selected){
         return setting(parent,title,choices,selected,false);
@@ -175,7 +175,7 @@ public final class LauncherActivity extends Activity {
     }
     private void updateDistanceControls(){
         int value=graphicsDraft.value(3);
-        distanceValue.setText(value<0?"По игре":Integer.toString(value));
+        distanceValue.setText(value<0?L.s(R.string.graphics_settings_10):Integer.toString(value));
         distanceGame.setSelected(value<0);
         distanceGame.setTextColor(value<0?0xFFFFE32B:Color.WHITE);
         // Keep a usable handle when the game controls this setting.
@@ -214,7 +214,7 @@ public final class LauncherActivity extends Activity {
         distanceValue.setGravity(Gravity.CENTER);
         row.addView(distanceValue,new LinearLayout.LayoutParams(dp(70),dp(52)));
         box.addView(row);
-        distanceGame=action("По игре",v->{
+        distanceGame=action(L.s(R.string.graphics_settings_10),v->{
             if(graphicsDraft==draft&&draft.edit(3,-1)){
                 updateDistanceControls();
                 showSelectedPreset();
@@ -254,7 +254,7 @@ public final class LauncherActivity extends Activity {
         LinearLayout box=new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(18),dp(8),dp(18),dp(12));
-        box.addView(label("Настройки графики",21));
+        box.addView(label(L.s(R.string.launcher_activity_11),21));
         for(GraphicsSettings.Preset p:GraphicsSettings.Preset.values()){
             FrameLayout row=new FrameLayout(this);
             Button button=action(p.title,v->chooseGraphicsPreset(p));
@@ -278,7 +278,7 @@ public final class LauncherActivity extends Activity {
         addGraphicsControl(box,draft,4);
         addGraphicsControl(box,draft,5);
         addGraphicsControl(box,draft,6);
-        TextView help=label("FXAA сглаживает готовый кадр, включая игровые надписи. AF повышает чёткость текстур под углом; доступный уровень зависит от GPU.",13);
+        TextView help=label(L.s(R.string.launcher_activity_20),13);
         help.setTextColor(0xFFAAAAAA);
         help.setPadding(0,dp(12),0,0);
         box.addView(help);
@@ -290,8 +290,8 @@ public final class LauncherActivity extends Activity {
         LinearLayout footer=new LinearLayout(this);
         footer.setBackgroundColor(Color.BLACK);
         footer.setPadding(dp(18),dp(8),dp(18),dp(8));
-        Button cancel=action("Отмена",v->dialog.dismiss());
-        Button apply=action("Применить",v->{
+        Button cancel=action(L.s(R.string.controls_editor_07),v->dialog.dismiss());
+        Button apply=action(L.s(R.string.launcher_activity_21),v->{
             readGraphicsControls();
             graphics=new GraphicsSettings.Selection(draft.values(),draft.preset().name());
             dialog.dismiss();
@@ -328,10 +328,10 @@ public final class LauncherActivity extends Activity {
         }
     }
     private void refresh(){Worker w=worker;boolean active=w!=null&&w.running,ready=GameData.game(this).exists();play.setEnabled(ready&&!active&&!validating&&!launching&&!saveBusy&&saveMode==null);cancel.setVisibility(active?View.VISIBLE:View.GONE);progress.setVisibility(active?View.VISIBLE:View.GONE);
-        if(w!=null&&notice==null)show(w.message,w.permille);else show(notice!=null?notice:ready?"":"Выберите папку Files с игрой.",w==null?0:w.permille);
+        if(w!=null&&notice==null)show(w.message,w.permille);else show(notice!=null?notice:ready?"":L.s(R.string.launcher_activity_22),w==null?0:w.permille);
         if(ready&&folderDialog!=null)folderDialog.dismiss();
         if(preparation!=null){boolean unpack=bundleAvailable&&!ready;preparation.setVisibility(unpack?View.VISIBLE:View.GONE);settingsPanel.setVisibility(unpack||launching?View.GONE:View.VISIBLE);play.setVisibility(unpack||launching?View.GONE:View.VISIBLE);if(saveButtonView!=null)saveButtonView.setVisibility(unpack||launching?View.GONE:View.VISIBLE);
-            if(unpack){BundleWorker work=bundleWorker;boolean running=work!=null&&work.running;unpackStatus.setText(notice!=null?notice:work==null?"Подготовка игры…":work.message);unpackProgress.setProgress(work==null?0:work.permille);unpackCancel.setVisibility(running?View.VISIBLE:View.GONE);unpackRetry.setVisibility(running?View.GONE:View.VISIBLE);}
+            if(unpack){BundleWorker work=bundleWorker;boolean running=work!=null&&work.running;unpackStatus.setText(notice!=null?notice:work==null?L.s(R.string.launcher_activity_16):work.message);unpackProgress.setProgress(work==null?0:work.permille);unpackCancel.setVisibility(running?View.VISIBLE:View.GONE);unpackRetry.setVisibility(running?View.GONE:View.VISIBLE);}
         }
     }
     private void show(String text,int value){status.setText(text);progress.setProgress(value);}
@@ -340,21 +340,21 @@ public final class LauncherActivity extends Activity {
         if(folderDialog!=null&&folderDialog.isShowing())return;
         boolean ready=GameData.game(this).exists();Worker w=worker;
         LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setPadding(dp(20),dp(16),dp(20),dp(12));
-        TextView info=label(ready?"Игра уже импортирована. Используется отдельная копия приложения; исходные файлы и сохранения не изменяются.":"Выберите папку Files с игрой. Проверенные файлы будут скопированы в приложение. Исходная игра и её сохранения останутся без изменений.",15);panel.addView(info);
+        TextView info=label(ready?L.s(R.string.launcher_activity_23):L.s(R.string.launcher_activity_24),15);panel.addView(info);
         LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(0,dp(18),0,dp(12));
-        folderField=label(ready?GameData.game(this).getAbsolutePath():getSharedPreferences("import",0).getString("source","Папка не выбрана"),13);folderField.setTextIsSelectable(true);folderField.setPadding(dp(12),dp(10),dp(8),dp(10));folderField.setBackground(outline(0xFF111111));folderField.setContentDescription("Папка игры");row.addView(folderField,new LinearLayout.LayoutParams(0,-2,1));
-        ImageButton choose=new ImageButton(this);choose.setImageDrawable(new FolderIconDrawable());choose.setPadding(dp(12),dp(12),dp(12),dp(12));choose.setBackground(outline(0xFF111111));choose.setContentDescription("Выбрать папку Files / продолжить копирование");choose.setEnabled(!ready&&(w==null||!w.running));choose.setAlpha(choose.isEnabled()?1f:.4f);choose.setOnClickListener(v->pickFolder());row.addView(choose,new LinearLayout.LayoutParams(dp(48),dp(48)));panel.addView(row);
-        if(ready){TextView note=label("Замена готовой копии недоступна: приложение сохраняет импортированные данные и отдельную папку Savegame.",13);note.setTextColor(0xFFAAAAAA);panel.addView(note);}
+        folderField=label(ready?GameData.game(this).getAbsolutePath():getSharedPreferences("import",0).getString("source",L.s(R.string.launcher_activity_25)),13);folderField.setTextIsSelectable(true);folderField.setPadding(dp(12),dp(10),dp(8),dp(10));folderField.setBackground(outline(0xFF111111));folderField.setContentDescription(L.s(R.string.launcher_activity_26));row.addView(folderField,new LinearLayout.LayoutParams(0,-2,1));
+        ImageButton choose=new ImageButton(this);choose.setImageDrawable(new FolderIconDrawable());choose.setPadding(dp(12),dp(12),dp(12),dp(12));choose.setBackground(outline(0xFF111111));choose.setContentDescription(L.s(R.string.launcher_activity_27));choose.setEnabled(!ready&&(w==null||!w.running));choose.setAlpha(choose.isEnabled()?1f:.4f);choose.setOnClickListener(v->pickFolder());row.addView(choose,new LinearLayout.LayoutParams(dp(48),dp(48)));panel.addView(row);
+        if(ready){TextView note=label(L.s(R.string.launcher_activity_28),13);note.setTextColor(0xFFAAAAAA);panel.addView(note);}
         if(w!=null&&!ready){TextView message=label(w.message,13);panel.addView(message);}
-        folderDialog=new AlertDialog.Builder(this).setTitle(ready?"Папка игры":"Нужны файлы игры").setView(panel).setNegativeButton("Закрыть",null).create();folderDialog.show();if(folderDialog.getWindow()!=null)folderDialog.getWindow().setBackgroundDrawable(outline(0xFF101010));folderDialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.WHITE);
+        folderDialog=new AlertDialog.Builder(this).setTitle(ready?L.s(R.string.launcher_activity_26):L.s(R.string.launcher_activity_29)).setView(panel).setNegativeButton(L.s(R.string.launcher_activity_30),null).create();folderDialog.show();if(folderDialog.getWindow()!=null)folderDialog.getWindow().setBackgroundDrawable(outline(0xFF101010));folderDialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.WHITE);
     }
-    private void pickFolder(){pickerPending=true;if(folderDialog!=null)folderDialog.dismiss();Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);try{startActivityForResult(i,PICK);}catch(ActivityNotFoundException e){pickerPending=false;notice="Системный выбор папки недоступен.";refresh();}}
+    private void pickFolder(){pickerPending=true;if(folderDialog!=null)folderDialog.dismiss();Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);try{startActivityForResult(i,PICK);}catch(ActivityNotFoundException e){pickerPending=false;notice=L.s(R.string.launcher_activity_31);refresh();}}
     @Override protected void onResume(){super.onResume();refresh();showSaveResult();}
     private void showSaveResult(){
         if(saveResult==null||isFinishing()||isDestroyed())return;
         String message=saveResult;
         saveResult=null;
-        new AlertDialog.Builder(this).setTitle("Сохранения").setMessage(message).setPositiveButton("OK",null).show();
+        new AlertDialog.Builder(this).setTitle(L.s(R.string.launcher_activity_32)).setMessage(message).setPositiveButton("OK",null).show();
     }
     @Override protected void onDestroy(){if(screen.get()==this)screen.clear();if(folderDialog!=null)folderDialog.dismiss();if(graphicsDialog!=null)graphicsDialog.dismiss();super.onDestroy();}
     @Override protected void onActivityResult(int request,int result,Intent data){
@@ -367,7 +367,7 @@ public final class LauncherActivity extends Activity {
                 finishAndRemoveTask();
                 return;
             }
-            if(data!=null&&data.hasExtra("startup_error"))notice="Не удалось запустить игру: "+data.getStringExtra("startup_error");
+            if(data!=null&&data.hasExtra("startup_error"))notice=L.s(R.string.launcher_activity_33)+data.getStringExtra("startup_error");
             refresh();
             return;
         }
@@ -382,7 +382,7 @@ public final class LauncherActivity extends Activity {
             return;
         }
         if(request==PICK)pickerPending=false;
-        if(result!=RESULT_OK||data==null||data.getData()==null){if(request==PICK){notice="Папка не выбрана. Нажмите значок папки, чтобы продолжить.";refresh();}return;}
+        if(result!=RESULT_OK||data==null||data.getData()==null){if(request==PICK){notice=L.s(R.string.launcher_activity_34);refresh();}return;}
         Uri uri=data.getData();
         if(request==PICK){try{getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(SecurityException ignored){}if(worker==null||!worker.running){notice=null;worker=new Worker(getApplicationContext(),uri);new Thread(worker,"game-import").start();refresh();}}
     }
@@ -392,47 +392,47 @@ public final class LauncherActivity extends Activity {
         try{
             settings=LaunchSettings.fromDraft(LaunchSettings.RENDERS[resolution.getSelectedItemPosition()],customWidth.getText().toString(),customHeight.getText().toString(),LaunchSettings.ASPECTS[aspect.getSelectedItemPosition()],fps.getSelectedItemPosition()==2?100:fps.getSelectedItemPosition()==1?60:30,graphics.value(1),true,LaunchSettings.load(this)).withGraphics(graphics.values(),graphics.preset().name());
         }catch(IllegalArgumentException e){notice=e.getMessage();refresh();Toast.makeText(this,notice,Toast.LENGTH_LONG).show();return;}
-        if(!settings.save(this)){notice="Не удалось сохранить настройки. Освободите место и повторите.";refresh();return;}if(!cpuSelection.save()){notice="Не удалось сохранить выбор ядер. Выберите Авто или доступные ядра.";refresh();return;}GameData.log(this,"Launch settings saved: "+settings.summary());startValidation(settings);
+        if(!settings.save(this)){notice=L.s(R.string.launcher_activity_35);refresh();return;}if(!cpuSelection.save()){notice=L.s(R.string.launcher_activity_36);refresh();return;}GameData.log(this,"Launch settings saved: "+settings.summary());startValidation(settings);
     }
     private void startValidation(LaunchSettings settings){
-        if(validating||launching)return;validating=true;launching=true;notice="Проверяем игру перед запуском…";refresh();GameData.log(this,"Launcher: validating game before Activity launch");
-        new Thread(()->{String error=null;try{GameData.check(this);File lib=new File(getApplicationInfo().nativeLibraryDir,"libmain.so");if(!lib.isFile())throw new IOException("В сборке отсутствует игровой движок libmain.so. Запуск невозможен.");}catch(Exception e){error=e.getMessage();}final String result=error;
-            runOnUiThread(()->{if(isFinishing()||isDestroyed())return;validating=false;if(result!=null){launching=false;notice="Не удалось запустить игру: "+result;refresh();}else{notice=null;refresh();GameData.log(this,"Launcher: starting GameActivity with "+settings.summary());try{Intent gameIntent=settings.putInto(new Intent(this,GameActivity.class).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION));CpuSettings.putInto(this,gameIntent);gameSession=UUID.randomUUID().toString();gameIntent.putExtra(GameExitRequest.SESSION,gameSession);startActivityForResult(gameIntent,GAME);overridePendingTransition(0,0);}catch(RuntimeException launchFailure){gameSession=null;launching=false;notice="Не удалось открыть игру: "+launchFailure.getMessage();refresh();}}});
+        if(validating||launching)return;validating=true;launching=true;notice=L.s(R.string.launcher_activity_37);refresh();GameData.log(this,"Launcher: validating game before Activity launch");
+        new Thread(()->{String error=null;try{GameData.check(this);File lib=new File(getApplicationInfo().nativeLibraryDir,"libmain.so");if(!lib.isFile())throw new IOException(L.s(R.string.launcher_activity_38));}catch(Exception e){error=e.getMessage();}final String result=error;
+            runOnUiThread(()->{if(isFinishing()||isDestroyed())return;validating=false;if(result!=null){launching=false;notice=L.s(R.string.launcher_activity_33)+result;refresh();}else{notice=null;refresh();GameData.log(this,"Launcher: starting GameActivity with "+settings.summary());try{Intent gameIntent=settings.putInto(new Intent(this,GameActivity.class).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION));CpuSettings.putInto(this,gameIntent);gameSession=UUID.randomUUID().toString();gameIntent.putExtra(GameExitRequest.SESSION,gameSession);startActivityForResult(gameIntent,GAME);overridePendingTransition(0,0);}catch(RuntimeException launchFailure){gameSession=null;launching=false;notice=L.s(R.string.launcher_activity_39)+launchFailure.getMessage();refresh();}}});
         },"preflight").start();
     }
     private File saveRoot(){return new File(GameData.game(this),"Savegame");}
     private void showSaves(){
-        if(launching||validating){Toast.makeText(this,"Дождитесь завершения игры.",Toast.LENGTH_LONG).show();return;}
+        if(launching||validating){Toast.makeText(this,L.s(R.string.launcher_activity_40),Toast.LENGTH_LONG).show();return;}
         if(saveBusy){
-            String message=saveListing?"Читаем выбранную папку…":saveCancel==null?"Удаление выполняется.":"Копирование выполняется.";
-            AlertDialog.Builder busy=new AlertDialog.Builder(this).setTitle("Сохранения").setMessage(message).setPositiveButton("OK",null);
-            if(saveCancel!=null)busy.setNegativeButton("Отменить операцию",(d,w)->{AtomicBoolean c=saveCancel;if(c!=null)c.set(true);});
+            String message=saveListing?L.s(R.string.launcher_activity_41):saveCancel==null?L.s(R.string.launcher_activity_42):L.s(R.string.launcher_activity_43);
+            AlertDialog.Builder busy=new AlertDialog.Builder(this).setTitle(L.s(R.string.launcher_activity_32)).setMessage(message).setPositiveButton("OK",null);
+            if(saveCancel!=null)busy.setNegativeButton(L.s(R.string.launcher_activity_44),(d,w)->{AtomicBoolean c=saveCancel;if(c!=null)c.set(true);});
             busy.show();
             return;
         }
         if(saveMode!=null)return;
         File root=saveRoot();
-        try{new SaveTransfer(getContentResolver(),root,new AtomicBoolean());}catch(Exception e){new AlertDialog.Builder(this).setTitle("Сохранения").setMessage("Папка сохранений пока недоступна: "+e.getMessage()).setPositiveButton("OK",null).show();return;}
-        File[] entries=root.listFiles();if(entries==null){Toast.makeText(this,"Не удалось прочитать папку сохранений.",Toast.LENGTH_LONG).show();return;}
+        try{new SaveTransfer(getContentResolver(),root,new AtomicBoolean());}catch(Exception e){new AlertDialog.Builder(this).setTitle(L.s(R.string.launcher_activity_32)).setMessage(L.s(R.string.launcher_activity_45)+e.getMessage()).setPositiveButton("OK",null).show();return;}
+        File[] entries=root.listFiles();if(entries==null){Toast.makeText(this,L.s(R.string.launcher_activity_46),Toast.LENGTH_LONG).show();return;}
         Arrays.sort(entries,Comparator.comparing(File::getName,String.CASE_INSENSITIVE_ORDER));
         StringBuilder list=new StringBuilder();for(File f:entries)list.append(f.getName()).append(f.isDirectory()?"/":"").append("\n");
-        String message=entries.length==0?"Папка сохранений пуста.":"В папке Savegame:\n"+list;
+        String message=entries.length==0?L.s(R.string.launcher_activity_47):L.s(R.string.launcher_activity_48)+list;
         LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setPadding(dp(16),dp(8),dp(16),dp(8));
-        TextView fileList=label(message,14);panel.addView(fileList);String[] choices={"Копировать в игру", "Переместить в игру", "Копировать из игры", "Переместить из игры", "Удалить элемент"};
-        ScrollView scroll=new ScrollView(this);scroll.addView(panel);AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Папка сохранений").setView(scroll).setNegativeButton("Закрыть",null).create();
+        TextView fileList=label(message,14);panel.addView(fileList);String[] choices={L.s(R.string.launcher_activity_49), L.s(R.string.launcher_activity_50), L.s(R.string.launcher_activity_51), L.s(R.string.launcher_activity_52), L.s(R.string.launcher_activity_53)};
+        ScrollView scroll=new ScrollView(this);scroll.addView(panel);AlertDialog dialog=new AlertDialog.Builder(this).setTitle(L.s(R.string.launcher_activity_02)).setView(scroll).setNegativeButton(L.s(R.string.launcher_activity_30),null).create();
         for(int i=0;i<choices.length;i++){final int which=i;Button button=action(choices[i],v->{dialog.dismiss();
             if(which==4){deleteSave(entries);return;}
             String[] modes={"import_copy","import_move","export_copy","export_move"};String mode=modes[which];
-            String help=which<2?"Выберите папку с содержимым Savegame. Совпадающие имена не заменяются.":"Выберите папку назначения. В ней будет создана папка Savegame.";
-            if(which==1||which==3)help+=" После проверки копии исходные файлы будут удалены.";
-            AlertDialog.Builder picker=new AlertDialog.Builder(this).setTitle("Сохранения").setMessage(help)
-                    .setNegativeButton("Отмена",null).setPositiveButton("Выбрать папку",(d,w)->pickSaveSource(mode));
-            if(which==0)picker.setNeutralButton("Выбрать файл",(d,w)->pickSaveSource("import_file"));
+            String help=which<2?L.s(R.string.launcher_activity_54):L.s(R.string.launcher_activity_55);
+            if(which==1||which==3)help+=L.s(R.string.launcher_activity_56);
+            AlertDialog.Builder picker=new AlertDialog.Builder(this).setTitle(L.s(R.string.launcher_activity_32)).setMessage(help)
+                    .setNegativeButton(L.s(R.string.controls_editor_07),null).setPositiveButton(L.s(R.string.launcher_activity_57),(d,w)->pickSaveSource(mode));
+            if(which==0)picker.setNeutralButton(L.s(R.string.launcher_activity_58),(d,w)->pickSaveSource("import_file"));
             picker.show();
         });panel.addView(button);}
         dialog.show();
     }
-    private void deleteSave(File[] entries){if(entries.length==0)return;String[] names=new String[entries.length];for(int i=0;i<entries.length;i++)names[i]=entries[i].getName();new AlertDialog.Builder(this).setTitle("Удалить элемент").setItems(names,(d,i)->new AlertDialog.Builder(this).setTitle("Удалить?").setMessage("Удалить «"+names[i]+"» и всё его содержимое?").setNegativeButton("Отмена",null).setPositiveButton("Удалить",(x,y)->startSaveTransfer("delete",null,names[i],Collections.<String>emptySet())).show()).setNegativeButton("Отмена",null).show();}
+    private void deleteSave(File[] entries){if(entries.length==0)return;String[] names=new String[entries.length];for(int i=0;i<entries.length;i++)names[i]=entries[i].getName();new AlertDialog.Builder(this).setTitle(L.s(R.string.launcher_activity_53)).setItems(names,(d,i)->new AlertDialog.Builder(this).setTitle(L.s(R.string.launcher_activity_59)).setMessage(L.s(R.string.launcher_activity_60)+names[i]+L.s(R.string.launcher_activity_61)).setNegativeButton(L.s(R.string.controls_editor_07),null).setPositiveButton(L.s(R.string.launcher_activity_62),(x,y)->startSaveTransfer("delete",null,names[i],Collections.<String>emptySet())).show()).setNegativeButton(L.s(R.string.controls_editor_07),null).show();}
     private void pickSaveSource(String mode){
         saveMode=mode;
         refresh();
@@ -445,7 +445,7 @@ public final class LauncherActivity extends Activity {
         catch(ActivityNotFoundException error){
             saveMode=null;
             refresh();
-            Toast.makeText(this,"Системный выбор файлов недоступен.",Toast.LENGTH_LONG).show();
+            Toast.makeText(this,L.s(R.string.launcher_activity_63),Toast.LENGTH_LONG).show();
         }
     }
     private void chooseSaveEntries(String mode,Uri tree){
@@ -461,8 +461,8 @@ public final class LauncherActivity extends Activity {
             try {
                 SaveTransfer transfer=new SaveTransfer(context.getContentResolver(),root,new AtomicBoolean());
                 names=mode.startsWith("import")?transfer.listNames(tree):root.list();
-                if(names==null)throw new IOException("Не удалось прочитать сохранения.");
-                if(names.length==0)throw new IOException("Папка пуста.");
+                if(names==null)throw new IOException(L.s(R.string.launcher_activity_64));
+                if(names.length==0)throw new IOException(L.s(R.string.launcher_activity_65));
                 Arrays.sort(names,String.CASE_INSENSITIVE_ORDER);
             } catch(Exception failure){ error=failure.getMessage(); }
             final String[] entries=names;
@@ -474,29 +474,29 @@ public final class LauncherActivity extends Activity {
                 if(activity==null||activity.isFinishing()||activity.isDestroyed())return;
                 activity.refresh();
                 if(problem!=null||entries==null){
-                    new AlertDialog.Builder(activity).setTitle("Сохранения").setMessage(problem==null?"Не удалось прочитать папку.":problem).setPositiveButton("OK",null).show();
+                    new AlertDialog.Builder(activity).setTitle(L.s(R.string.launcher_activity_32)).setMessage(problem==null?L.s(R.string.launcher_activity_66):problem).setPositiveButton("OK",null).show();
                 }else activity.showSaveChoices(mode,tree,entries);
             });
         },"save-listing").start();
     }
     private void showSaveChoices(String mode,Uri tree,String[] names){
         boolean[] checked=new boolean[names.length];
-        new AlertDialog.Builder(this).setTitle("Выберите элементы")
+        new AlertDialog.Builder(this).setTitle(L.s(R.string.launcher_activity_67))
                 .setMultiChoiceItems(names,checked,(d,i,value)->checked[i]=value)
-                .setNegativeButton("Отмена",null).setPositiveButton("Продолжить",(d,w)->{
+                .setNegativeButton(L.s(R.string.controls_editor_07),null).setPositiveButton(L.s(R.string.launcher_activity_68),(d,w)->{
             Set<String> selected=new HashSet<>();
             for(int i=0;i<names.length;i++)if(checked[i])selected.add(names[i]);
             if(selected.isEmpty()){
-                Toast.makeText(this,"Выберите хотя бы один элемент.",Toast.LENGTH_LONG).show();
+                Toast.makeText(this,L.s(R.string.launcher_activity_69),Toast.LENGTH_LONG).show();
                 return;
             }
             if(mode.endsWith("move")){
                 String message=mode.startsWith("import")
-                        ?"После проверки копии исходные файлы будут удалены, а папки останутся."
-                        :"После проверки копии исходные элементы и их содержимое будут удалены.";
-                new AlertDialog.Builder(this).setTitle("Переместить выбранные элементы?")
-                        .setMessage(message+" Выбрано: "+selected.size()).setNegativeButton("Отмена",null)
-                        .setPositiveButton("Переместить",(a,b)->startSaveTransfer(mode,tree,null,selected)).show();
+                        ?L.s(R.string.launcher_activity_70)
+                        :L.s(R.string.launcher_activity_71);
+                new AlertDialog.Builder(this).setTitle(L.s(R.string.launcher_activity_72))
+                        .setMessage(message+L.s(R.string.launcher_activity_73)+selected.size()).setNegativeButton(L.s(R.string.controls_editor_07),null)
+                        .setPositiveButton(L.s(R.string.launcher_activity_74),(a,b)->startSaveTransfer(mode,tree,null,selected)).show();
             }else startSaveTransfer(mode,tree,null,selected);
         }).show();
     }
@@ -514,10 +514,10 @@ public final class LauncherActivity extends Activity {
                 else if(mode.equals("import_file"))transfer.importFile(tree);
                 else if(mode.startsWith("import"))leftDirectories=transfer.importSet(tree,move,selected);
                 else transfer.exportSet(tree,move,selected);
-                result=leftDirectories?"Файлы перемещены. Исходные папки оставлены на месте.":"Операция завершена.";
+                result=leftDirectories?L.s(R.string.launcher_activity_75):L.s(R.string.launcher_activity_76);
             }catch(Exception error){
-                result="Операция остановлена. "+(error.getMessage()==null?error.getClass().getSimpleName():error.getMessage());
-                if(mode.endsWith("move"))result+="\nПроверьте обе папки: копия или часть исходных элементов могут остаться.";
+                result=L.s(R.string.launcher_activity_77)+(error.getMessage()==null?error.getClass().getSimpleName():error.getMessage());
+                if(mode.endsWith("move"))result+=L.s(R.string.launcher_activity_78);
             }
             final String message=result;
             new Handler(Looper.getMainLooper()).post(()->{
@@ -537,47 +537,47 @@ public final class LauncherActivity extends Activity {
         notice=null;bundleWorker=new BundleWorker(getApplicationContext());new Thread(bundleWorker,"bundled-game-unpack").start();refresh();
     }
     private static final class BundleWorker implements Runnable {
-        final Context context;final AtomicBoolean cancel=new AtomicBoolean();volatile boolean running=true;volatile int permille;volatile String message="Подготовка распаковки…";long lastProgress;
+        final Context context;final AtomicBoolean cancel=new AtomicBoolean();volatile boolean running=true;volatile int permille;volatile String message=L.s(R.string.launcher_activity_79);long lastProgress;
         BundleWorker(Context context){this.context=context;}
         @Override public void run(){try{
             File root=context.getFilesDir();GameData.log(context,"Bundle paths: files="+root.getAbsolutePath()+"; canonical="+root.getCanonicalPath()+"; stage="+new File(root,"bundled-game-v1").getCanonicalPath());
-            BundledGame.prepare(context,(name,done,total)->{long now=android.os.SystemClock.uptimeMillis();if(now-lastProgress<100&&done!=total)return;lastProgress=now;permille=total==0?0:(int)(done*1000/total);message="Распаковка игры — "+permille/10+"%\n"+name+" · "+done/1048576+" / "+total/1048576+" МиБ";update();},()->cancel.get());
-            message="Игра подготовлена.";permille=1000;
-        }catch(Exception error){message="Распаковка остановлена: "+error.getMessage();GameData.log(context,message);}finally{running=false;update();}}
+            BundledGame.prepare(context,(name,done,total)->{long now=android.os.SystemClock.uptimeMillis();if(now-lastProgress<100&&done!=total)return;lastProgress=now;permille=total==0?0:(int)(done*1000/total);message=L.s(R.string.launcher_activity_80)+permille/10+"%\n"+name+" · "+done/1048576+" / "+total/1048576+L.s(R.string.launcher_activity_81);update();},()->cancel.get());
+            message=L.s(R.string.launcher_activity_82);permille=1000;
+        }catch(Exception error){message=L.s(R.string.launcher_activity_83)+error.getMessage();GameData.log(context,message);}finally{running=false;update();}}
     }
     private static final class Entry { String name,id; long size,modified; Entry(String n,String i,long s,long m){name=n;id=i;size=s;modified=m;} }
     private static final class Worker implements Runnable {
-        final Context context; final Uri tree; final AtomicBoolean cancel=new AtomicBoolean(); volatile boolean running=true; volatile String message="Подготовка копирования…"; volatile int permille;
+        final Context context; final Uri tree; final AtomicBoolean cancel=new AtomicBoolean(); volatile boolean running=true; volatile String message=L.s(R.string.launcher_activity_84); volatile int permille;
         Worker(Context c,Uri u){context=c;tree=u;}
         void report(String s,int p){message=s;permille=p;update();}
-        void cancelled() throws IOException { if(cancel.get())throw new IOException("Копирование отменено. Готовые файлы сохранены. Выберите ту же папку, чтобы продолжить."); }
-        InputStream open(Entry e) throws IOException { InputStream in=context.getContentResolver().openInputStream(DocumentsContract.buildDocumentUriUsingTree(tree,e.id)); if(in==null)throw new IOException("Не удалось прочитать "+e.name); return in; }
-        @Override public void run() { try { importData(); report("Игра скопирована. Нажмите «Играть».",1000); }catch(Exception e){report("Подготовка игры остановлена: "+(e.getMessage()==null?e.getClass().getSimpleName():e.getMessage()),permille);GameData.log(context,"Import: "+message);}finally{running=false;update();} }
+        void cancelled() throws IOException { if(cancel.get())throw new IOException(L.s(R.string.launcher_activity_85)); }
+        InputStream open(Entry e) throws IOException { InputStream in=context.getContentResolver().openInputStream(DocumentsContract.buildDocumentUriUsingTree(tree,e.id)); if(in==null)throw new IOException(L.s(R.string.launcher_activity_86)+e.name); return in; }
+        @Override public void run() { try { importData(); report(L.s(R.string.launcher_activity_87),1000); }catch(Exception e){report(L.s(R.string.launcher_activity_88)+(e.getMessage()==null?e.getClass().getSimpleName():e.getMessage()),permille);GameData.log(context,"Import: "+message);}finally{running=false;update();} }
         void importData() throws Exception {
-            if(GameData.game(context).exists())throw new IOException("Игра уже скопирована. Существующая копия сохранена.");
+            if(GameData.game(context).exists())throw new IOException(L.s(R.string.launcher_activity_89));
             Map<String,Entry> entries=new LinkedHashMap<>();
             Uri children=DocumentsContract.buildChildDocumentsUriUsingTree(tree,DocumentsContract.getTreeDocumentId(tree));
             String[] projection={DocumentsContract.Document.COLUMN_DISPLAY_NAME,DocumentsContract.Document.COLUMN_DOCUMENT_ID,DocumentsContract.Document.COLUMN_SIZE,DocumentsContract.Document.COLUMN_MIME_TYPE,DocumentsContract.Document.COLUMN_LAST_MODIFIED};
-            try(Cursor c=context.getContentResolver().query(children,projection,null,null,null)){if(c==null)throw new IOException("Не удалось открыть список файлов выбранной папки.");while(c.moveToNext()){String name=c.getString(0);if(name==null || name.contains("/") || name.contains("\\") || DocumentsContract.Document.MIME_TYPE_DIR.equals(c.getString(3)))continue;String key=name.toLowerCase(Locale.ROOT);boolean safe=key.endsWith(".bfs") || key.equals("flatout2.exe") || key.equals("d3dx9_30.dll") || key.equals("filesystem") || key.equals("patch");if(!safe)continue;if(c.isNull(2)||c.getLong(2)<=0)throw new IOException("Файл пуст или его размер неизвестен: "+name);if(entries.containsKey(key))throw new IOException("Найдено несколько файлов с одинаковым именем: "+name);entries.put(key,new Entry(name,c.getString(1),c.getLong(2),c.getLong(4)));}}
-            for(String name:GameData.REQUIRED)if(!entries.containsKey(name.toLowerCase(Locale.ROOT)))throw new IOException("В выбранной папке отсутствует обязательный файл: "+name);
-            report("Проверяем FlatOut2.exe и d3dx9_30.dll перед копированием…",0);
+            try(Cursor c=context.getContentResolver().query(children,projection,null,null,null)){if(c==null)throw new IOException(L.s(R.string.launcher_activity_90));while(c.moveToNext()){String name=c.getString(0);if(name==null || name.contains("/") || name.contains("\\") || DocumentsContract.Document.MIME_TYPE_DIR.equals(c.getString(3)))continue;String key=name.toLowerCase(Locale.ROOT);boolean safe=key.endsWith(".bfs") || key.equals("flatout2.exe") || key.equals("d3dx9_30.dll") || key.equals("filesystem") || key.equals("patch");if(!safe)continue;if(c.isNull(2)||c.getLong(2)<=0)throw new IOException(L.s(R.string.launcher_activity_91)+name);if(entries.containsKey(key))throw new IOException(L.s(R.string.launcher_activity_92)+name);entries.put(key,new Entry(name,c.getString(1),c.getLong(2),c.getLong(4)));}}
+            for(String name:GameData.REQUIRED)if(!entries.containsKey(name.toLowerCase(Locale.ROOT)))throw new IOException(L.s(R.string.launcher_activity_93)+name);
+            report(L.s(R.string.launcher_activity_94),0);
             Entry exe=entries.get("flatout2.exe"),dll=entries.get("d3dx9_30.dll");
-            if(exe.size!=GameData.EXE_SIZE || !GameData.EXE_MD5.equals(GameData.digest(open(exe),"MD5")))throw new IOException("Неподдерживаемый FlatOut2.exe. Нужен ваш текущий файл: 2 990 080 байт, MD5 40078c35de1366488d7c3dc761008cd4.");
+            if(exe.size!=GameData.EXE_SIZE || !GameData.EXE_MD5.equals(GameData.digest(open(exe),"MD5")))throw new IOException(L.s(R.string.launcher_activity_95));
             cancelled();
-            if(dll.size!=GameData.DLL_SIZE || !GameData.DLL_SHA.equals(GameData.digest(open(dll),"SHA-256")))throw new IOException("Неподдерживаемый d3dx9_30.dll. Нужен официальный x86-файл: 2 388 176 байт, SHA-256 5edeed79f2359527a55b8189cfa8b9b121cd608d44eead905a0f3436938ad532.");
+            if(dll.size!=GameData.DLL_SIZE || !GameData.DLL_SHA.equals(GameData.digest(open(dll),"SHA-256")))throw new IOException(L.s(R.string.launcher_activity_96));
             android.content.SharedPreferences prefs=context.getSharedPreferences("import",0);String source=prefs.getString("source","");String stageName=prefs.getString("stage","");
-            if(!source.equals(tree.toString()) || !stageName.matches("import-[a-f0-9-]+")){stageName="import-"+UUID.randomUUID();if(!prefs.edit().putString("source",tree.toString()).putString("stage",stageName).commit())throw new IOException("Не удалось сохранить состояние копирования.");}
-            File stage=new File(context.getFilesDir(),stageName);if(!stage.isDirectory()&&!stage.mkdir())throw new IOException("Не удалось создать папку для копирования.");
-            long total=0,done=0,remaining=0;for(Entry e:entries.values()){if(Long.MAX_VALUE-total<e.size)throw new IOException("Суммарный размер выбранных файлов слишком велик.");total+=e.size;File f=new File(stage,canonical(e));if(complete(f,e,prefs))done+=e.size;else remaining+=e.size;}
-            if(context.getFilesDir().getUsableSpace()<remaining+64L*1024*1024)throw new IOException("Недостаточно места для приложения. Нужно свободно "+(remaining/(1024*1024)+64)+" МиБ. Готовые файлы сохранены, копирование можно продолжить.");
-            for(Entry e:entries.values()){cancelled();String name=canonical(e);File dest=new File(stage,name);if(complete(dest,e,prefs))continue;File part=new File(stage,name+".part");long count=0;report("Копирование "+name,(int)(done*1000/total));
-                try(InputStream in=open(e);FileOutputStream out=new FileOutputStream(part,false)){byte[] b=new byte[262144];int n;long last=0;while((n=in.read(b))!=-1){cancelled();if(count+n>e.size)throw new IOException("Исходный файл изменился во время копирования: "+name);if(stage.getUsableSpace()<n+16L*1024*1024)throw new IOException("Закончилось место для приложения. Освободите место и продолжите копирование.");out.write(b,0,n);count+=n;long now=android.os.SystemClock.uptimeMillis();if(now-last>250){report("Копирование "+name+" — "+(done+count)/1048576+" / "+total/1048576+" МиБ",(int)((done+count)*1000/total));last=now;}}out.getFD().sync();}
-                if(count!=e.size)throw new IOException("Не удалось прочитать файл полностью: "+name);if(!part.renameTo(dest))throw new IOException("Не удалось сохранить скопированный файл: "+name);
-                if(!prefs.edit().putString("file:"+name,e.id+":"+e.size+":"+e.modified).commit())throw new IOException("Не удалось сохранить состояние скопированного файла.");done+=count;
+            if(!source.equals(tree.toString()) || !stageName.matches("import-[a-f0-9-]+")){stageName="import-"+UUID.randomUUID();if(!prefs.edit().putString("source",tree.toString()).putString("stage",stageName).commit())throw new IOException(L.s(R.string.launcher_activity_97));}
+            File stage=new File(context.getFilesDir(),stageName);if(!stage.isDirectory()&&!stage.mkdir())throw new IOException(L.s(R.string.launcher_activity_98));
+            long total=0,done=0,remaining=0;for(Entry e:entries.values()){if(Long.MAX_VALUE-total<e.size)throw new IOException(L.s(R.string.launcher_activity_99));total+=e.size;File f=new File(stage,canonical(e));if(complete(f,e,prefs))done+=e.size;else remaining+=e.size;}
+            if(context.getFilesDir().getUsableSpace()<remaining+64L*1024*1024)throw new IOException(L.s(R.string.launcher_activity_100)+(remaining/(1024*1024)+64)+L.s(R.string.launcher_activity_101));
+            for(Entry e:entries.values()){cancelled();String name=canonical(e);File dest=new File(stage,name);if(complete(dest,e,prefs))continue;File part=new File(stage,name+".part");long count=0;report(L.s(R.string.launcher_activity_102)+name,(int)(done*1000/total));
+                try(InputStream in=open(e);FileOutputStream out=new FileOutputStream(part,false)){byte[] b=new byte[262144];int n;long last=0;while((n=in.read(b))!=-1){cancelled();if(count+n>e.size)throw new IOException(L.s(R.string.launcher_activity_103)+name);if(stage.getUsableSpace()<n+16L*1024*1024)throw new IOException(L.s(R.string.launcher_activity_104));out.write(b,0,n);count+=n;long now=android.os.SystemClock.uptimeMillis();if(now-last>250){report(L.s(R.string.launcher_activity_102)+name+" — "+(done+count)/1048576+" / "+total/1048576+L.s(R.string.launcher_activity_81),(int)((done+count)*1000/total));last=now;}}out.getFD().sync();}
+                if(count!=e.size)throw new IOException(L.s(R.string.launcher_activity_105)+name);if(!part.renameTo(dest))throw new IOException(L.s(R.string.launcher_activity_106)+name);
+                if(!prefs.edit().putString("file:"+name,e.id+":"+e.size+":"+e.modified).commit())throw new IOException(L.s(R.string.launcher_activity_107));done+=count;
             }
             cancelled();GameData.identity(new File(stage,"FlatOut2.exe"),GameData.EXE_SIZE,"MD5",GameData.EXE_MD5);GameData.identity(new File(stage,"d3dx9_30.dll"),GameData.DLL_SIZE,"SHA-256",GameData.DLL_SHA);
-            File saves=new File(stage,"Savegame");if(!saves.isDirectory()&&!saves.mkdir())throw new IOException("Не удалось создать папку для новых сохранений.");
-            if(!stage.renameTo(GameData.game(context)))throw new IOException("Не удалось завершить подготовку игры. Скопированные файлы сохранены.");GameData.log(context,"Validated private game copy committed; fresh saves only.");
+            File saves=new File(stage,"Savegame");if(!saves.isDirectory()&&!saves.mkdir())throw new IOException(L.s(R.string.launcher_activity_108));
+            if(!stage.renameTo(GameData.game(context)))throw new IOException(L.s(R.string.launcher_activity_109));GameData.log(context,"Validated private game copy committed; fresh saves only.");
         }
         String canonical(Entry e){for(String n:GameData.REQUIRED)if(n.equalsIgnoreCase(e.name))return n;return e.name;}
         boolean complete(File f,Entry e,android.content.SharedPreferences p){return f.isFile()&&f.length()==e.size&&(e.id+":"+e.size+":"+e.modified).equals(p.getString("file:"+canonical(e),""));}

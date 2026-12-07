@@ -68,7 +68,7 @@ public final class MinimalControlsView extends View {
         input=new TouchControlsState(sink,requestEditor,requestExit);
         setFocusable(false);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
-        setContentDescription("Управление FlatOut 2");
+        setContentDescription(L.s(R.string.minimal_controls_view_01));
         paint.setStrokeCap(Paint.Cap.ROUND);paint.setStrokeJoin(Paint.Join.ROUND);
     }
     private boolean profileDelete;
@@ -227,10 +227,10 @@ public final class MinimalControlsView extends View {
                 float v=id==ControlsLayout.UP?-1:1;
                 line(canvas,-14,-v*6,0,v*10,14,-v*6);paint.setStrokeCap(Paint.Cap.ROUND);break;
             case ControlsLayout.GAS:
-                if(race){pedal(canvas);text(canvas,"ГАЗ",0,35,17,color);}else{text(canvas,"↵",0,7,34,color);}break;
+                if(race){pedal(canvas);text(canvas,L.s(R.string.minimal_controls_view_02),0,35,17,color);}else{text(canvas,"↵",0,7,34,color);}break;
             case ControlsLayout.BRAKE:
-                if(race){brake(canvas);text(canvas,"ТОРМОЗ",0,22,15,color);}else{text(canvas,"Назад",0,6,16,color);}break;
-            case ControlsLayout.DELETE_PROFILE:text(canvas,"Удалить",0,6,17,color);break;
+                if(race){brake(canvas);text(canvas,L.s(R.string.minimal_controls_view_03),0,22,15,color);}else{text(canvas,L.s(R.string.controls_layout_08),0,6,16,color);}break;
+            case ControlsLayout.DELETE_PROFILE:text(canvas,L.s(R.string.launcher_activity_62),0,6,17,color);break;
             case ControlsLayout.NITRO:text(canvas,"N₂O",0,6,17,color);break;
             case ControlsLayout.RESET:
                 paint.setStrokeWidth(1.8f);arc(canvas,-7,-7,7,7,205,140);arc(canvas,-7,-7,7,7,25,140);

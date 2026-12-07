@@ -16,14 +16,14 @@ final class GameData {
         StringBuilder s = new StringBuilder(); for (byte b : d.digest()) s.append(String.format(java.util.Locale.ROOT, "%02x", b & 255)); return s.toString();
     }
     static void identity(File f, long length, String algorithm, String expected) throws Exception {
-        if (f.length() != length || !expected.equals(digest(new FileInputStream(f), algorithm))) throw new IOException("Файл не поддерживается или повреждён: " + f.getName());
+        if (f.length() != length || !expected.equals(digest(new FileInputStream(f), algorithm))) throw new IOException(L.s(R.string.game_data_01) + f.getName());
     }
     static void check(Context c) throws Exception {
         File root = game(c);
-        for (String name : REQUIRED) { File f = new File(root, name); if (!f.isFile() || f.length() == 0) throw new IOException("В копии игры отсутствует файл: " + name); }
+        for (String name : REQUIRED) { File f = new File(root, name); if (!f.isFile() || f.length() == 0) throw new IOException(L.s(R.string.game_data_02) + name); }
         identity(new File(root, "FlatOut2.exe"), EXE_SIZE, "MD5", EXE_MD5);
         identity(new File(root, "d3dx9_30.dll"), DLL_SIZE, "SHA-256", DLL_SHA);
-        if (!new File(root, "Savegame").isDirectory()) throw new IOException("Отсутствует папка для сохранений игры.");
+        if (!new File(root, "Savegame").isDirectory()) throw new IOException(L.s(R.string.game_data_03));
     }
     /** Compatibility call sites remain; release builds collect no host diagnostics. */
     static void log(Context c, String text) {}

@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bundled_game_01" formatted="false">"Nome de bloco embutido inválido: "</string>
+    <string name="bundled_game_02" formatted="false">"Compressão desconhecida dos dados embutidos."</string>
+    <string name="bundled_game_03" formatted="false">"Tamanho de bloco descompactado incorreto."</string>
+    <string name="bundled_game_04" formatted="false">"Arquivo de jogo embutido inválido: "</string>
+    <string name="bundled_game_05" formatted="false">"Número incorreto de blocos embutidos."</string>
+    <string name="bundled_game_06" formatted="false">"Os tamanhos dos blocos não batem com o tamanho do arquivo: "</string>
+    <string name="bundled_game_07" formatted="false">"Esta versão do jogo embutido não é compatível."</string>
+    <string name="bundled_game_08" formatted="false">"A lista de arquivos do jogo embutido está incompleta."</string>
+    <string name="bundled_game_09" formatted="false">"Arquivo duplicado: "</string>
+    <string name="bundled_game_10" formatted="false">"Os dados embutidos excedem 4 GiB."</string>
+    <string name="bundled_game_11" formatted="false">"Bloco duplicado ou blocos embutidos demais."</string>
+    <string name="bundled_game_12" formatted="false">"Arquivo embutido ausente: "</string>
+    <string name="bundled_game_13" formatted="false">"SHA-256 incorreto no manifesto embutido."</string>
+    <string name="bundled_game_14" formatted="false">"Campo inteiro inválido: "</string>
+    <string name="bundled_game_15" formatted="false">"Tamanho fora dos limites permitidos: "</string>
+    <string name="bundled_game_16" formatted="false">"Preparação do jogo cancelada. Iniciar de novo continua com os arquivos já verificados."</string>
+    <string name="bundled_game_17" formatted="false">"Nome de arquivo de preparação do jogo inválido."</string>
+    <string name="bundled_game_18" formatted="false">"Caminho de preparação do jogo inseguro: "</string>
+    <string name="bundled_game_19" formatted="false">"O manifesto embutido excede 1 MiB."</string>
+    <string name="bundled_game_20" formatted="false">"O manifesto do jogo embutido está corrompido. Reinstale o APK: "</string>
+    <string name="bundled_game_21" formatted="false">"O bloco é maior do que o manifesto indica: "</string>
+    <string name="bundled_game_22" formatted="false">"Bloco compactado truncado: "</string>
+    <string name="bundled_game_23" formatted="false">"O bloco compactado é maior do que o manifesto indica: "</string>
+    <string name="bundled_game_24" formatted="false">"O bloco descompactado é maior do que o manifesto indica: "</string>
+    <string name="bundled_game_25" formatted="false">"Bloco compactado corrompido: "</string>
+    <string name="bundled_game_26" formatted="false">"Bytes extras após o bloco compactado: "</string>
+    <string name="bundled_game_27" formatted="false">"Bloco embutido corrompido: "</string>
+    <string name="bundled_game_28" formatted="false">". Reinstale o APK."</string>
+    <string name="bundled_game_29" formatted="false">"O APK não tem o bloco "</string>
+    <string name="bundled_game_30" formatted="false">". Reinstale o APK completo."</string>
+    <string name="bundled_game_31" formatted="false">"Compressão do bloco corrompida: "</string>
+    <string name="bundled_game_32" formatted="false">"A cópia existente do jogo está corrompida. Os arquivos e os saves foram mantidos sem alteração: "</string>
+    <string name="bundled_game_33" formatted="false">"Este APK não tem jogo embutido. Use a importação de pasta."</string>
+    <string name="bundled_game_34" formatted="false">"Não foi possível criar a pasta de preparação do jogo."</string>
+    <string name="bundled_game_35" formatted="false">"Não foi possível verificar a pasta de preparação."</string>
+    <string name="bundled_game_36" formatted="false">"Arquivo desconhecido na pasta de preparação: "</string>
+    <string name="bundled_game_37" formatted="false">"Espaço insuficiente para preparar o jogo. Libere mais "</string>
+    <string name="bundled_game_38" formatted="false">" MiB."</string>
+    <string name="bundled_game_39" formatted="false">"Não foi possível remover o arquivo preparado incompleto: "</string>
+    <string name="bundled_game_40" formatted="false">"Não foi possível substituir o arquivo preparado corrompido: "</string>
+    <string name="bundled_game_41" formatted="false">"Não foi possível reiniciar o arquivo incompleto: "</string>
+    <string name="bundled_game_42" formatted="false">"Soma de verificação do arquivo não confere: "</string>
+    <string name="bundled_game_43" formatted="false">"Não foi possível salvar o arquivo preparado: "</string>
+    <string name="bundled_game_44" formatted="false">"Foram encontrados saves na pasta de preparação. Eles foram mantidos sem alteração."</string>
+    <string name="bundled_game_45" formatted="false">"Não foi possível criar a pasta de saves."</string>
+    <string name="bundled_game_46" formatted="false">"Não foi possível concluir a preparação do jogo. Inicie de novo para tentar outra vez."</string>
+    <string name="controls_editor_01" formatted="false">"Configurar controles"</string>
+    <string name="controls_editor_02" formatted="false">"Corrida"</string>
+    <string name="controls_editor_03" formatted="false">"Menu"</string>
+    <string name="controls_editor_04" formatted="false">"Mostrar botão"</string>
+    <string name="controls_editor_05" formatted="false">"Arraste o botão selecionado no layout"</string>
+    <string name="controls_editor_06" formatted="false">"Redefinir este layout"</string>
+    <string name="controls_editor_07" formatted="false">"Cancelar"</string>
+    <string name="controls_editor_08" formatted="false">"Salvar"</string>
+    <string name="controls_editor_09" formatted="false">" (oculto)"</string>
+    <string name="controls_editor_10" formatted="false">"Selecione um botão"</string>
+    <string name="controls_editor_11" formatted="false">"Como no jogo"</string>
+    <string name="controls_editor_12" formatted="false">"Círculo"</string>
+    <string name="controls_editor_13" formatted="false">"Oval"</string>
+    <string name="controls_editor_14" formatted="false">"Quadrado"</string>
+    <string name="controls_editor_15" formatted="false">"Retângulo"</string>
+    <string name="controls_editor_16" formatted="false">"Formato do botão"</string>
+    <string name="controls_editor_17" formatted="false">"Botão: "</string>
+    <string name="controls_editor_18" formatted="false">"Formato: "</string>
+    <string name="controls_editor_19" formatted="false">"Largura em relação à altura: "</string>
+    <string name="controls_editor_20" formatted="false">"Tamanho: "</string>
+    <string name="controls_editor_21" formatted="false">"Sem botões"</string>
+    <string name="controls_editor_22" formatted="false">"Formato"</string>
+    <string name="controls_editor_23" formatted="false">"Tamanho"</string>
+    <string name="controls_layout_01" formatted="false">"Cima"</string>
+    <string name="controls_layout_02" formatted="false">"Baixo"</string>
+    <string name="controls_layout_03" formatted="false">"Esquerda"</string>
+    <string name="controls_layout_04" formatted="false">"Direita"</string>
+    <string name="controls_layout_05" formatted="false">"Acelerar"</string>
+    <string name="controls_layout_06" formatted="false">"Enter"</string>
+    <string name="controls_layout_07" formatted="false">"Freio"</string>
+    <string name="controls_layout_08" formatted="false">"Voltar"</string>
+    <string name="controls_layout_09" formatted="false">"Freio de mão"</string>
+    <string name="controls_layout_10" formatted="false">"Nitro"</string>
+    <string name="controls_layout_11" formatted="false">"Voltar à pista"</string>
+    <string name="controls_layout_12" formatted="false">"Câmera"</string>
+    <string name="controls_layout_13" formatted="false">"Pausa"</string>
+    <string name="controls_layout_14" formatted="false">"Mostrar ou ocultar os controles na tela"</string>
+    <string name="controls_layout_15" formatted="false">"Fechar o jogo"</string>
+    <string name="controls_layout_16" formatted="false">"Personalizar os botões na tela"</string>
+    <string name="controls_layout_17" formatted="false">"Excluir perfil (Del)"</string>
+    <string name="cpu_settings_01" formatted="false">"Núcleos da CPU"</string>
+    <string name="cpu_settings_02" formatted="false">"Auto — escalonador do Android"</string>
+    <string name="cpu_settings_03" formatted="false">"Lista de núcleos indisponível. Usando Auto."</string>
+    <string name="cpu_settings_04" formatted="false">" · tipo desconhecido"</string>
+    <string name="flat_out_up_controls_01" formatted="false">"Voltar à pista (R)"</string>
+    <string name="flat_out_up_controls_02" formatted="false">"Retrovisor"</string>
+    <string name="flat_out_up_controls_03" formatted="false">"Freio de mão"</string>
+    <string name="flat_out_up_controls_04" formatted="false">"Trocar câmera"</string>
+    <string name="game_activity_01" formatted="false">"A verificação dos arquivos do jogo falhou."</string>
+    <string name="game_activity_02" formatted="false">"Fechar o jogo?"</string>
+    <string name="game_activity_03" formatted="false">"Sim"</string>
+    <string name="game_activity_04" formatted="false">"Não"</string>
+    <string name="game_activity_05" formatted="false">"Não foi possível fechar o jogo. Tente de novo."</string>
+    <string name="game_data_01" formatted="false">"Arquivo incompatível ou corrompido: "</string>
+    <string name="game_data_02" formatted="false">"A cópia do jogo não tem o arquivo: "</string>
+    <string name="game_data_03" formatted="false">"A pasta de saves do jogo não existe."</string>
+    <string name="graphics_settings_01" formatted="false">"Suavização de bordas"</string>
+    <string name="graphics_settings_02" formatted="false">"Filtragem anisotrópica"</string>
+    <string name="graphics_settings_03" formatted="false">"Qualidade das texturas"</string>
+    <string name="graphics_settings_04" formatted="false">"Distância de renderização"</string>
+    <string name="graphics_settings_05" formatted="false">"Brilho e desfoque (experimental)"</string>
+    <string name="graphics_settings_06" formatted="false">"Detalhe da pista"</string>
+    <string name="graphics_settings_07" formatted="false">"Reflexos na lataria e nos pneus"</string>
+    <string name="graphics_settings_08" formatted="false">"Desligado"</string>
+    <string name="graphics_settings_09" formatted="false">"1× (desligado)"</string>
+    <string name="graphics_settings_10" formatted="false">"Padrão do jogo"</string>
+    <string name="graphics_settings_11" formatted="false">"Muito baixa"</string>
+    <string name="graphics_settings_12" formatted="false">"Baixa"</string>
+    <string name="graphics_settings_13" formatted="false">"Média"</string>
+    <string name="graphics_settings_14" formatted="false">"Alta"</string>
+    <string name="graphics_settings_15" formatted="false">"Muito alta"</string>
+    <string name="graphics_settings_16" formatted="false">"Ligado"</string>
+    <string name="graphics_settings_17" formatted="false">"Baixo"</string>
+    <string name="graphics_settings_18" formatted="false">"Médio"</string>
+    <string name="graphics_settings_19" formatted="false">"Alto"</string>
+    <string name="graphics_settings_20" formatted="false">"Desempenho"</string>
+    <string name="graphics_settings_21" formatted="false">"Equilibrado"</string>
+    <string name="graphics_settings_22" formatted="false">"Ultra (muito pesado)"</string>
+    <string name="graphics_settings_23" formatted="false">"Personalizado"</string>
+    <string name="launch_settings_01" formatted="false">"Tela do dispositivo: %d × %d (≈%.1f:9)"</string>
+    <string name="launch_settings_02" formatted="false">"Formato de resolução inválido."</string>
+    <string name="launch_settings_03" formatted="false">"Escolha uma resolução disponível."</string>
+    <string name="launch_settings_04" formatted="false">"Escolha a proporção da tela."</string>
+    <string name="launch_settings_05" formatted="false">"Resolução personalizada: largura 320–4096, altura 240–2160, horizontal, até 8 MP."</string>
+    <string name="launch_settings_06" formatted="false">"A resolução está fora dos limites permitidos."</string>
+    <string name="launch_settings_07" formatted="false">"A proporção escolhida gera um quadro pequeno demais. Aumente a resolução."</string>
+    <string name="launch_settings_08" formatted="false">"Informe largura de 320–4096 e altura de 240–2160: horizontal, até 8 MP."</string>
+    <string name="launch_settings_09" formatted="false">"Escolha um nível de suavização disponível."</string>
+    <string name="launcher_activity_01" formatted="false">"Não foi possível ler o pacote do jogo: "</string>
+    <string name="launcher_activity_02" formatted="false">"Pasta de saves"</string>
+    <string name="launcher_activity_03" formatted="false">"Pasta do jogo / continuar importação"</string>
+    <string name="launcher_activity_04" formatted="false">"Configurações"</string>
+    <string name="launcher_activity_05" formatted="false">"Resolução de renderização"</string>
+    <string name="launcher_activity_06" formatted="false">"Largura × altura, em pixels"</string>
+    <string name="launcher_activity_07" formatted="false">"Largura"</string>
+    <string name="launcher_activity_08" formatted="false">"Altura"</string>
+    <string name="launcher_activity_09" formatted="false">"Proporção da tela"</string>
+    <string name="launcher_activity_10" formatted="false">"Limite de taxa de quadros"</string>
+    <string name="launcher_activity_11" formatted="false">"Configurações de gráficos"</string>
+    <string name="launcher_activity_12" formatted="false">"Uma resolução menor reduz a carga. A proporção encaixa a relação exata na resolução escolhida, sem esticar. Auto mantém as dimensões."</string>
+    <string name="launcher_activity_13" formatted="false">"Cancelar cópia"</string>
+    <string name="launcher_activity_14" formatted="false">"Interrompendo a cópia…"</string>
+    <string name="launcher_activity_15" formatted="false">"Jogar"</string>
+    <string name="launcher_activity_16" formatted="false">"Preparando o jogo…"</string>
+    <string name="launcher_activity_17" formatted="false">"Cancelar"</string>
+    <string name="launcher_activity_18" formatted="false">"Continuar a extração"</string>
+    <string name="launcher_activity_19" formatted="false">" da resolução personalizada, em pixels"</string>
+    <string name="launcher_activity_20" formatted="false">"O FXAA suaviza o quadro final, inclusive os textos do jogo. O AF deixa as texturas inclinadas mais nítidas; o nível disponível depende da GPU."</string>
+    <string name="launcher_activity_21" formatted="false">"Aplicar"</string>
+    <string name="launcher_activity_22" formatted="false">"Escolha a pasta Files do jogo."</string>
+    <string name="launcher_activity_23" formatted="false">"O jogo já foi importado. Uma cópia separada dentro do app é usada; os arquivos originais e os saves não são alterados."</string>
+    <string name="launcher_activity_24" formatted="false">"Escolha a pasta Files do jogo. Os arquivos verificados serão copiados para o app. O jogo original e os saves dele não serão alterados."</string>
+    <string name="launcher_activity_25" formatted="false">"Nenhuma pasta selecionada"</string>
+    <string name="launcher_activity_26" formatted="false">"Pasta do jogo"</string>
+    <string name="launcher_activity_27" formatted="false">"Escolher pasta Files / continuar cópia"</string>
+    <string name="launcher_activity_28" formatted="false">"Substituir a cópia pronta não está disponível: o app mantém os dados importados e uma pasta Savegame separada."</string>
+    <string name="launcher_activity_29" formatted="false">"Arquivos do jogo necessários"</string>
+    <string name="launcher_activity_30" formatted="false">"Fechar"</string>
+    <string name="launcher_activity_31" formatted="false">"O seletor de pastas do sistema não está disponível."</string>
+    <string name="launcher_activity_32" formatted="false">"Saves"</string>
+    <string name="launcher_activity_33" formatted="false">"Não foi possível iniciar o jogo: "</string>
+    <string name="launcher_activity_34" formatted="false">"Nenhuma pasta selecionada. Toque no ícone de pasta para continuar."</string>
+    <string name="launcher_activity_35" formatted="false">"Não foi possível salvar as configurações. Libere espaço e tente de novo."</string>
+    <string name="launcher_activity_36" formatted="false">"Não foi possível salvar a seleção de núcleos. Escolha Auto ou os núcleos disponíveis."</string>
+    <string name="launcher_activity_37" formatted="false">"Verificando o jogo antes de iniciar…"</string>
+    <string name="launcher_activity_38" formatted="false">"O build não tem o motor do jogo libmain.so. Não é possível iniciar."</string>
+    <string name="launcher_activity_39" formatted="false">"Não foi possível abrir o jogo: "</string>
+    <string name="launcher_activity_40" formatted="false">"Aguarde o jogo terminar."</string>
+    <string name="launcher_activity_41" formatted="false">"Lendo a pasta selecionada…"</string>
+    <string name="launcher_activity_42" formatted="false">"Exclusão em andamento."</string>
+    <string name="launcher_activity_43" formatted="false">"Cópia em andamento."</string>
+    <string name="launcher_activity_44" formatted="false">"Cancelar operação"</string>
+    <string name="launcher_activity_45" formatted="false">"A pasta de saves ainda não está disponível: "</string>
+    <string name="launcher_activity_46" formatted="false">"Não foi possível ler a pasta de saves."</string>
+    <string name="launcher_activity_47" formatted="false">"A pasta de saves está vazia."</string>
+    <string name="launcher_activity_48" formatted="false">"Na pasta Savegame:\n"</string>
+    <string name="launcher_activity_49" formatted="false">"Copiar para o jogo"</string>
+    <string name="launcher_activity_50" formatted="false">"Mover para o jogo"</string>
+    <string name="launcher_activity_51" formatted="false">"Copiar do jogo"</string>
+    <string name="launcher_activity_52" formatted="false">"Mover do jogo"</string>
+    <string name="launcher_activity_53" formatted="false">"Excluir item"</string>
+    <string name="launcher_activity_54" formatted="false">"Escolha a pasta com o conteúdo de Savegame. Itens com o mesmo nome não são substituídos."</string>
+    <string name="launcher_activity_55" formatted="false">"Escolha a pasta de destino. Uma pasta Savegame será criada nela."</string>
+    <string name="launcher_activity_56" formatted="false">" Depois que a cópia for verificada, os arquivos de origem serão excluídos."</string>
+    <string name="launcher_activity_57" formatted="false">"Escolher pasta"</string>
+    <string name="launcher_activity_58" formatted="false">"Escolher arquivo"</string>
+    <string name="launcher_activity_59" formatted="false">"Excluir?"</string>
+    <string name="launcher_activity_60" formatted="false">"Excluir “"</string>
+    <string name="launcher_activity_61" formatted="false">"” e todo o seu conteúdo?"</string>
+    <string name="launcher_activity_62" formatted="false">"Excluir"</string>
+    <string name="launcher_activity_63" formatted="false">"O seletor de arquivos do sistema não está disponível."</string>
+    <string name="launcher_activity_64" formatted="false">"Não foi possível ler os saves."</string>
+    <string name="launcher_activity_65" formatted="false">"A pasta está vazia."</string>
+    <string name="launcher_activity_66" formatted="false">"Não foi possível ler a pasta."</string>
+    <string name="launcher_activity_67" formatted="false">"Escolha os itens"</string>
+    <string name="launcher_activity_68" formatted="false">"Continuar"</string>
+    <string name="launcher_activity_69" formatted="false">"Escolha pelo menos um item."</string>
+    <string name="launcher_activity_70" formatted="false">"Depois que a cópia for verificada, os arquivos de origem serão excluídos e as pastas permanecerão."</string>
+    <string name="launcher_activity_71" formatted="false">"Depois que a cópia for verificada, os itens de origem e seu conteúdo serão excluídos."</string>
+    <string name="launcher_activity_72" formatted="false">"Mover os itens selecionados?"</string>
+    <string name="launcher_activity_73" formatted="false">" Selecionados: "</string>
+    <string name="launcher_activity_74" formatted="false">"Mover"</string>
+    <string name="launcher_activity_75" formatted="false">"Arquivos movidos. As pastas de origem foram mantidas."</string>
+    <string name="launcher_activity_76" formatted="false">"Operação concluída."</string>
+    <string name="launcher_activity_77" formatted="false">"Operação interrompida. "</string>
+    <string name="launcher_activity_78" formatted="false">"\nVerifique as duas pastas: a cópia ou parte dos itens de origem podem permanecer."</string>
+    <string name="launcher_activity_79" formatted="false">"Preparando a extração…"</string>
+    <string name="launcher_activity_80" formatted="false">"Extraindo o jogo — "</string>
+    <string name="launcher_activity_81" formatted="false">" MiB"</string>
+    <string name="launcher_activity_82" formatted="false">"O jogo está pronto."</string>
+    <string name="launcher_activity_83" formatted="false">"Extração interrompida: "</string>
+    <string name="launcher_activity_84" formatted="false">"Preparando a cópia…"</string>
+    <string name="launcher_activity_85" formatted="false">"Cópia cancelada. Os arquivos prontos foram mantidos. Escolha a mesma pasta para continuar."</string>
+    <string name="launcher_activity_86" formatted="false">"Não foi possível ler "</string>
+    <string name="launcher_activity_87" formatted="false">"O jogo foi copiado. Toque em “Jogar”."</string>
+    <string name="launcher_activity_88" formatted="false">"Preparação do jogo interrompida: "</string>
+    <string name="launcher_activity_89" formatted="false">"O jogo já foi copiado. A cópia existente foi mantida."</string>
+    <string name="launcher_activity_90" formatted="false">"Não foi possível abrir a lista de arquivos da pasta selecionada."</string>
+    <string name="launcher_activity_91" formatted="false">"O arquivo está vazio ou o tamanho é desconhecido: "</string>
+    <string name="launcher_activity_92" formatted="false">"Foram encontrados vários arquivos com o mesmo nome: "</string>
+    <string name="launcher_activity_93" formatted="false">"Falta um arquivo obrigatório na pasta selecionada: "</string>
+    <string name="launcher_activity_94" formatted="false">"Verificando FlatOut2.exe e d3dx9_30.dll antes de copiar…"</string>
+    <string name="launcher_activity_95" formatted="false">"FlatOut2.exe incompatível. É necessária a versão Zoom Platform: 3.004.832 bytes, MD5 1f8cae2b47276ca134750ba438aa35ca."</string>
+    <string name="launcher_activity_96" formatted="false">"d3dx9_30.dll incompatível. É necessário o arquivo x86 oficial: 2.388.176 bytes, SHA-256 5edeed79f2359527a55b8189cfa8b9b121cd608d44eead905a0f3436938ad532."</string>
+    <string name="launcher_activity_97" formatted="false">"Não foi possível salvar o estado da cópia."</string>
+    <string name="launcher_activity_98" formatted="false">"Não foi possível criar a pasta de cópia."</string>
+    <string name="launcher_activity_99" formatted="false">"O tamanho total dos arquivos selecionados é grande demais."</string>
+    <string name="launcher_activity_100" formatted="false">"Espaço insuficiente para o app. Espaço livre necessário: "</string>
+    <string name="launcher_activity_101" formatted="false">" MiB. Os arquivos prontos foram mantidos; a cópia pode ser continuada."</string>
+    <string name="launcher_activity_102" formatted="false">"Copiando "</string>
+    <string name="launcher_activity_103" formatted="false">"O arquivo de origem mudou durante a cópia: "</string>
+    <string name="launcher_activity_104" formatted="false">"O app ficou sem espaço. Libere espaço e continue a cópia."</string>
+    <string name="launcher_activity_105" formatted="false">"Não foi possível ler o arquivo por completo: "</string>
+    <string name="launcher_activity_106" formatted="false">"Não foi possível salvar o arquivo copiado: "</string>
+    <string name="launcher_activity_107" formatted="false">"Não foi possível salvar o estado do arquivo copiado."</string>
+    <string name="launcher_activity_108" formatted="false">"Não foi possível criar a pasta para os novos saves."</string>
+    <string name="launcher_activity_109" formatted="false">"Não foi possível concluir a preparação do jogo. Os arquivos copiados foram mantidos."</string>
+    <string name="minimal_controls_view_01" formatted="false">"Controles do FlatOut 2"</string>
+    <string name="minimal_controls_view_02" formatted="false">"ACELERAR"</string>
+    <string name="minimal_controls_view_03" formatted="false">"FREIO"</string>
+    <string name="save_transfer_01" formatted="false">"Nenhuma pasta de saves segura disponível."</string>
+    <string name="save_transfer_02" formatted="false">"Operação cancelada."</string>
+    <string name="save_transfer_03" formatted="false">"Nome de arquivo inválido."</string>
+    <string name="save_transfer_04" formatted="false">"Caminho inválido nos saves: "</string>
+    <string name="save_transfer_05" formatted="false">"O provedor devolveu uma lista de arquivos incompleta. Tente de novo mais tarde."</string>
+    <string name="save_transfer_06" formatted="false">"Não foi possível ler a pasta selecionada."</string>
+    <string name="save_transfer_07" formatted="false">"O provedor devolveu um arquivo incompleto: "</string>
+    <string name="save_transfer_08" formatted="false">"Nome inválido ou repetido na pasta selecionada: "</string>
+    <string name="save_transfer_09" formatted="false">"Sem acesso à pasta selecionada."</string>
+    <string name="save_transfer_10" formatted="false">"O provedor devolveu um arquivo de outro tamanho: "</string>
+    <string name="save_transfer_11" formatted="false">"Não foi possível ler o arquivo."</string>
+    <string name="save_transfer_12" formatted="false">"Não foi possível abrir o arquivo."</string>
+    <string name="save_transfer_13" formatted="false">"Não foi possível abrir o arquivo de origem."</string>
+    <string name="save_transfer_14" formatted="false">"A estrutura de pastas é profunda demais."</string>
+    <string name="save_transfer_15" formatted="false">"Links não são permitidos na pasta de saves."</string>
+    <string name="save_transfer_16" formatted="false">"Arquivo incompatível: "</string>
+    <string name="save_transfer_17" formatted="false">"Não foi possível criar: "</string>
+    <string name="save_transfer_18" formatted="false">"Erro de verificação: "</string>
+    <string name="save_transfer_19" formatted="false">"Ciclo ou estrutura de pastas profunda demais."</string>
+    <string name="save_transfer_20" formatted="false">"O conteúdo mudou durante a verificação."</string>
+    <string name="save_transfer_21" formatted="false">"Nome inesperado na cópia: "</string>
+    <string name="save_transfer_22" formatted="false">"Link não permitido: "</string>
+    <string name="save_transfer_23" formatted="false">"A estrutura mudou: "</string>
+    <string name="save_transfer_24" formatted="false">"O arquivo mudou ou não passou na verificação: "</string>
+    <string name="save_transfer_25" formatted="false">"Não foi possível salvar o estado da cópia com segurança."</string>
+    <string name="save_transfer_26" formatted="false">"Não foi possível verificar as operações de saves pendentes."</string>
+    <string name="save_transfer_27" formatted="false">"Pasta temporária de saves inválida."</string>
+    <string name="save_transfer_28" formatted="false">"Diário de saves inválido."</string>
+    <string name="save_transfer_29" formatted="false">"Não foi possível verificar a pasta temporária."</string>
+    <string name="save_transfer_30" formatted="false">"Pasta de cópia de saves inválida."</string>
+    <string name="save_transfer_31" formatted="false">"Diário de saves incorreto."</string>
+    <string name="save_transfer_32" formatted="false">"Tamanho incorreto do diário de saves."</string>
+    <string name="save_transfer_33" formatted="false">"Nome incorreto no diário de saves."</string>
+    <string name="save_transfer_34" formatted="false">"Link inválido na pasta temporária."</string>
+    <string name="save_transfer_35" formatted="false">"Conflito na recuperação de saves: "</string>
+    <string name="save_transfer_36" formatted="false">"Não foi possível verificar a cópia."</string>
+    <string name="save_transfer_37" formatted="false">"Os arquivos de origem mudaram após a cópia."</string>
+    <string name="save_transfer_38" formatted="false">"Um arquivo de origem aparece várias vezes."</string>
+    <string name="save_transfer_39" formatted="false">"O arquivo de origem mudou: "</string>
+    <string name="save_transfer_40" formatted="false">"Os itens selecionados mudaram."</string>
+    <string name="save_transfer_41" formatted="false">"A pasta selecionada está vazia."</string>
+    <string name="save_transfer_42" formatted="false">"Não foi possível criar a pasta temporária."</string>
+    <string name="save_transfer_43" formatted="false">"Não foi possível criar a pasta temporária de cópia."</string>
+    <string name="save_transfer_44" formatted="false">"Não foi possível ler a pasta temporária."</string>
+    <string name="save_transfer_45" formatted="false">"O arquivo já existe: "</string>
+    <string name="save_transfer_46" formatted="false">". Os saves existentes não foram substituídos."</string>
+    <string name="save_transfer_47" formatted="false">"Não foi possível salvar o diário da cópia."</string>
+    <string name="save_transfer_48" formatted="false">"Não foi possível concluir a cópia: "</string>
+    <string name="save_transfer_49" formatted="false">"Não foi possível concluir o diário da cópia."</string>
+    <string name="save_transfer_50" formatted="false">"A cópia foi salva, mas o provedor não permite excluir o arquivo de origem: "</string>
+    <string name="save_transfer_51" formatted="false">"A cópia foi salva, mas o arquivo de origem mudou: "</string>
+    <string name="save_transfer_52" formatted="false">"A cópia foi verificada, mas não foi possível excluir o arquivo de origem: "</string>
+    <string name="save_transfer_53" formatted="false">"Nome repetido: "</string>
+    <string name="save_transfer_54" formatted="false">"Não foi possível criar a pasta: "</string>
+    <string name="save_transfer_55" formatted="false">"Não foi possível ler o arquivo selecionado."</string>
+    <string name="save_transfer_56" formatted="false">"O arquivo selecionado não está disponível."</string>
+    <string name="save_transfer_57" formatted="false">"O provedor não devolveu o arquivo inteiro."</string>
+    <string name="save_transfer_58" formatted="false">"O arquivo já existe. O save foi mantido sem alteração."</string>
+    <string name="save_transfer_59" formatted="false">"Não foi possível preparar uma cópia temporária."</string>
+    <string name="save_transfer_60" formatted="false">"A cópia do arquivo não passou na verificação."</string>
+    <string name="save_transfer_61" formatted="false">"Não foi possível salvar a cópia verificada."</string>
+    <string name="save_transfer_62" formatted="false">"O item selecionado desapareceu: "</string>
+    <string name="save_transfer_63" formatted="false">"O nome Savegame já está ocupado por um arquivo."</string>
+    <string name="save_transfer_64" formatted="false">"Não foi possível criar a pasta Savegame."</string>
+    <string name="save_transfer_65" formatted="false">"O provedor mudou o nome da pasta. A pasta criada foi deixada no destino."</string>
+    <string name="save_transfer_66" formatted="false">"Já existe um item com este nome: "</string>
+    <string name="save_transfer_67" formatted="false">"A cópia não foi concluída. Os itens criados foram deixados na pasta selecionada. "</string>
+    <string name="save_transfer_68" formatted="false">"Excluir um link não é permitido."</string>
+    <string name="save_transfer_69" formatted="false">"Não foi possível ler: "</string>
+    <string name="save_transfer_70" formatted="false">"Não foi possível excluir: "</string>
+    <string name="save_transfer_71" formatted="false">"Link na pasta temporária."</string>
+    <string name="save_transfer_72" formatted="false">"Não foi possível limpar a pasta temporária."</string>
+    <string name="save_transfer_73" formatted="false">"Não foi possível limpar a pasta temporária: "</string>
+    <string name="savegame_lock_01" formatted="false">"Os saves estão em uso. Feche o jogo ou aguarde o fim da operação."</string>
+    <string name="language_label" formatted="false">"Idioma"</string>
+    <string name="language_system" formatted="false">"Padrão do sistema"</string>
+    <string name="language_en" formatted="false">"English"</string>
+    <string name="language_pt" formatted="false">"Português (Brasil)"</string>
+    <string name="language_restart" formatted="false">"Idioma alterado. Reabrindo…"</string>
+</resources>
