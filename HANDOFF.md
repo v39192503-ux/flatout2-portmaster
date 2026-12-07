@@ -1,61 +1,60 @@
-# HANDOFF - FlatOut 2 Android, fork Zoom 18764761
-Atualizado: 2026-12-06 (fim da etapa 1: comparação com portmaster)
+# HANDOFF — FlatOut 2 Android / Zoom Platform
+Atualizado: 2026-12-07
 
 ## Objetivo
-Fork do port Android de FlatOut 2 (v0.7.34, abandonado) com suporte ao build Zoom
-"FlatOut.2.Build.18764761"; jogo carregado por pasta externa via launcher (nao dentro do APK);
-launcher em en e pt-BR (hoje esta em russo, strings embutidas no Java).
+Fork Android de FlatOut 2 compatível com o build Zoom Platform
+"FlatOut.2.Build.18764761". Escopo atual: carregar a edição Zoom pelo launcher.
+GameSpy online/LAN e multiplayer funcional estão fora do escopo.
 
-## Caminhos (PC do Ryan, Windows)
-- Entradas (SO LEITURA): C:\Users\PICHAU\Downloads\Demos STEAM NO DRM\projetos\
-  - FlatOut2-0.7.34-sources\FlatOut2-0.7.34 (source original)
-  - FlatOut2-Release (APK v0.7.34 com jogo, extract-game.py, recovery\*.tar.gz, signing\)
-  - FlatOut.2.Build.18764761 (jogo Zoom)
-- Trabalho: C:\Users\PICHAU\fo2-work\fork (git, branch zoom-18764761, sem remoto ainda)
-- Referencia: C:\Users\PICHAU\fo2-work\pm (clone de badcats72/flatout2-portmaster, v2.3.0)
+## Caminhos
+- Fork: C:\Users\PICHAU\fo2-work\fork
+- Branch: zoom-18764761
+- Projeto original v0.7.34 (preservar): C:\Users\PICHAU\Downloads\Demos STEAM NO DRM\projetos\FlatOut2-0.7.34-sources\FlatOut2-0.7.34
+- Build Zoom (preservar): C:\Users\PICHAU\Downloads\Demos STEAM NO DRM\projetos\FlatOut.2.Build.18764761
+- Referência portmaster: C:\Users\PICHAU\fo2-work\pm
+- Ferramentas futuras: C:\Users\PICHAU\fo2-work\tools
 
-## Ferramentas
-Desktop Commander (device DESKTOP-OJIG8SC), java17, apktool, git, gh, python 3.15, cmake, ninja,
-pyelftools, pefile. FALTAM: zig, pcrecomp, NDK/SDK, apksigner, jadx, Ghidra (nao instalar Ghidra ainda).
-Sem `file/readelf/strings` nativos: usar python (pyelftools).
+## Git
+- Commit-base: f2606c0
+- Etapa 1 GameData: b5c183f (commitado)
+- HANDOFF atualizado no commit seguinte.
+- Sem remoto configurado; não fazer push sem revisão e confirmação.
+- Identidade local do repo: Ryan <ryan@localhost>.
 
-## Decisoes
-- Ghidra so se o gerador do portmaster falhar com o exe Zoom.
-- Nao subir ao GitHub: libmain.so, C gerado, arquivos do jogo, .o, APKs com jogo.
-- Release publica so apos confirmacao do Ryan.
-- Fork local copiado SEM build/, releases/, reports/, research/ do original (9,6 MB).
-
-## Achados (etapa 1)
-- Port atual: recompilacao estatica (pcrecomp) do exe antigo; launcher Java sem Gradle; build por scripts
-  em android-prototype/tools; nativo em native-engine/android_entry.cpp (chdir no dir do jogo).
-- GameData.java: exige FlatOut2.exe (2990080 B, MD5 40078c35...), d3dx9_30.dll (SHA 5edeed79...),
-  fo2a/b/c.bfs, patch1.bfs, filesystem. Jogo em getFilesDir()/game.
-- Exe Zoom: 3004832 B, MD5 1f8cae2b47276ca134750ba438aa35ca = EXATAMENTE o exe que o portmaster
-  v2.3.0 suporta (BUILD.md/NOTES.md). d3dx9_30.dll Zoom = mesma SHA do nosso.
-- Zoom usa data.bfs + zoom_platform.bfs + langpack.bfs (filesystem lista os 3).
-- Portmaster trata fo2_zoom.dll (export ZOOM_Init) com stub; steam_api.dll e dxwrapper.dll/d3d9.dll
-  NAO usados (runtime proprio D3D9->GLES). Ver NOTES.md secao 1.
-- fo2.aarch64 do portmaster: ELF Linux dinamico (libSDL2, libGLESv2, glibc), nao roda no Android.
-- Pipeline portmaster: catalog.ps1 + catalog_module.ps1 (pcrecomp) -> lw.ps1 -> make_exe_profile.py
-  -> build_guest.ps1/build_host.ps1 (Zig). Nosso gerador usa pcrecomp 35548b8d + 14 patches NFS.
-- Strings russas: 2176 em 18 arquivos Java (LauncherActivity 510, SaveTransfer 373, BundledGame 218...).
+## Build Zoom confirmado
+- FlatOut2.exe: 3,004,832 bytes; MD5 1f8cae2b47276ca134750ba438aa35ca
+- d3dx9_30.dll: 2,388,176 bytes; SHA-256 5edeed79f2359527a55b8189cfa8b9b121cd608d44eead905a0f3436938ad532
+- data.bfs: 2,473,174,138 bytes
+- langpack.bfs: 606,759 bytes
+- zoom_platform.bfs: 751,903,850 bytes
+- filesystem também presente; lista os três BFS.
 
 ## Feito
-- Etapa 1 (analise) completa. Fork local criado, branch zoom-18764761.
+- Launcher strings EN + PT-BR (texto russo removido) no commit-base.
+- GameData atualizado para identidade do EXE Zoom, arquivos BFS e tamanhos esperados.
+- GameData compila com javac 17 usando stubs Android temporários.
+- Verificação local dos cinco tamanhos, EXE MD5, DLL SHA-256 e git diff --check: PASS.
+- Ainda NÃO houve build Android real: android.jar/SDK não localizado.
 
-## Proximo passo exato
-1. Instalar zig e clonar pcrecomp; rodar catalog.ps1 com o exe Zoom em fo2-work\lift.
-2. Em paralelo: extrair strings do launcher para res/values e values-pt-rBR; GameData para Zoom.
+## Atenção / limitações atuais
+- GameData.external(), setExternal() e fromTreeUri() são apenas scaffolding; fluxo SAF ainda não está ligado ao launcher.
+- Launcher ainda importa/copía arquivos para getFilesDir(); seleção de pasta externa não concluída.
+- GameData.check() valida BFS por tamanho, não por hash.
+- O portmaster v2.3.0 é referência de gerador/patches; fo2.aarch64 é Linux/glibc, não usar no Android.
+- fo2_zoom.dll usa stub ZOOM_Init; steam_api.dll e dxwrapper.dll não são necessários.
+- Runtime atual pcrecomp: commit 35548b8d; 14 patches nos endereços do EXE antigo.
+- Não adaptar os 14 patches antes do primeiro boot do jogo Zoom.
 
-## Build (a definir)
-Ainda nao ha build funcional no PC. Scripts originais: android-prototype/tools/build_local.py,
-package-bundled-apk.py, repack-launcher-resources.py. Requer NDK29 e apksigner.
+## Próxima etapa (aguardar aprovação)
+1. Instalar em fo2-work\tools, de fontes oficiais e verificando versão/hash: Zig, pcrecomp no commit 35548b8d/licença, Android NDK e apksigner.
+2. Antes de instalar, conferir versões disponíveis e espaço livre; não instalar no sistema.
+3. Adaptar gerador para EXE Zoom usando referência portmaster; executar catalog.ps1 e resumir resultado.
 
-## Erros conhecidos
-- Console do PC mostra '?' em strings russas (so exibicao; arquivos sao UTF-8).
-- O README do original cita sources.zip; o source esta extraido na pasta de entrada.
-
-## Regras do prompt
-Respostas curtas; uma mudanca por vez compilando; nunca pedir/salvar credenciais (gh auth login
-e do Ryan); confirmar antes de push/release; nao subir jogo; nao apagar originais; pedir
-confirmacao antes de apagar qualquer coisa; HANDOFF.md <= 80 linhas, sem segredos; commitar.
+## Regras
+- Preservar projeto original, branch/commits, alterações não commitadas, jogo e recovery.
+- Não enviar .so, .o, .apk, .bfs, C gerado ou arquivos do jogo ao GitHub.
+- Repositório deve permanecer privado; antes do primeiro push, mostrar conteúdo e pedir confirmação.
+- Não pedir/salvar credenciais; usuário faz gh auth login.
+- Uma mudança por vez; compilar/testar após cada mudança.
+- Não apagar arquivos por falta de espaço sem listar itens/tamanhos e receber confirmação.
+- HANDOFF máximo 80 linhas; atualizar e commitar ao fim de cada etapa.
