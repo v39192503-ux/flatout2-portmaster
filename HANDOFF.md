@@ -15,7 +15,7 @@ Atualizado: 2026-12-07
 - d3dx9_30.dll: 2,388,176 bytes; SHA-256 5edeed79f2359527a55b8189cfa8b9b121cd608d44eead905a0f3436938ad532.
 - data.bfs 2,473,174,138; langpack.bfs 606,759; zoom_platform.bfs 751,903,850 bytes.
 - Opcao A autorizada: guest C, .o, .so e libmain.so somente locais. Nunca enviar EXE/BFS/guest C/.o/.so/libmain.so/recovery a GitHub ou Actions, nem criptografados. APK sem BFS/arquivos do jogo.
-- Nenhum workflow, Secret, tag, Release ou push criado. Antes de qualquer push, mostrar a lista completa e pedir confirmacao. Repo permanece privado.
+- Workflow CI Android foi preparado localmente em .github/workflows/android-launcher-check.yml; sem push, Secrets, tags ou Releases. Antes de qualquer push, mostrar a lista completa e pedir confirmacao. Repo permanece privado e sem remote configurado.
 
 ## Launcher / arquivos do jogo
 - Launcher seleciona pasta externa com ACTION_OPEN_DOCUMENT_TREE + MANAGE_EXTERNAL_STORAGE (Android 11+), valida o caminho Zoom e nao importa/copia dados do jogo.
@@ -42,8 +42,14 @@ Atualizado: 2026-12-07
 ## Video / build local
 - Hook 0x00451386 esta na config PM e aparece no C gerado. android_entry.cpp agora usa videos=0 por padrao; --videos=1 e opt-in explicito. Hook limpa 0x8DA61C quando FO2_VIDEOS=0.
 - Override 0x004C8890 mapeado em as2_native.c para fo2_video_decode_frame. PM fo2_video.c tenta carregar libavcodec 61/60/59/58 e libavutil 59/58/57/56 dinamicamente; nenhuma dessas bibliotecas esta incluida no runtime local. VP3/FFmpeg fica para etapa futura.
-- WSL2 esta instalado, mas nao inicia porque virtualizacao esta desabilitada; nenhuma distribuicao instalada. build_local.py tambem usa fcntl, /proc e /proc/meminfo, alem de resource/os.wait4. Adaptar so resource/wait4 no Windows nao basta; nenhuma alteracao/flag foi feita. Compilacao bloqueada ate WSL funcional ou autorizacao para ampliar a portabilidade Windows.
+- WSL2 e Ubuntu 24.04 estao instalados; a distribuicao inicia como WSL2, mas o OOBE ainda aguarda criacao manual do usuario Linux. Nenhuma credencial foi criada pelo assistente. build_local.py usa fcntl, /proc, /proc/meminfo e resource/os.wait4; compilacao nativa local segue bloqueada ate concluir o OOBE e preparar o ambiente.
 - Nenhum .o/.so/.apk criado; nenhum teste no celular. Todos os artefatos e scripts de analise ficam em work/ (gitignore confirmado). C: 44.29 GB livres; limite de parada 20 GB.
+
+## GitHub Actions - validacao de launcher
+- Workflow .github/workflows/android-launcher-check.yml usa ubuntu-latest, JDK 17, Android API 35 e Build Tools 37.0.0; valida arvore/XML, compila recursos AAPT2 e 30 fontes Java.
+- android-prototype/tools/ci_check_source.py falha se houver BFS/EXE/DLL/O/SO/APK/AAB/keystore ou diretorios work/recovery/generated-guest rastreados.
+- Sem compilacao C/C++, geracao guest, assinatura/empacotamento APK, artefatos Actions ou envio de binarios. Teste local equivalente AAPT2 compile/link + javac API35: PASS (30 fontes); guard: 738 arquivos e 8 XML: PASS.
+- Fork local continua sem remote; workflow ainda nao foi enviado nem executado no GitHub. A primeira tentativa local usou caminho incorreto de AAPT2 e foi corrigida para a localizacao real; teste final passou.
 
 ## Proxima etapa / seguranca
 - Antes de compilar, resolver o ambiente POSIX e aplicar o runtime-overlay.patch ao runtime de build isolado; manter flags v0.7.34, jobs <= nucleos-1 e monitorar C: continuamente.
