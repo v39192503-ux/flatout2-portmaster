@@ -45,7 +45,7 @@ GameSpy online/LAN e multiplayer funcional fora do escopo.
 - Baseline Android mantido: sp00nznet/pcrecomp commit 35548b8d0fd8aa853da67edcf7cd6134f6b9cdc7 (2026-10-04). Justificativa: e a base exata documentada para os 14 patches/runtime Android; nao e requisito fixado pelo PortMaster.
 - Clone oficial isolado: C:\Users\PICHAU\fo2-work\pcrecomp-35548b8; remote oficial; base upstream exata 35548b8; branch local zoom-android-35548b8. Os 14 patches do projeto foram aplicados em ordem apos validar todos os SHA-256; HEAD 8a85813aa5eb3ee28574cab1042993be09ee5866; working tree limpo. Nao reutilizados nem alterados tools\pcrecomp (038e31cc) ou tools\pcrecomp-latest (e3a44f07).
 - Licenca pcrecomp MIT; LICENSE SHA-256 A03F354A044F9ACEA7DE6044746EDB9F4D2C811C185ADCC74F985348A36268C9. Permite uso/modificacao/distribuicao do gerador com aviso/licenca; nao concede direitos sobre codigo/dados derivados do jogo.
-- pcrecomp e ferramentas Python: compileall tools PASS; import pe_analyze/disasm32/lift32 PASS; selftests 18/19 PASS. emu_unpack selftest bloqueado apenas por dependencia opcional ausente (unicorn). Sem guest C, lift, .o ou .so gerado.
+- pcrecomp e ferramentas Python: compileall tools PASS; import pe_analyze/disasm32/lift32 PASS; selftests 18/19 PASS. emu_unpack selftest bloqueado apenas por dependencia opcional ausente (unicorn); nao necessario para lift. Guest C gerado na etapa 1 abaixo; nenhum .o/.so.
 - Zig 0.17.1: zig.zip SHA-256 B03F477A1943673E02ACA0F570E8030DFFD536CE1F45CBC4D3326EC31159562E, confere com index oficial Zig. zig.exe sem Authenticode; assinatura minisign publicada pelo Zig nao foi verificada.
 - NDK r29 / 29.0.14206865: ndk.zip SHA-1 AB3BB30FBB9E6903666D60C55D11E78B04E07472, confere com repositorio oficial Google; clang.exe Authenticode Valid (Google LLC).
 - Build Tools 37.0.0: bt.zip SHA-1 E9C97E26B5B5678002E9D3FED632C841AE62D99F, confere com repositorio oficial Google; aapt2.exe/zipalign.exe Authenticode Valid (Google LLC).
@@ -54,8 +54,14 @@ GameSpy online/LAN e multiplayer funcional fora do escopo.
 - Ambiente de testes: Python 3.15.2, capstone 5.0.7, pefile 2024.8.26. Um selftest opcional requer unicorn, ausente; nao instalado globalmente.
 
 ## Build nativa / CI / Release
-- Ainda não existe libmain.so Zoom validado; binário antigo não deve ser reutilizado.
-- Estimativa de disco: tools existentes 3.92 GB; guest C até ~0.8 GB (limite histórico 1,547 x 512 KiB, não garantia Zoom); .o ~2-4 GB; staging/scratch/link ~1-2 GB; libmain.so/APK ~0.2-0.5 GB. Total esperado ~8-12 GB; reservar 12 GB. C: livre 44.62 GB. RSS de pico histórico ~7.5 GiB é RAM, não disco.
+- Ainda nao existe libmain.so Zoom validado; binario antigo nao deve ser reutilizado.
+- Etapa 1 guest C (2026-12-07): EXE Zoom MD5 1F8CAE2B47276CA134750BA438AA35CA. Perfil PM v2.3.0: identidade PE e 950 linhas iguais ao perfil regenerado do EXE; config PM incluiu 14 VAs de hook (40 chamadas no C).
+- Lift: 16.034 funcoes, 41 chunks C, 5.280.217 linhas, 43 arquivos C (261.08 MiB); 0 lift failures. Pos-processamento lw PASS: 4.738 call sites anotados; 141 funcoes x87 float.
+- Avisos: 102 RECOMP_UNIMPL (42 fcomi, 28 fcmovb, 14 fcmovnb, 16 int, 1 aam, 1 override em 004C8890). Exigem implementacao/validacao no runtime; nao e prova de jogo funcional.
+- Tempo: catalog+lift 430.5 s; lift interno 63 s; lw 64.1 s; total 494.6 s. Gen final 48 arquivos, 277.3 MB.
+- Saida local em fork\work\zoom-18764761 (gitignore work/ confirmado); sem .o/.so/.apk. Nenhum dos 14 patches do runtime do jogo foi aplicado nesta etapa; pcrecomp permanece HEAD 8a85813.
+- C: livre apos etapa 1: 44.30 GB (limite de parada 20 GB). Zig minisign continua nao verificada.
+- Estimativa de disco: tools existentes 3.92 GB; guest C observado 0.26 GiB; .o ~2-4 GB; staging/scratch/link ~1-2 GB; libmain.so/APK ~0.2-0.5 GB. Total esperado ~8-12 GB; reservar 12 GB. C: livre antes 44.58 GB, apos etapa 1 44.30 GB. RSS de pico historico ~7.5 GiB e RAM, nao disco.
 - Opção A: libmain.so e insumos permanecem locais; APK final montado/assinado localmente. Actions somente Java launcher + validações sem conteúdo protegido.
 - Release final manual via gh release create, pre-release, APK + .sha256 e notas acordadas; repositório PRIVADO.
 - Nenhum workflow, Secret, tag, Release, repo remoto ou push criado. Antes do primeiro push, mostrar lista completa e pedir confirmação.
