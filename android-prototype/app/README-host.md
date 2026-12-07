@@ -23,13 +23,17 @@ not establish that the native engine runs this EXE or renders a game.
 
 `GameActivity` extends the unmodified upstream SDLActivity. SDL loads `libSDL2.so`
 then genuine `libmain.so`, invokes exported `SDL_main`, and provides arguments
-`{privateGamePath, "--log-dir", privateLogsPath}` after argv[0]. The first argument
+`{externalGamePath, "--log-dir", privateLogsPath}` after argv[0]. The first argument
 is positional. Native startup must chdir to the game path and redirect logs to the
 provided log directory before running game code. The official SDL disabled-HID JNI branch is supplied by libSDLhidcompat.so because the HIDAPI=OFF build omitted its required entrypoints.
 
-GameActivity validates private data before calling SDLActivity.onCreate. Its
-loadLibraries override refuses to load any native libraries unless that validation
-succeeded. Upstream SDL catches that exception, sets mBrokenLibraries, and returns
+GameActivity validates the user-selected external Zoom Platform folder before
+calling SDLActivity.onCreate. Android 11+ requires MANAGE_EXTERNAL_STORAGE; the
+launcher opens the system all-files-access settings and then ACTION_OPEN_DOCUMENT_TREE.
+Only direct shared-storage paths (primary or removable volume) are accepted because
+the native engine requires POSIX filesystem access. SAF cloud/document providers
+without a direct mounted path are rejected. The selected canonical path is persisted;
+the game is neither copied into app-private storage nor packaged in the APK. Upstream SDL catches that exception, sets mBrokenLibraries, and returns
 before JNI setup or surface construction; later lifecycle callbacks retain SDL
 error guards. The subclass always calls the required superclass lifecycle and
 finishes the rejected launch, returning its Russian error to the launcher. The
@@ -47,30 +51,18 @@ and destruction release all touch-held keys. Hardware/gamepad handling remains
 with SDL. The overlay consumes screen touch; it is a keyboard controller, not a
 mouse surface.
 
-## Import and storage
+## External game folder
 
-The SAF tree is opened with read permission only. Root files are allowlisted:
-all `.bfs`, exact `FlatOut2.exe`, exact `d3dx9_30.dll`, `filesystem`, and `patch`.
-Required archives are fo2a/b/c and patch1. No BAT, installer, ASI, DLL proxy,
-source save, or subdirectory is copied. EXE MD5 must be
-`40078c35de1366488d7c3dc761008cd4` at 2,990,080 bytes; DLL SHA-256 must be
-`5edeed79f2359527a55b8189cfa8b9b121cd608d44eead905a0f3436938ad532`
-at 2,388,176 bytes. Both are checked before large archive I/O and in private
-storage before launch. Other EXE variants are rejected.
-
-Import uses private task-owned `import-UUID` staging. Complete files are reused
-when source document ID, size, modification timestamp and destination size match.
-A partial file restarts on retry; cancellation retains completed files. Reuse is
-metadata-based for BFS archives; it does not cryptographically prove unchanged
-BFS bytes when a provider fails to update its metadata. Executable/DLL hashes are
-always checked. Final commit renames staging to `files/game`, creates fresh
-`Savegame`, and does not replace an existing game/save directory. Available space
-is checked before import and during writes. Failure never deletes user data.
-Changing the selected tree retains its earlier staging directory; there is no
-automatic cleanup. A process death may interrupt copying; select the same tree to
-resume. Import runs only while the app process lives; it is not a background
-service. Logs are under `files/logs`; view shows tails, export uses CREATE_DOCUMENT
-and a ZIP containing only that directory's regular files.
+The launcher selects the user's existing Zoom Platform folder. It validates
+FlatOut2.exe (3,004,832 bytes, MD5
+1f8cae2b47276ca134750ba438aa35ca), d3dx9_30.dll (2,388,176 bytes, SHA-256
+5edeed79f2359527a55b8189cfa8b9b121cd608d44eead905a0f3436938ad532),
+data.bfs, langpack.bfs, zoom_platform.bfs, and filesystem. BFS files are
+checked by exact size; EXE and DLL are hashed. A Savegame directory is created
+in the selected folder. The launcher stores only its canonical path; it does not
+copy game data. Native argv[1] is this external POSIX path and the native host
+changes working directory to it. App-private files/logs remain a separate
+optional log path. APK assets contain no .bfs or game data.
 
 ## Validation limits
 
@@ -83,7 +75,7 @@ Java sources were compiled again with the same SDK/settings; exit code 0.
 Diagnostics are in `../host-check/javac-russian-preflight.txt`. The fail-closed
 path was reviewed against upstream SDLActivity: loadLibraries exception handling
 precedes SDL.setupJNI, SDL.initialize, surface creation and SDLMain startup. Source review covers
-library and argument declarations, SAF read-only usage, import identities, and
-lifecycle releases. No APK installation, phone UI, SAF provider, physical gamepad,
+library and argument declarations, direct SAF path mapping, all-files permission,
+Zoom executable identities, and lifecycle releases. No APK installation, phone UI, SAF provider, physical gamepad,
 rendering/audio, race, background/return, process-exit, or save/relaunch test has
 been performed by the host author. These require the user-installed real APK.

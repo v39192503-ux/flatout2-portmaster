@@ -43,7 +43,7 @@ extern "C" uint32_t fo2_android_aspect_denominator_bits() { return aspectHeight;
 extern "C" __attribute__((visibility("default"))) int SDL_main(int argc, char** argv) {
     if (argc < 4 || !argv[1] || argv[1][0] != '/' || !argv[2] ||
         std::strcmp(argv[2], "--log-dir") != 0 || !argv[3] || argv[3][0] != '/') {
-        __android_log_print(ANDROID_LOG_ERROR, "FlatOut2", "Expected private gamePath --log-dir privateLogsPath");
+        __android_log_print(ANDROID_LOG_ERROR, "FlatOut2", "Expected external gamePath --log-dir privateLogsPath");
         return 64;
     }
     int parsedTextureQuality = -1, parsedViewDistance = -1, parsedTrackDetail = -1, parsedCarReflections = -1;
@@ -104,7 +104,7 @@ extern "C" __attribute__((visibility("default"))) int SDL_main(int argc, char** 
     std::error_code error;
     const std::filesystem::path game(argv[1]);
     if (!std::filesystem::is_directory(game, error) || error) {
-        __android_log_print(ANDROID_LOG_ERROR, "FlatOut2", "Private game directory is unavailable");
+        __android_log_print(ANDROID_LOG_ERROR, "FlatOut2", "Selected external game directory is unavailable");
         return 66;
     }
     if (chdir(game.c_str()) != 0) {

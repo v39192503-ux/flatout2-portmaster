@@ -3,9 +3,8 @@ package flatout.com;
 import android.app.*;
 import android.os.*;
 import android.content.*;
-import android.database.Cursor;
 import android.net.Uri;
-import android.provider.DocumentsContract;
+import android.provider.Settings;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.ColorDrawable;
@@ -18,9 +17,9 @@ import java.io.*;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Loading-art settings screen. The importer below remains separate from presentation. */
+/** Launcher settings and direct external game-folder selection. */
 public final class LauncherActivity extends Activity {
-    private TextView status,folderField; private Button play,cancel; private ProgressBar progress;
+    private TextView status,folderField; private Button play;
     private Spinner resolution,fps,aspect;
     private GraphicsSettings.Selection graphics, graphicsDraft;
     private Spinner[] graphicsControls;
@@ -33,15 +32,9 @@ public final class LauncherActivity extends Activity {
     private CpuSettings.Selection cpuSelection;
     private EditText customWidth,customHeight; private LinearLayout customFields;
     private AlertDialog folderDialog;
-    private boolean validating,pickerPending,bundleAvailable,launching;
-    private FrameLayout preparation;
+    private boolean validating,pickerPending,accessPending,launching;
     private View settingsPanel,saveButtonView;
-    private TextView unpackStatus;
-    private ProgressBar unpackProgress;
-    private Button unpackCancel,unpackRetry;
-    private static volatile BundleWorker bundleWorker;
     private String notice, gameSession;
-    private static volatile Worker worker;
     private static java.lang.ref.WeakReference<LauncherActivity> screen = new java.lang.ref.WeakReference<>(null);
     private static final int PICK = 10, GAME = 12, SAVE_PICK = 13;
     private String saveMode;
@@ -55,6 +48,7 @@ public final class LauncherActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);screen=new java.lang.ref.WeakReference<>(this);
         pickerPending=state!=null&&state.getBoolean("picker_pending");
+        accessPending=state!=null&&state.getBoolean("access_pending");
         gameSession=state==null?null:state.getString(GameExitRequest.SESSION);
         launching=gameSession!=null;
         if(state!=null){notice=state.getString("notice");saveMode=state.getString("save_mode");}
@@ -66,11 +60,9 @@ public final class LauncherActivity extends Activity {
         ImageView artwork=new ImageView(this);
         try(InputStream input=getAssets().open("loading-background.png")){artwork.setImageDrawable(android.graphics.drawable.Drawable.createFromStream(input,"loading-background"));}catch(IOException error){GameData.log(this,"Loading background unavailable: "+error.getMessage());}
         artwork.setScaleType(ImageView.ScaleType.FIT_XY);root.addView(artwork,new FrameLayout.LayoutParams(-1,-1));
-        try{bundleAvailable=BundledGame.inspect(this)!=null;}catch(Exception error){bundleAvailable=true;notice=L.s(R.string.launcher_activity_01)+error.getMessage();}
 
         root.setOnApplyWindowInsetsListener((view,insets)->{
             if(settingsPanel!=null)settingsPanel.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());
-            if(preparation!=null)preparation.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());
             if(saveButtonView!=null){FrameLayout.LayoutParams p=(FrameLayout.LayoutParams)saveButtonView.getLayoutParams();p.topMargin=dp(14)+insets.getSystemWindowInsetTop();p.rightMargin=dp(16)+insets.getSystemWindowInsetRight();saveButtonView.setLayoutParams(p);}
             return insets;
         });
@@ -79,7 +71,7 @@ public final class LauncherActivity extends Activity {
         TextView saveLabel=label(L.s(R.string.launcher_activity_02),15);saveButton.addView(saveLabel);ImageView saveIcon=new ImageView(this);saveIcon.setImageDrawable(new FolderIconDrawable());LinearLayout.LayoutParams iconParams=new LinearLayout.LayoutParams(dp(24),dp(24));iconParams.leftMargin=dp(8);saveButton.addView(saveIcon,iconParams);saveButtonView=saveButton;
         LinearLayout heading=new LinearLayout(this);heading.setGravity(Gravity.CENTER_VERTICAL);
         TextView title=label("FlatOut 2",26);heading.addView(title,new LinearLayout.LayoutParams(0,-2,1));
-        ImageButton folder=new ImageButton(this);folder.setImageDrawable(new FolderIconDrawable());folder.setBackground(outline(Color.BLACK));folder.setPadding(dp(12),dp(12),dp(12),dp(12));folder.setContentDescription(L.s(R.string.launcher_activity_03));folder.setOnClickListener(v->showFolderDialog());if(!bundleAvailable)heading.addView(folder,new LinearLayout.LayoutParams(dp(48),dp(48)));content.addView(heading);
+        ImageButton folder=new ImageButton(this);folder.setImageDrawable(new FolderIconDrawable());folder.setBackground(outline(Color.BLACK));folder.setPadding(dp(12),dp(12),dp(12),dp(12));folder.setContentDescription(L.s(R.string.launcher_activity_03));folder.setOnClickListener(v->showFolderDialog());heading.addView(folder,new LinearLayout.LayoutParams(dp(48),dp(48)));content.addView(heading);
         TextView subtitle=label(L.s(R.string.launcher_activity_04),18);subtitle.setPadding(0,dp(14),0,dp(14));content.addView(subtitle);
         LaunchSettings current=LaunchSettings.load(this);
         int[] savedGraphics=state==null?null:state.getIntArray("graphics_values");
@@ -99,23 +91,12 @@ public final class LauncherActivity extends Activity {
         TextView help=label(L.s(R.string.launcher_activity_12),13);help.setTextColor(0xFFAAAAAA);help.setPadding(0,dp(8),0,dp(8));content.addView(help);
         if(state!=null){customWidth.setText(state.getString("custom_width",Integer.toString(current.customWidth)));customHeight.setText(state.getString("custom_height",Integer.toString(current.customHeight)));aspect.setSelection(Math.max(0,Math.min(LaunchSettings.ASPECTS.length-1,state.getInt("aspect",current.aspectIndex()))));resolution.setSelection(Math.max(0,Math.min(LaunchSettings.RENDERS.length-1,state.getInt("render",current.renderIndex()))));fps.setSelection(Math.max(0,Math.min(2,state.getInt("fps",current.fps==100?2:current.fps==60?1:0))));}
         status=label("",14);status.setPadding(0,dp(12),0,dp(8));status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);content.addView(status);
-        progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);progress.setMax(1000);content.addView(progress);
-        cancel=action(L.s(R.string.launcher_activity_13),v->{Worker w=worker;if(w!=null&&w.running){w.cancel.set(true);show(L.s(R.string.launcher_activity_14),w.permille);}});content.addView(cancel);
         ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.addView(content);FrameLayout.LayoutParams settingsParams=new FrameLayout.LayoutParams(Math.max(dp(320),getResources().getDisplayMetrics().widthPixels*52/100),-1,Gravity.LEFT);root.addView(scroll,settingsParams);settingsPanel=scroll;FrameLayout.LayoutParams saveButtonParams=new FrameLayout.LayoutParams(-2,dp(48),Gravity.TOP|Gravity.RIGHT);saveButtonParams.setMargins(0,dp(14),dp(16),0);root.addView(saveButton,saveButtonParams);
         play=action(L.s(R.string.launcher_activity_15),v->saveAndPlay());play.setTextSize(20);play.setBackground(outline(Color.BLACK));
         FrameLayout.LayoutParams playParams=new FrameLayout.LayoutParams(dp(160),dp(60),Gravity.BOTTOM|Gravity.RIGHT);playParams.setMargins(0,0,dp(16),dp(16));root.addView(play,playParams);
-        preparation=new FrameLayout(this);preparation.setBackgroundColor(0x22000000);
-        LinearLayout unpackBox=new LinearLayout(this);unpackBox.setOrientation(LinearLayout.VERTICAL);unpackBox.setPadding(dp(32),dp(16),dp(32),dp(20));unpackBox.setBackgroundColor(0xBB080808);
-        unpackStatus=label(L.s(R.string.launcher_activity_16),18);unpackStatus.setTextColor(0xFFFFD23C);unpackStatus.setGravity(Gravity.CENTER);unpackBox.addView(unpackStatus);
-        unpackProgress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);unpackProgress.setMax(1000);unpackProgress.setProgressTintList(android.content.res.ColorStateList.valueOf(0xFFFFAF16));unpackBox.addView(unpackProgress);
-        LinearLayout unpackActions=new LinearLayout(this);unpackActions.setGravity(Gravity.CENTER);
-        unpackCancel=action(L.s(R.string.launcher_activity_17),v->{BundleWorker work=bundleWorker;if(work!=null)work.cancel.set(true);});unpackActions.addView(unpackCancel);
-        unpackRetry=action(L.s(R.string.launcher_activity_18),v->startBundlePreparation());unpackActions.addView(unpackRetry);unpackBox.addView(unpackActions);
-        FrameLayout.LayoutParams unpackParams=new FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM);unpackParams.setMargins(dp(48),0,dp(48),dp(32));preparation.addView(unpackBox,unpackParams);root.addView(preparation,new FrameLayout.LayoutParams(-1,-1));
         setContentView(root);root.requestApplyInsets();refresh();
         if(state!=null&&state.getBoolean("graphics_open",false)){int[] edit=state.getIntArray("graphics_edit");if(edit!=null)try{showGraphics(edit,state.getString("graphics_edit_preset"));}catch(IllegalArgumentException ignored){}}
-        if(bundleAvailable&&!GameData.game(this).exists()&&bundleWorker==null&&notice==null)root.post(()->startBundlePreparation());
-        if(!bundleAvailable&&!GameData.game(this).exists()&&!pickerPending&&(worker==null||!worker.running))root.post(()->{if(!isFinishing()&&!isDestroyed())showFolderDialog();});
+        if(GameData.game(this)==null&&!pickerPending)root.post(()->{if(!isFinishing()&&!isDestroyed())showFolderDialog();});
     }
     private EditText numericField(String name,int value){EditText field=new EditText(this);field.setText(Integer.toString(value));field.setTextColor(Color.WHITE);field.setSingleLine(true);field.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);field.setContentDescription(name+L.s(R.string.launcher_activity_19));field.setHint(name);field.setHintTextColor(0xFF999999);field.setPadding(dp(12),0,dp(12),0);field.setBackground(outline(Color.BLACK));return field;}
     private Button action(String text,View.OnClickListener click){Button b=new Button(this);b.setText(text);b.setTextColor(Color.WHITE);b.setBackgroundColor(Color.TRANSPARENT);b.setAllCaps(false);b.setMinHeight(dp(48));b.setOnClickListener(click);return b;}
@@ -163,7 +144,7 @@ public final class LauncherActivity extends Activity {
         parent.addView(spinner,new LinearLayout.LayoutParams(-1,dp(52)));
         return spinner;
     }
-    @Override protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);state.putBoolean("picker_pending",pickerPending);state.putString(GameExitRequest.SESSION,gameSession);state.putString("save_mode",saveMode);state.putString("notice",notice);state.putInt("render",resolution.getSelectedItemPosition());state.putInt("fps",fps.getSelectedItemPosition());state.putString("custom_width",customWidth.getText().toString());state.putString("custom_height",customHeight.getText().toString());state.putInt("aspect",aspect.getSelectedItemPosition());state.putIntArray("graphics_values",graphics.values());state.putString("graphics_preset",graphics.preset().name());if(graphicsDialog!=null&&graphicsDialog.isShowing()){readGraphicsControls();state.putBoolean("graphics_open",true);state.putIntArray("graphics_edit",graphicsDraft.values());state.putString("graphics_edit_preset",graphicsDraft.preset().name());}}
+    @Override protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);state.putBoolean("picker_pending",pickerPending);state.putBoolean("access_pending",accessPending);state.putString(GameExitRequest.SESSION,gameSession);state.putString("save_mode",saveMode);state.putString("notice",notice);state.putInt("render",resolution.getSelectedItemPosition());state.putInt("fps",fps.getSelectedItemPosition());state.putString("custom_width",customWidth.getText().toString());state.putString("custom_height",customHeight.getText().toString());state.putInt("aspect",aspect.getSelectedItemPosition());state.putIntArray("graphics_values",graphics.values());state.putString("graphics_preset",graphics.preset().name());if(graphicsDialog!=null&&graphicsDialog.isShowing()){readGraphicsControls();state.putBoolean("graphics_open",true);state.putIntArray("graphics_edit",graphicsDraft.values());state.putString("graphics_edit_preset",graphicsDraft.preset().name());}}
     private Drawable ripple(Drawable base){return new RippleDrawable(android.content.res.ColorStateList.valueOf(0xFFFFAF16),base,null);}
     private Drawable presetBackground(){GradientDrawable selected=outline(0xFF27210B);selected.setStroke(dp(1),0xFFFFE32B);StateListDrawable states=new StateListDrawable();states.addState(new int[]{android.R.attr.state_selected},selected);states.addState(new int[0],outline(Color.BLACK));return ripple(states);}
     private void showSelectedPreset(){
@@ -327,29 +308,42 @@ public final class LauncherActivity extends Activity {
             window.setLayout(window.getAttributes().width,Math.min(dp(620),Math.max(dp(180),h-dp(24))));
         }
     }
-    private void refresh(){Worker w=worker;boolean active=w!=null&&w.running,ready=GameData.game(this).exists();play.setEnabled(ready&&!active&&!validating&&!launching&&!saveBusy&&saveMode==null);cancel.setVisibility(active?View.VISIBLE:View.GONE);progress.setVisibility(active?View.VISIBLE:View.GONE);
-        if(w!=null&&notice==null)show(w.message,w.permille);else show(notice!=null?notice:ready?"":L.s(R.string.launcher_activity_22),w==null?0:w.permille);
+    private void refresh(){
+        File game=GameData.game(this);
+        boolean ready=game!=null&&game.isDirectory();
+        play.setEnabled(ready&&!validating&&!launching&&!saveBusy&&saveMode==null);
+        if(status!=null)status.setText(notice!=null?notice:ready?"":L.s(R.string.launcher_activity_22));
+        if(saveButtonView!=null)saveButtonView.setVisibility(ready?View.VISIBLE:View.GONE);
         if(ready&&folderDialog!=null)folderDialog.dismiss();
-        if(preparation!=null){boolean unpack=bundleAvailable&&!ready;preparation.setVisibility(unpack?View.VISIBLE:View.GONE);settingsPanel.setVisibility(unpack||launching?View.GONE:View.VISIBLE);play.setVisibility(unpack||launching?View.GONE:View.VISIBLE);if(saveButtonView!=null)saveButtonView.setVisibility(unpack||launching?View.GONE:View.VISIBLE);
-            if(unpack){BundleWorker work=bundleWorker;boolean running=work!=null&&work.running;unpackStatus.setText(notice!=null?notice:work==null?L.s(R.string.launcher_activity_16):work.message);unpackProgress.setProgress(work==null?0:work.permille);unpackCancel.setVisibility(running?View.VISIBLE:View.GONE);unpackRetry.setVisibility(running?View.GONE:View.VISIBLE);}
-        }
     }
-    private void show(String text,int value){status.setText(text);progress.setProgress(value);}
     private static void update(){LauncherActivity a=screen.get();if(a!=null)a.runOnUiThread(()->{a.notice=null;a.refresh();});}
     private void showFolderDialog(){
         if(folderDialog!=null&&folderDialog.isShowing())return;
-        boolean ready=GameData.game(this).exists();Worker w=worker;
+        File selected=GameData.game(this);
+        boolean ready=selected!=null&&selected.isDirectory();
         LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setPadding(dp(20),dp(16),dp(20),dp(12));
         TextView info=label(ready?L.s(R.string.launcher_activity_23):L.s(R.string.launcher_activity_24),15);panel.addView(info);
         LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(0,dp(18),0,dp(12));
-        folderField=label(ready?GameData.game(this).getAbsolutePath():getSharedPreferences("import",0).getString("source",L.s(R.string.launcher_activity_25)),13);folderField.setTextIsSelectable(true);folderField.setPadding(dp(12),dp(10),dp(8),dp(10));folderField.setBackground(outline(0xFF111111));folderField.setContentDescription(L.s(R.string.launcher_activity_26));row.addView(folderField,new LinearLayout.LayoutParams(0,-2,1));
-        ImageButton choose=new ImageButton(this);choose.setImageDrawable(new FolderIconDrawable());choose.setPadding(dp(12),dp(12),dp(12),dp(12));choose.setBackground(outline(0xFF111111));choose.setContentDescription(L.s(R.string.launcher_activity_27));choose.setEnabled(!ready&&(w==null||!w.running));choose.setAlpha(choose.isEnabled()?1f:.4f);choose.setOnClickListener(v->pickFolder());row.addView(choose,new LinearLayout.LayoutParams(dp(48),dp(48)));panel.addView(row);
-        if(ready){TextView note=label(L.s(R.string.launcher_activity_28),13);note.setTextColor(0xFFAAAAAA);panel.addView(note);}
-        if(w!=null&&!ready){TextView message=label(w.message,13);panel.addView(message);}
-        folderDialog=new AlertDialog.Builder(this).setTitle(ready?L.s(R.string.launcher_activity_26):L.s(R.string.launcher_activity_29)).setView(panel).setNegativeButton(L.s(R.string.launcher_activity_30),null).create();folderDialog.show();if(folderDialog.getWindow()!=null)folderDialog.getWindow().setBackgroundDrawable(outline(0xFF101010));folderDialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.WHITE);
+        folderField=label(ready?selected.getAbsolutePath():L.s(R.string.launcher_activity_25),13);folderField.setTextIsSelectable(true);folderField.setPadding(dp(12),dp(10),dp(8),dp(10));folderField.setBackground(outline(0xFF111111));folderField.setContentDescription(L.s(R.string.launcher_activity_26));row.addView(folderField,new LinearLayout.LayoutParams(0,-2,1));
+        ImageButton choose=new ImageButton(this);choose.setImageDrawable(new FolderIconDrawable());choose.setPadding(dp(12),dp(12),dp(12),dp(12));choose.setBackground(outline(0xFF111111));choose.setContentDescription(L.s(R.string.launcher_activity_27));choose.setOnClickListener(v->pickFolder());row.addView(choose,new LinearLayout.LayoutParams(dp(48),dp(48)));panel.addView(row);
+        folderDialog=new AlertDialog.Builder(this).setTitle(L.s(R.string.launcher_activity_29)).setView(panel).setNegativeButton(L.s(R.string.launcher_activity_30),null).create();folderDialog.show();if(folderDialog.getWindow()!=null)folderDialog.getWindow().setBackgroundDrawable(outline(0xFF101010));folderDialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.WHITE);
     }
-    private void pickFolder(){pickerPending=true;if(folderDialog!=null)folderDialog.dismiss();Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);try{startActivityForResult(i,PICK);}catch(ActivityNotFoundException e){pickerPending=false;notice=L.s(R.string.launcher_activity_31);refresh();}}
-    @Override protected void onResume(){super.onResume();refresh();showSaveResult();}
+    private void pickFolder(){
+        if(Build.VERSION.SDK_INT>=30&&!Environment.isExternalStorageManager()){
+            accessPending=true;
+            try{startActivity(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,Uri.parse("package:"+getPackageName())));}
+            catch(ActivityNotFoundException error){accessPending=false;notice=L.s(R.string.launcher_activity_110);refresh();}
+            return;
+        }
+        launchTreePicker();
+    }
+    private void launchTreePicker(){
+        pickerPending=true;if(folderDialog!=null)folderDialog.dismiss();
+        Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        try{startActivityForResult(i,PICK);}catch(ActivityNotFoundException e){pickerPending=false;notice=L.s(R.string.launcher_activity_31);refresh();}
+    }
+    @Override protected void onResume(){super.onResume();if(accessPending){accessPending=false;if(Build.VERSION.SDK_INT<30||Environment.isExternalStorageManager())launchTreePicker();else notice=L.s(R.string.launcher_activity_111);}refresh();showSaveResult();}
     private void showSaveResult(){
         if(saveResult==null||isFinishing()||isDestroyed())return;
         String message=saveResult;
@@ -381,10 +375,26 @@ public final class LauncherActivity extends Activity {
             }
             return;
         }
-        if(request==PICK)pickerPending=false;
-        if(result!=RESULT_OK||data==null||data.getData()==null){if(request==PICK){notice=L.s(R.string.launcher_activity_34);refresh();}return;}
-        Uri uri=data.getData();
-        if(request==PICK){try{getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(SecurityException ignored){}if(worker==null||!worker.running){notice=null;worker=new Worker(getApplicationContext(),uri);new Thread(worker,"game-import").start();refresh();}}
+        if(request==PICK){
+            pickerPending=false;
+            if(result!=RESULT_OK||data==null||data.getData()==null){notice=L.s(R.string.launcher_activity_34);refresh();return;}
+            Uri uri=data.getData();
+            try{getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);}catch(SecurityException ignored){}
+            File root=GameData.fromTreeUri(uri);
+            if(root==null){notice=L.s(R.string.launcher_activity_112);refresh();return;}
+            final File selected=root;
+            notice="Verificando arquivos da pasta selecionada...";
+            refresh();
+            new Thread(()->{
+                String error=null;
+                try{GameData.check(selected);if(!GameData.setExternal(getApplicationContext(),selected))throw new IOException(L.s(R.string.launcher_activity_113));}
+                catch(Exception failure){error=failure.getMessage()==null?failure.getClass().getSimpleName():failure.getMessage();}
+                final String resultMessage=error;
+                runOnUiThread(()->{if(isFinishing()||isDestroyed())return;notice=resultMessage==null?null:L.s(R.string.launcher_activity_114)+resultMessage;refresh();if(resultMessage==null&&folderDialog!=null)folderDialog.dismiss();});
+            },"validate-external-game").start();
+            return;
+        }
+        if(result!=RESULT_OK||data==null||data.getData()==null)return;
     }
     private void saveAndPlay(){
         if(saveBusy||saveMode!=null)return;
@@ -532,54 +542,5 @@ public final class LauncherActivity extends Activity {
             });
         },"save-transfer").start();
     }
-    private void startBundlePreparation(){
-        if(GameData.game(this).exists()||(bundleWorker!=null&&bundleWorker.running))return;
-        notice=null;bundleWorker=new BundleWorker(getApplicationContext());new Thread(bundleWorker,"bundled-game-unpack").start();refresh();
-    }
-    private static final class BundleWorker implements Runnable {
-        final Context context;final AtomicBoolean cancel=new AtomicBoolean();volatile boolean running=true;volatile int permille;volatile String message=L.s(R.string.launcher_activity_79);long lastProgress;
-        BundleWorker(Context context){this.context=context;}
-        @Override public void run(){try{
-            File root=context.getFilesDir();GameData.log(context,"Bundle paths: files="+root.getAbsolutePath()+"; canonical="+root.getCanonicalPath()+"; stage="+new File(root,"bundled-game-v1").getCanonicalPath());
-            BundledGame.prepare(context,(name,done,total)->{long now=android.os.SystemClock.uptimeMillis();if(now-lastProgress<100&&done!=total)return;lastProgress=now;permille=total==0?0:(int)(done*1000/total);message=L.s(R.string.launcher_activity_80)+permille/10+"%\n"+name+" · "+done/1048576+" / "+total/1048576+L.s(R.string.launcher_activity_81);update();},()->cancel.get());
-            message=L.s(R.string.launcher_activity_82);permille=1000;
-        }catch(Exception error){message=L.s(R.string.launcher_activity_83)+error.getMessage();GameData.log(context,message);}finally{running=false;update();}}
-    }
-    private static final class Entry { String name,id; long size,modified; Entry(String n,String i,long s,long m){name=n;id=i;size=s;modified=m;} }
-    private static final class Worker implements Runnable {
-        final Context context; final Uri tree; final AtomicBoolean cancel=new AtomicBoolean(); volatile boolean running=true; volatile String message=L.s(R.string.launcher_activity_84); volatile int permille;
-        Worker(Context c,Uri u){context=c;tree=u;}
-        void report(String s,int p){message=s;permille=p;update();}
-        void cancelled() throws IOException { if(cancel.get())throw new IOException(L.s(R.string.launcher_activity_85)); }
-        InputStream open(Entry e) throws IOException { InputStream in=context.getContentResolver().openInputStream(DocumentsContract.buildDocumentUriUsingTree(tree,e.id)); if(in==null)throw new IOException(L.s(R.string.launcher_activity_86)+e.name); return in; }
-        @Override public void run() { try { importData(); report(L.s(R.string.launcher_activity_87),1000); }catch(Exception e){report(L.s(R.string.launcher_activity_88)+(e.getMessage()==null?e.getClass().getSimpleName():e.getMessage()),permille);GameData.log(context,"Import: "+message);}finally{running=false;update();} }
-        void importData() throws Exception {
-            if(GameData.game(context).exists())throw new IOException(L.s(R.string.launcher_activity_89));
-            Map<String,Entry> entries=new LinkedHashMap<>();
-            Uri children=DocumentsContract.buildChildDocumentsUriUsingTree(tree,DocumentsContract.getTreeDocumentId(tree));
-            String[] projection={DocumentsContract.Document.COLUMN_DISPLAY_NAME,DocumentsContract.Document.COLUMN_DOCUMENT_ID,DocumentsContract.Document.COLUMN_SIZE,DocumentsContract.Document.COLUMN_MIME_TYPE,DocumentsContract.Document.COLUMN_LAST_MODIFIED};
-            try(Cursor c=context.getContentResolver().query(children,projection,null,null,null)){if(c==null)throw new IOException(L.s(R.string.launcher_activity_90));while(c.moveToNext()){String name=c.getString(0);if(name==null || name.contains("/") || name.contains("\\") || DocumentsContract.Document.MIME_TYPE_DIR.equals(c.getString(3)))continue;String key=name.toLowerCase(Locale.ROOT);boolean safe=key.endsWith(".bfs") || key.equals("flatout2.exe") || key.equals("d3dx9_30.dll") || key.equals("filesystem") || key.equals("patch");if(!safe)continue;if(c.isNull(2)||c.getLong(2)<=0)throw new IOException(L.s(R.string.launcher_activity_91)+name);if(entries.containsKey(key))throw new IOException(L.s(R.string.launcher_activity_92)+name);entries.put(key,new Entry(name,c.getString(1),c.getLong(2),c.getLong(4)));}}
-            for(String name:GameData.REQUIRED)if(!entries.containsKey(name.toLowerCase(Locale.ROOT)))throw new IOException(L.s(R.string.launcher_activity_93)+name);
-            report(L.s(R.string.launcher_activity_94),0);
-            Entry exe=entries.get("flatout2.exe"),dll=entries.get("d3dx9_30.dll");
-            if(exe.size!=GameData.EXE_SIZE || !GameData.EXE_MD5.equals(GameData.digest(open(exe),"MD5")))throw new IOException(L.s(R.string.launcher_activity_95));
-            cancelled();
-            if(dll.size!=GameData.DLL_SIZE || !GameData.DLL_SHA.equals(GameData.digest(open(dll),"SHA-256")))throw new IOException(L.s(R.string.launcher_activity_96));
-            android.content.SharedPreferences prefs=context.getSharedPreferences("import",0);String source=prefs.getString("source","");String stageName=prefs.getString("stage","");
-            if(!source.equals(tree.toString()) || !stageName.matches("import-[a-f0-9-]+")){stageName="import-"+UUID.randomUUID();if(!prefs.edit().putString("source",tree.toString()).putString("stage",stageName).commit())throw new IOException(L.s(R.string.launcher_activity_97));}
-            File stage=new File(context.getFilesDir(),stageName);if(!stage.isDirectory()&&!stage.mkdir())throw new IOException(L.s(R.string.launcher_activity_98));
-            long total=0,done=0,remaining=0;for(Entry e:entries.values()){if(Long.MAX_VALUE-total<e.size)throw new IOException(L.s(R.string.launcher_activity_99));total+=e.size;File f=new File(stage,canonical(e));if(complete(f,e,prefs))done+=e.size;else remaining+=e.size;}
-            if(context.getFilesDir().getUsableSpace()<remaining+64L*1024*1024)throw new IOException(L.s(R.string.launcher_activity_100)+(remaining/(1024*1024)+64)+L.s(R.string.launcher_activity_101));
-            for(Entry e:entries.values()){cancelled();String name=canonical(e);File dest=new File(stage,name);if(complete(dest,e,prefs))continue;File part=new File(stage,name+".part");long count=0;report(L.s(R.string.launcher_activity_102)+name,(int)(done*1000/total));
-                try(InputStream in=open(e);FileOutputStream out=new FileOutputStream(part,false)){byte[] b=new byte[262144];int n;long last=0;while((n=in.read(b))!=-1){cancelled();if(count+n>e.size)throw new IOException(L.s(R.string.launcher_activity_103)+name);if(stage.getUsableSpace()<n+16L*1024*1024)throw new IOException(L.s(R.string.launcher_activity_104));out.write(b,0,n);count+=n;long now=android.os.SystemClock.uptimeMillis();if(now-last>250){report(L.s(R.string.launcher_activity_102)+name+" — "+(done+count)/1048576+" / "+total/1048576+L.s(R.string.launcher_activity_81),(int)((done+count)*1000/total));last=now;}}out.getFD().sync();}
-                if(count!=e.size)throw new IOException(L.s(R.string.launcher_activity_105)+name);if(!part.renameTo(dest))throw new IOException(L.s(R.string.launcher_activity_106)+name);
-                if(!prefs.edit().putString("file:"+name,e.id+":"+e.size+":"+e.modified).commit())throw new IOException(L.s(R.string.launcher_activity_107));done+=count;
-            }
-            cancelled();GameData.identity(new File(stage,"FlatOut2.exe"),GameData.EXE_SIZE,"MD5",GameData.EXE_MD5);GameData.identity(new File(stage,"d3dx9_30.dll"),GameData.DLL_SIZE,"SHA-256",GameData.DLL_SHA);
-            File saves=new File(stage,"Savegame");if(!saves.isDirectory()&&!saves.mkdir())throw new IOException(L.s(R.string.launcher_activity_108));
-            if(!stage.renameTo(GameData.game(context)))throw new IOException(L.s(R.string.launcher_activity_109));GameData.log(context,"Validated private game copy committed; fresh saves only.");
-        }
-        String canonical(Entry e){for(String n:GameData.REQUIRED)if(n.equalsIgnoreCase(e.name))return n;return e.name;}
-        boolean complete(File f,Entry e,android.content.SharedPreferences p){return f.isFile()&&f.length()==e.size&&(e.id+":"+e.size+":"+e.modified).equals(p.getString("file:"+canonical(e),""));}
-    }
+
 }

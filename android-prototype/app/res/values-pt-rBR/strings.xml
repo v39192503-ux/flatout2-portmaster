@@ -155,19 +155,19 @@
     <string name="launcher_activity_19" formatted="false">" da resolução personalizada, em pixels"</string>
     <string name="launcher_activity_20" formatted="false">"O FXAA suaviza o quadro final, inclusive os textos do jogo. O AF deixa as texturas inclinadas mais nítidas; o nível disponível depende da GPU."</string>
     <string name="launcher_activity_21" formatted="false">"Aplicar"</string>
-    <string name="launcher_activity_22" formatted="false">"Escolha a pasta Files do jogo."</string>
-    <string name="launcher_activity_23" formatted="false">"O jogo já foi importado. Uma cópia separada dentro do app é usada; os arquivos originais e os saves não são alterados."</string>
-    <string name="launcher_activity_24" formatted="false">"Escolha a pasta Files do jogo. Os arquivos verificados serão copiados para o app. O jogo original e os saves dele não serão alterados."</string>
+    <string name="launcher_activity_22" formatted="false">Selecione a pasta externa que cont?m os arquivos do jogo Zoom Platform.</string>
+    <string name="launcher_activity_23" formatted="false">Pasta externa selecionada. O jogo ser? executado diretamente dela; nenhum arquivo ser? copiado para o app.</string>
+    <string name="launcher_activity_24" formatted="false">Selecione a pasta com FlatOut2.exe, d3dx9_30.dll, os tr?s arquivos BFS e filesystem.</string>
     <string name="launcher_activity_25" formatted="false">"Nenhuma pasta selecionada"</string>
     <string name="launcher_activity_26" formatted="false">"Pasta do jogo"</string>
-    <string name="launcher_activity_27" formatted="false">"Escolher pasta Files / continuar cópia"</string>
-    <string name="launcher_activity_28" formatted="false">"Substituir a cópia pronta não está disponível: o app mantém os dados importados e uma pasta Savegame separada."</string>
-    <string name="launcher_activity_29" formatted="false">"Arquivos do jogo necessários"</string>
+    <string name="launcher_activity_27" formatted="false">Escolher pasta externa do jogo</string>
+    <string name="launcher_activity_28" formatted="false">A pasta selecionada ser? usada diretamente. Mantenha os arquivos originais no local.</string>
+    <string name="launcher_activity_29" formatted="false">Pasta externa do jogo necess?ria</string>
     <string name="launcher_activity_30" formatted="false">"Fechar"</string>
     <string name="launcher_activity_31" formatted="false">"O seletor de pastas do sistema não está disponível."</string>
     <string name="launcher_activity_32" formatted="false">"Saves"</string>
     <string name="launcher_activity_33" formatted="false">"Não foi possível iniciar o jogo: "</string>
-    <string name="launcher_activity_34" formatted="false">"Nenhuma pasta selecionada. Toque no ícone de pasta para continuar."</string>
+    <string name="launcher_activity_34" formatted="false">Nenhuma pasta selecionada. Toque no ?cone de pasta para escolher a pasta do jogo.</string>
     <string name="launcher_activity_35" formatted="false">"Não foi possível salvar as configurações. Libere espaço e tente de novo."</string>
     <string name="launcher_activity_36" formatted="false">"Não foi possível salvar a seleção de núcleos. Escolha Auto ou os núcleos disponíveis."</string>
     <string name="launcher_activity_37" formatted="false">"Verificando o jogo antes de iniciar…"</string>
@@ -325,4 +325,11 @@
     <string name="language_en" formatted="false">"English"</string>
     <string name="language_pt" formatted="false">"Português (Brasil)"</string>
     <string name="language_restart" formatted="false">"Idioma alterado. Reabrindo…"</string>
+    <string name="game_data_04" formatted="false">Conceda a permissão Acesso a todos os arquivos para executar o jogo pela pasta externa.</string>
+    <string name="game_data_05" formatted="false">A pasta selecionada precisa permitir leitura e gravação direta.</string>
+    <string name="launcher_activity_110" formatted="false">Ative Acesso a todos os arquivos para este aplicativo nas configurações do Android.</string>
+    <string name="launcher_activity_111" formatted="false">A permissão Acesso a todos os arquivos não foi concedida.</string>
+    <string name="launcher_activity_112" formatted="false">Escolha uma pasta no armazenamento compartilhado com caminho direto. Provedores em nuvem/documentos não são compatíveis.</string>
+    <string name="launcher_activity_113" formatted="false">Não foi possível salvar a pasta selecionada.</string>
+    <string name="launcher_activity_114" formatted="false">Pasta do jogo inválida: </string>
 </resources>

@@ -155,19 +155,19 @@
     <string name="launcher_activity_19" formatted="false">" custom resolution, pixels"</string>
     <string name="launcher_activity_20" formatted="false">"FXAA smooths the finished frame, including in-game text. AF sharpens textures at an angle; the available level depends on the GPU."</string>
     <string name="launcher_activity_21" formatted="false">"Apply"</string>
-    <string name="launcher_activity_22" formatted="false">"Choose the game\'s Files folder."</string>
-    <string name="launcher_activity_23" formatted="false">"The game is already imported. A separate copy inside the app is used; the source files and saves are not changed."</string>
-    <string name="launcher_activity_24" formatted="false">"Choose the game\'s Files folder. The verified files will be copied into the app. The original game and its saves stay unchanged."</string>
+    <string name="launcher_activity_22" formatted="false">Select the external folder containing the Zoom Platform game files.</string>
+    <string name="launcher_activity_23" formatted="false">External game folder selected. The game runs directly from this folder; no game files are copied into the app.</string>
+    <string name="launcher_activity_24" formatted="false">Select the folder containing FlatOut2.exe, d3dx9_30.dll, the three BFS archives and filesystem.</string>
     <string name="launcher_activity_25" formatted="false">"No folder selected"</string>
     <string name="launcher_activity_26" formatted="false">"Game folder"</string>
-    <string name="launcher_activity_27" formatted="false">"Choose Files folder / continue copying"</string>
-    <string name="launcher_activity_28" formatted="false">"Replacing the ready copy is not available: the app keeps the imported data and a separate Savegame folder."</string>
-    <string name="launcher_activity_29" formatted="false">"Game files required"</string>
+    <string name="launcher_activity_27" formatted="false">Choose external game folder</string>
+    <string name="launcher_activity_28" formatted="false">The selected game folder is used directly. Keep the original files in place.</string>
+    <string name="launcher_activity_29" formatted="false">External game folder required</string>
     <string name="launcher_activity_30" formatted="false">"Close"</string>
     <string name="launcher_activity_31" formatted="false">"The system folder picker is not available."</string>
     <string name="launcher_activity_32" formatted="false">"Saves"</string>
     <string name="launcher_activity_33" formatted="false">"Could not start the game: "</string>
-    <string name="launcher_activity_34" formatted="false">"No folder selected. Tap the folder icon to continue."</string>
+    <string name="launcher_activity_34" formatted="false">No folder selected. Tap the folder icon to choose the game folder.</string>
     <string name="launcher_activity_35" formatted="false">"Could not save the settings. Free up space and try again."</string>
     <string name="launcher_activity_36" formatted="false">"Could not save the core selection. Choose Auto or the available cores."</string>
     <string name="launcher_activity_37" formatted="false">"Checking the game before launch…"</string>
@@ -325,4 +325,11 @@
     <string name="language_en" formatted="false">"English"</string>
     <string name="language_pt" formatted="false">"Português (Brasil)"</string>
     <string name="language_restart" formatted="false">"Language changed. Reopening…"</string>
+    <string name="game_data_04" formatted="false">Grant the Android All files access permission to run from an external folder.</string>
+    <string name="game_data_05" formatted="false">The selected folder must allow direct read and write access.</string>
+    <string name="launcher_activity_110" formatted="false">Enable All files access for this app in Android settings.</string>
+    <string name="launcher_activity_111" formatted="false">All files access permission was not granted.</string>
+    <string name="launcher_activity_112" formatted="false">Choose a folder on shared storage with a direct filesystem path. Cloud/document providers are not supported.</string>
+    <string name="launcher_activity_113" formatted="false">Could not save the selected folder.</string>
+    <string name="launcher_activity_114" formatted="false">Invalid game folder: </string>
 </resources>

@@ -19,17 +19,16 @@ final class GameData {
     static final String[] REQUIRED = {"FlatOut2.exe", "d3dx9_30.dll", "data.bfs", "langpack.bfs", "zoom_platform.bfs", "filesystem"};
     private static final String PREFS = "fo2_game", KEY = "dir";
 
-    /** Folder the user chose (null = none; the legacy internal copy is then used). */
+    /** Direct filesystem folder selected by the user; no private game copy or fallback. */
     static File external(Context c) {
         String p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, "");
         return p == null || p.isEmpty() ? null : new File(p);
     }
-    static File game(Context c) {
-        File e = external(c);
-        return e != null ? e : new File(c.getFilesDir(), "game");
-    }
-    static void setExternal(Context c, File dir) {
-        c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, dir == null ? "" : dir.getAbsolutePath()).commit();
+    static File game(Context c) { return external(c); }
+    static boolean setExternal(Context c, File dir) {
+        String path = "";
+        if (dir != null) try { path = dir.getCanonicalPath(); } catch (IOException e) { return false; }
+        return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, path).commit();
     }
     static boolean hasAllFilesAccess() {
         return Build.VERSION.SDK_INT < 30 || Environment.isExternalStorageManager();
@@ -43,10 +42,10 @@ final class GameData {
             if (i < 0) return null;
             String volume = id.substring(0, i), rel = id.substring(i + 1);
             File base = "primary".equals(volume) ? Environment.getExternalStorageDirectory() : new File("/storage/" + volume);
-            File f = rel.isEmpty() ? base : new File(base, rel);
             if (rel.contains("..")) return null;
-            return f;
-        } catch (RuntimeException e) { return null; }
+            File f = rel.isEmpty() ? base : new File(base, rel);
+            return f.getCanonicalFile();
+        } catch (IOException | RuntimeException e) { return null; }
     }
     static String digest(InputStream input, String algorithm) throws Exception {
         MessageDigest d = MessageDigest.getInstance(algorithm);
@@ -56,8 +55,16 @@ final class GameData {
     static void identity(File f, long length, String algorithm, String expected) throws Exception {
         if (f.length() != length || !expected.equals(digest(new FileInputStream(f), algorithm))) throw new IOException(L.s(R.string.game_data_01) + f.getName());
     }
-    static void check(Context c) throws Exception { check(game(c)); }
+    static void check(Context c) throws Exception {
+        File root = game(c);
+        if (root == null) throw new IOException("Selecione a pasta externa do FlatOut 2.");
+        check(root);
+    }
     static void check(File root) throws Exception {
+        if (!hasAllFilesAccess())
+            throw new IOException(L.s(R.string.game_data_04));
+        if (root == null || !root.isDirectory() || !root.canRead() || !root.canWrite())
+            throw new IOException(L.s(R.string.game_data_05));
         for (String name : REQUIRED) { File f = new File(root, name); if (!f.isFile() || f.length() == 0) throw new IOException(L.s(R.string.game_data_02) + name); }
         for (int i = 0; i < BFS.length; i++) if (new File(root, BFS[i]).length() != BFS_SIZE[i]) throw new IOException(L.s(R.string.game_data_01) + BFS[i]);
         identity(new File(root, "FlatOut2.exe"), EXE_SIZE, "MD5", EXE_MD5);

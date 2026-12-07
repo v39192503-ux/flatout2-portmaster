@@ -1,4 +1,4 @@
-﻿# HANDOFF - FlatOut 2 Android / Zoom Platform
+# HANDOFF - FlatOut 2 Android / Zoom Platform
 Atualizado: 2026-12-07
 
 ## Objetivo
@@ -11,36 +11,44 @@ GameSpy online/LAN e multiplayer funcional fora do escopo.
 - Projeto original v0.7.34 (preservar): C:\Users\PICHAU\Downloads\Demos STEAM NO DRM\projetos\FlatOut2-0.7.34-sources\FlatOut2-0.7.34
 - Build Zoom (preservar): C:\Users\PICHAU\Downloads\Demos STEAM NO DRM\projetos\FlatOut.2.Build.18764761
 - Portmaster: C:\Users\PICHAU\fo2-work\pm
+- Ferramentas: C:\Users\PICHAU\fo2-work\tools
 
 ## Git
-- Base f2606c0; GameData Zoom b5c183f; HANDOFF etapa 1 e2c3c8e.
-- Sem remoto; nenhuma publicação/push realizado.
-- Identidade local: Ryan <ryan@localhost>.
-- GitHub CLI autenticado como v39192503-ux; nunca solicitar/salvar credenciais.
+- Base f2606c0; GameData Zoom b5c183f; HANDOFF etapa 1 e2c3c8e; CI gate aa5165a.
+- Sem remoto; nenhuma publicacao/push realizada.
+- Identidade local: Ryan <ryan@localhost>; gh autenticado como v39192503-ux.
+- Nunca solicitar/salvar credenciais; usuario controla login.
 
 ## Build Zoom confirmado
 - FlatOut2.exe: 3,004,832 bytes; MD5 1f8cae2b47276ca134750ba438aa35ca.
 - d3dx9_30.dll: 2,388,176 bytes; SHA-256 5edeed79f2359527a55b8189cfa8b9b121cd608d44eead905a0f3436938ad532.
 - data.bfs 2,473,174,138; langpack.bfs 606,759; zoom_platform.bfs 751,903,850 bytes.
 
-## Estado da etapa 2 ajustada (CI)
-- PC tem JDK 17, Git, gh e adb; C: livre ~47.9 GB. Não instalar SDK/NDK/Zig localmente.
-- Fork: worktree ~12.53 MB, .git ~2.9 MB; sem libmain.so, sem jniLibs e sem manifesto de geração Zoom.
-- build_pc_debug.py compila Java/resources e só inclui libs se fornecidas; SDLActivity carrega libmain.so.
-- native-engine exige código gerado genuíno/hash-verificado para EXE/D3DX exatos para linkar libmain.so. Não há libmain.so Zoom disponível; binário antigo não deve ser reutilizado.
-- Launcher ainda inicia BundledGame/importação de jogo embutido; SAF externo ainda não está ligado. APK sem BFS exige concluir fluxo de pasta externa/remover BundledGame.
-- Portanto, workflow de APK funcional + Release CI está BLOQUEADO até decidir como o libmain.so Zoom entra no pacote sem violar a regra de não enviar .so/insumos ao GitHub/Actions sem autorização.
-- Opção A: gerar libmain.so localmente e montar/assinar o APK localmente usando o launcher compilado no CI; Release automático no CI não recebe o .so.
-- Opção B: transferir insumos derivados do jogo como artefato privado criptografado e autorizado, para CI montar/assinar e publicar o APK.
-- Não criar repo remoto, workflow, secrets, tag ou Release antes da decisão técnica e da revisão da lista do primeiro push.
-- Plano GitHub Free: US$12/mês de crédito computacional incluído (não quota fixa de minutos; runner Linux 2-core custa US$0.006/min, equivalente a ~2,000 min se usado só nele); 500 MB artefatos compartilhados com Packages; cache 10 GB/repo. Ver docs oficiais.
+## Etapa 2 ajustada - Opcao A
+- Usuario autorizou A; Opcao B expressamente proibida. Nenhum guest C, .o, .so, libmain.so ou insumo nativo deve ir ao GitHub/Actions, inclusive criptografado.
+- Launcher usa ACTION_OPEN_DOCUMENT_TREE + MANAGE_EXTERNAL_STORAGE (Android 11+), mapeia somente caminhos POSIX diretos em volumes compartilhados e persiste caminho canonico.
+- GameData valida o diretório Zoom; sem fallback getFilesDir()/game e sem copiar jogo para armazenamento privado.
+- GameActivity valida pasta antes de recuperar saves; SDL argv[1] recebe caminho externo; android_entry.cpp faz chdir nesse caminho.
+- Removidos BundledGame.java, CareerArchive.java e fluxo de importação/cópia; APK assets verificados sem .bfs/.exe/.dll/.o/.so.
+- Java 30 fontes compiladas com JDK 17, android.jar API 35 e AAPT2 local; XML de Manifest/recursos PASS; sem instalação de APK ou teste no telefone.
+- Commit desta etapa: commit atual da branch zoom-18764761 (ver git log).
 
-## Segurança e preservação
-- Nunca enviar exe, BFS, guest C gerado, .o, .so ou recovery tarball ao repo/Actions sem autorização explícita; APK final sem BFS/jogo.
-- Keystore fora do Git, via Secret base64; nunca commitar.
-- Repo privado; não alterar visibilidade. Antes do primeiro push, mostrar todos os arquivos e pedir confirmação.
+## Toolchain local preexistente - NAO INSTALAR/ALTERAR AINDA
+- A pasta tools já existia antes desta etapa; não foi criada nem modificada por este trabalho.
+- Conteúdo medido: 3.92 GB total; NDK 2.34 GB; Zig 361.4 MB; Build Tools 138.9 MB; platform-35 97.8 MB; pcrecomp e pcrecomp-latest 6.6 MB cada; arquivos ZIP adicionais 1.09 GB.
+- A presença local não prova origem, integridade ou versão correta. Próxima etapa deve auditar versões, commits, licenças e hashes antes de usar.
+- JDK 17, Git, gh e adb estão no PC. Não instalar ferramentas globais nem alterar PATH/variáveis globais.
+
+## Build nativa / CI / Release
+- Ainda não existe libmain.so Zoom validado; binário antigo não deve ser reutilizado.
+- Estimar antes de qualquer instalação/geração o espaço para toolchain, guest C, .o, link temporário e APK; conferir o espaço livre.
+- Opção A: libmain.so e insumos permanecem locais; APK final montado/assinado localmente. Actions somente Java launcher + validações sem conteúdo protegido.
+- Release final manual via gh release create, pre-release, APK + .sha256 e notas acordadas; repositório PRIVADO.
+- Nenhum workflow, Secret, tag, Release, repo remoto ou push criado. Antes do primeiro push, mostrar lista completa e pedir confirmação.
+
+## Seguranca e preservacao
+- Nunca enviar EXE, BFS, guest C gerado, .o, .so, libmain.so ou recovery tarball ao repo/Actions.
+- Keystore fora do Git; nunca commitar. APK final sem BFS nem arquivos do jogo.
 - Preservar projeto original, build do jogo, source, APK original, recovery e commits; não apagar nada sem confirmação.
-- HANDOFF <=80 linhas; uma etapa por vez; testar e aguardar aprovação.
-
-## Próximo passo
-Aguardar escolha explícita entre A (build/empacotamento final local) e B (artefato privado criptografado autorizado). Só então desenhar workflow, revisar allowlist de arquivos, commitar e pedir confirmação antes do primeiro push.
+- Ao final listar candidatos a limpeza com tamanhos; apagar somente após confirmação.
+- HANDOFF <=80 linhas; uma etapa por vez, compilar/testar e aguardar aprovação.

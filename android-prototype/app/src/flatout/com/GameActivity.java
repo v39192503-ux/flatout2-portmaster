@@ -203,10 +203,10 @@ public final class GameActivity extends SDLActivity {
         String failure=null;
         try {
             savegameLock=SavegameLock.acquire(getNoBackupFilesDir());
-            SaveTransfer.recoverInterruptedImport(new java.io.File(GameData.game(this),"Savegame"));
             GameData.check(this);
+            SaveTransfer.recoverInterruptedImport(new java.io.File(GameData.game(this),"Savegame"));
             CpuSettings.fromIntent(getIntent());
-            careerArchivePath = CareerArchive.prepare(this);
+            careerArchivePath = "";
         } catch (Exception error) {
             failure = error.getMessage();
             if (failure == null) failure = error.getClass().getSimpleName();
@@ -240,7 +240,7 @@ public final class GameActivity extends SDLActivity {
         // SDL.onCreate queues windowed style by default. Follow it with the
         // fullscreen style this landscape game and the launcher both require.
         SDLActivity.setWindowStyle(true);
-        GameData.log(this,"Starting genuine SDL native entry; private game and log paths supplied.");
+        GameData.log(this,"Starting genuine SDL native entry; external game and private log paths supplied.");
     }
     private void configureFullscreen(){
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN);
