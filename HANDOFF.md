@@ -37,11 +37,12 @@ GameSpy online/LAN e multiplayer funcional fora do escopo.
 - A pasta tools já existia antes desta etapa; não foi criada nem modificada por este trabalho.
 - Conteúdo medido: 3.92 GB total; NDK 2.34 GB; Zig 361.4 MB; Build Tools 138.9 MB; platform-35 97.8 MB; pcrecomp e pcrecomp-latest 6.6 MB cada; arquivos ZIP adicionais 1.09 GB.
 - A presença local não prova origem, integridade ou versão correta. Próxima etapa deve auditar versões, commits, licenças e hashes antes de usar.
+- Versões observadas: NDK r29 (29.0.14206865), Build Tools 37.0.0, API 35, Zig 0.17.1. pcrecomp atual 038e31cc e pcrecomp-latest e3a44f07; nenhum é o commit requerido 35548b8. LICENSE existe, mas ainda não foi auditada.
 - JDK 17, Git, gh e adb estão no PC. Não instalar ferramentas globais nem alterar PATH/variáveis globais.
 
 ## Build nativa / CI / Release
 - Ainda não existe libmain.so Zoom validado; binário antigo não deve ser reutilizado.
-- Estimar antes de qualquer instalação/geração o espaço para toolchain, guest C, .o, link temporário e APK; conferir o espaço livre.
+- Estimativa de disco: tools existentes 3.92 GB; guest C até ~0.8 GB (limite histórico 1,547 x 512 KiB, não garantia Zoom); .o ~2-4 GB; staging/scratch/link ~1-2 GB; libmain.so/APK ~0.2-0.5 GB. Total esperado ~8-12 GB; reservar 12 GB. C: livre 44.62 GB. RSS de pico histórico ~7.5 GiB é RAM, não disco.
 - Opção A: libmain.so e insumos permanecem locais; APK final montado/assinado localmente. Actions somente Java launcher + validações sem conteúdo protegido.
 - Release final manual via gh release create, pre-release, APK + .sha256 e notas acordadas; repositório PRIVADO.
 - Nenhum workflow, Secret, tag, Release, repo remoto ou push criado. Antes do primeiro push, mostrar lista completa e pedir confirmação.
