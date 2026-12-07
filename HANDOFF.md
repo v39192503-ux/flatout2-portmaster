@@ -1,60 +1,46 @@
-# HANDOFF — FlatOut 2 Android / Zoom Platform
+﻿# HANDOFF - FlatOut 2 Android / Zoom Platform
 Atualizado: 2026-12-07
 
 ## Objetivo
-Fork Android de FlatOut 2 compatível com o build Zoom Platform
-"FlatOut.2.Build.18764761". Escopo atual: carregar a edição Zoom pelo launcher.
-GameSpy online/LAN e multiplayer funcional estão fora do escopo.
+Compatibilidade Android com FlatOut 2 Zoom Platform build 18764761.
+GameSpy online/LAN e multiplayer funcional fora do escopo.
 
 ## Caminhos
 - Fork: C:\Users\PICHAU\fo2-work\fork
 - Branch: zoom-18764761
 - Projeto original v0.7.34 (preservar): C:\Users\PICHAU\Downloads\Demos STEAM NO DRM\projetos\FlatOut2-0.7.34-sources\FlatOut2-0.7.34
 - Build Zoom (preservar): C:\Users\PICHAU\Downloads\Demos STEAM NO DRM\projetos\FlatOut.2.Build.18764761
-- Referência portmaster: C:\Users\PICHAU\fo2-work\pm
-- Ferramentas futuras: C:\Users\PICHAU\fo2-work\tools
+- Portmaster: C:\Users\PICHAU\fo2-work\pm
 
 ## Git
-- Commit-base: f2606c0
-- Etapa 1 GameData: b5c183f (commitado)
-- HANDOFF atualizado no commit seguinte.
-- Sem remoto configurado; não fazer push sem revisão e confirmação.
-- Identidade local do repo: Ryan <ryan@localhost>.
+- Base f2606c0; GameData Zoom b5c183f; HANDOFF etapa 1 e2c3c8e.
+- Sem remoto; nenhuma publicação/push realizado.
+- Identidade local: Ryan <ryan@localhost>.
+- GitHub CLI autenticado como v39192503-ux; nunca solicitar/salvar credenciais.
 
 ## Build Zoom confirmado
-- FlatOut2.exe: 3,004,832 bytes; MD5 1f8cae2b47276ca134750ba438aa35ca
-- d3dx9_30.dll: 2,388,176 bytes; SHA-256 5edeed79f2359527a55b8189cfa8b9b121cd608d44eead905a0f3436938ad532
-- data.bfs: 2,473,174,138 bytes
-- langpack.bfs: 606,759 bytes
-- zoom_platform.bfs: 751,903,850 bytes
-- filesystem também presente; lista os três BFS.
+- FlatOut2.exe: 3,004,832 bytes; MD5 1f8cae2b47276ca134750ba438aa35ca.
+- d3dx9_30.dll: 2,388,176 bytes; SHA-256 5edeed79f2359527a55b8189cfa8b9b121cd608d44eead905a0f3436938ad532.
+- data.bfs 2,473,174,138; langpack.bfs 606,759; zoom_platform.bfs 751,903,850 bytes.
 
-## Feito
-- Launcher strings EN + PT-BR (texto russo removido) no commit-base.
-- GameData atualizado para identidade do EXE Zoom, arquivos BFS e tamanhos esperados.
-- GameData compila com javac 17 usando stubs Android temporários.
-- Verificação local dos cinco tamanhos, EXE MD5, DLL SHA-256 e git diff --check: PASS.
-- Ainda NÃO houve build Android real: android.jar/SDK não localizado.
+## Estado da etapa 2 ajustada (CI)
+- PC tem JDK 17, Git, gh e adb; C: livre ~47.9 GB. Não instalar SDK/NDK/Zig localmente.
+- Fork: worktree ~12.53 MB, .git ~2.9 MB; sem libmain.so, sem jniLibs e sem manifesto de geração Zoom.
+- build_pc_debug.py compila Java/resources e só inclui libs se fornecidas; SDLActivity carrega libmain.so.
+- native-engine exige código gerado genuíno/hash-verificado para EXE/D3DX exatos para linkar libmain.so. Não há libmain.so Zoom disponível; binário antigo não deve ser reutilizado.
+- Launcher ainda inicia BundledGame/importação de jogo embutido; SAF externo ainda não está ligado. APK sem BFS exige concluir fluxo de pasta externa/remover BundledGame.
+- Portanto, workflow de APK funcional + Release CI está BLOQUEADO até decidir como o libmain.so Zoom entra no pacote sem violar a regra de não enviar .so/insumos ao GitHub/Actions sem autorização.
+- Opção A: gerar libmain.so localmente e montar/assinar o APK localmente usando o launcher compilado no CI; Release automático no CI não recebe o .so.
+- Opção B: transferir insumos derivados do jogo como artefato privado criptografado e autorizado, para CI montar/assinar e publicar o APK.
+- Não criar repo remoto, workflow, secrets, tag ou Release antes da decisão técnica e da revisão da lista do primeiro push.
+- Plano GitHub Free: US$12/mês de crédito computacional incluído (não quota fixa de minutos; runner Linux 2-core custa US$0.006/min, equivalente a ~2,000 min se usado só nele); 500 MB artefatos compartilhados com Packages; cache 10 GB/repo. Ver docs oficiais.
 
-## Atenção / limitações atuais
-- GameData.external(), setExternal() e fromTreeUri() são apenas scaffolding; fluxo SAF ainda não está ligado ao launcher.
-- Launcher ainda importa/copía arquivos para getFilesDir(); seleção de pasta externa não concluída.
-- GameData.check() valida BFS por tamanho, não por hash.
-- O portmaster v2.3.0 é referência de gerador/patches; fo2.aarch64 é Linux/glibc, não usar no Android.
-- fo2_zoom.dll usa stub ZOOM_Init; steam_api.dll e dxwrapper.dll não são necessários.
-- Runtime atual pcrecomp: commit 35548b8d; 14 patches nos endereços do EXE antigo.
-- Não adaptar os 14 patches antes do primeiro boot do jogo Zoom.
+## Segurança e preservação
+- Nunca enviar exe, BFS, guest C gerado, .o, .so ou recovery tarball ao repo/Actions sem autorização explícita; APK final sem BFS/jogo.
+- Keystore fora do Git, via Secret base64; nunca commitar.
+- Repo privado; não alterar visibilidade. Antes do primeiro push, mostrar todos os arquivos e pedir confirmação.
+- Preservar projeto original, build do jogo, source, APK original, recovery e commits; não apagar nada sem confirmação.
+- HANDOFF <=80 linhas; uma etapa por vez; testar e aguardar aprovação.
 
-## Próxima etapa (aguardar aprovação)
-1. Instalar em fo2-work\tools, de fontes oficiais e verificando versão/hash: Zig, pcrecomp no commit 35548b8d/licença, Android NDK e apksigner.
-2. Antes de instalar, conferir versões disponíveis e espaço livre; não instalar no sistema.
-3. Adaptar gerador para EXE Zoom usando referência portmaster; executar catalog.ps1 e resumir resultado.
-
-## Regras
-- Preservar projeto original, branch/commits, alterações não commitadas, jogo e recovery.
-- Não enviar .so, .o, .apk, .bfs, C gerado ou arquivos do jogo ao GitHub.
-- Repositório deve permanecer privado; antes do primeiro push, mostrar conteúdo e pedir confirmação.
-- Não pedir/salvar credenciais; usuário faz gh auth login.
-- Uma mudança por vez; compilar/testar após cada mudança.
-- Não apagar arquivos por falta de espaço sem listar itens/tamanhos e receber confirmação.
-- HANDOFF máximo 80 linhas; atualizar e commitar ao fim de cada etapa.
+## Próximo passo
+Aguardar escolha explícita entre A (build/empacotamento final local) e B (artefato privado criptografado autorizado). Só então desenhar workflow, revisar allowlist de arquivos, commitar e pedir confirmação antes do primeiro push.
