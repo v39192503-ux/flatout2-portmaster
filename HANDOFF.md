@@ -36,9 +36,22 @@ GameSpy online/LAN e multiplayer funcional fora do escopo.
 ## Toolchain local preexistente - NAO INSTALAR/ALTERAR AINDA
 - A pasta tools já existia antes desta etapa; não foi criada nem modificada por este trabalho.
 - Conteúdo medido: 3.92 GB total; NDK 2.34 GB; Zig 361.4 MB; Build Tools 138.9 MB; platform-35 97.8 MB; pcrecomp e pcrecomp-latest 6.6 MB cada; arquivos ZIP adicionais 1.09 GB.
-- A presença local não prova origem, integridade ou versão correta. Próxima etapa deve auditar versões, commits, licenças e hashes antes de usar.
-- Versões observadas: NDK r29 (29.0.14206865), Build Tools 37.0.0, API 35, Zig 0.17.1. pcrecomp atual 038e31cc e pcrecomp-latest e3a44f07; nenhum é o commit requerido 35548b8. LICENSE existe, mas ainda não foi auditada.
-- JDK 17, Git, gh e adb estão no PC. Não instalar ferramentas globais nem alterar PATH/variáveis globais.
+- Auditoria de origem/integridade concluida na secao seguinte; tools\pcrecomp (038e31cc) e tools\pcrecomp-latest (e3a44f07) permanecem intactos e nao sao usados nesta etapa.
+- Versoes observadas: NDK r29 (29.0.14206865), Build Tools 37.0.0, API 35, Zig 0.17.1. O baseline Android 35548b8 foi clonado separadamente em fo2-work\pcrecomp-35548b8.
+- JDK 17, Git, gh e adb estao no PC. Nenhuma ferramenta global foi instalada e PATH/variaveis globais nao foram alterados.
+
+## Auditoria toolchain e pcrecomp - 2026-12-07
+- PortMaster v2.3.0 tag commit 0c29f63cff6de45da6d1ea821ae560624df11f7c. BUILD.md, README, scripts e submodules nao fixam commit/versao pcrecomp; apenas apontam sp00nznet/pcrecomp e importam ferramentas/API.
+- Baseline Android mantido: sp00nznet/pcrecomp commit 35548b8d0fd8aa853da67edcf7cd6134f6b9cdc7 (2026-10-04). Justificativa: e a base exata documentada para os 14 patches/runtime Android; nao e requisito fixado pelo PortMaster.
+- Clone oficial isolado: C:\Users\PICHAU\fo2-work\pcrecomp-35548b8; remote oficial; detached HEAD exato; arvore limpa. Nao reutilizados nem alterados tools\pcrecomp (038e31cc) ou tools\pcrecomp-latest (e3a44f07).
+- Licenca pcrecomp MIT; LICENSE SHA-256 A03F354A044F9ACEA7DE6044746EDB9F4D2C811C185ADCC74F985348A36268C9. Permite uso/modificacao/distribuicao do gerador com aviso/licenca; nao concede direitos sobre codigo/dados derivados do jogo.
+- pcrecomp e ferramentas Python: compileall tools PASS; import pe_analyze/disasm32/lift32 PASS; selftests 18/19 PASS. emu_unpack selftest bloqueado apenas por dependencia opcional ausente (unicorn). Sem guest C, lift, .o ou .so gerado.
+- Zig 0.17.1: zig.zip SHA-256 B03F477A1943673E02ACA0F570E8030DFFD536CE1F45CBC4D3326EC31159562E, confere com index oficial Zig. zig.exe sem Authenticode; assinatura minisign publicada pelo Zig nao foi verificada.
+- NDK r29 / 29.0.14206865: ndk.zip SHA-1 AB3BB30FBB9E6903666D60C55D11E78B04E07472, confere com repositorio oficial Google; clang.exe Authenticode Valid (Google LLC).
+- Build Tools 37.0.0: bt.zip SHA-1 E9C97E26B5B5678002E9D3FED632C841AE62D99F, confere com repositorio oficial Google; aapt2.exe/zipalign.exe Authenticode Valid (Google LLC).
+- Android Platform 35 r02 / API 35 ext 13: platform.zip SHA-1 0BB560A90A7A2CBD0DD8348224D518B638FE7949, confere com repositorio oficial Google; source.properties confirma API 35.
+- Resultado: hashes/tamanhos dos quatro arquivos ZIP conferem com os manifests oficiais; nenhum mismatch identificado. Zig nao tem assinatura Authenticode, mas o hash do ZIP bate com o oficial. Ferramentas preexistentes nao foram apagadas nem alteradas.
+- Ambiente de testes: Python 3.15.2, capstone 5.0.7, pefile 2024.8.26. Um selftest opcional requer unicorn, ausente; nao instalado globalmente.
 
 ## Build nativa / CI / Release
 - Ainda não existe libmain.so Zoom validado; binário antigo não deve ser reutilizado.
