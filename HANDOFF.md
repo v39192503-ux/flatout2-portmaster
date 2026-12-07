@@ -72,3 +72,9 @@ GameSpy online/LAN e multiplayer funcional fora do escopo.
 - Preservar projeto original, build do jogo, source, APK original, recovery e commits; não apagar nada sem confirmação.
 - Ao final listar candidatos a limpeza com tamanhos; apagar somente após confirmação.
 - HANDOFF <=80 linhas; uma etapa por vez, compilar/testar e aguardar aprovação.
+## Auditoria pre-build Zoom - 2026-12-07
+- RECOMP_UNIMPL no runtime Android de referencia (`pm/runtime/guest/guest_runtime.cpp`) lanca GuestStop; nao e log-and-continue. Ignorar instrucoes sem semantica nao e seguro.
+- 84 avisos x87 continuam no guest C ativo: 42 fcomi, 28 fcmovb, 14 fcmovnb. O pcrecomp CPU tem helper de flags FCOMI, e a variante x87-support tem emissao FCOMI/FCMOV, mas essa variante nao foi aplicada ao lift Zoom; estes sites seguem RECOMP_UNIMPL. Outros: 16 int, 1 aam, 1 override 004C8890.
+- PortMaster 004C8890 substitui decode VP3 por FFmpeg dinamico, consome fila e escreve DIB 24-bit; nao e seguro substituir por stub. Fallback minimo e desativar videos via hook 00451386 quando FFmpeg indisponivel.
+- `build_local.py` e identico ao v0.7.34 (SHA-256 4EB6E401B8081B75BBD358B11B4C9F96093CE49BE32A415F618C8ECD0638BF5B), mas exige Python POSIX (`resource`, `os.wait4`). Seus hashes de headers correspondem ao pcrecomp-compatible antigo, nao ao HEAD 8a85813; build nao iniciado para evitar mistura incompatível.
+- Sub-etapa 2 bloqueada antes da compilacao: nenhum .o/.so/APK criado; nenhum teste no celular. C: 44.3 GB livres. Nenhum patch antigo de runtime foi aplicado nesta auditoria; nenhum push.
