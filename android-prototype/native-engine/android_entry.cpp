@@ -50,7 +50,7 @@ extern "C" __attribute__((visibility("default"))) int SDL_main(int argc, char** 
     const char* cpus=nullptr;
     const char* render="640x480";
     const char* aa="off";
-    const char* af="1"; const char* videos="1";
+    const char* af="1"; const char* videos="0";
     for(int i=4;i<argc;++i) {
         if(std::strcmp(argv[i],"--cpus")==0 && i+1<argc) {
             if(cpus) return 64;
