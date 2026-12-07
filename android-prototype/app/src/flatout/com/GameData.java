@@ -1,15 +1,53 @@
 package flatout.com;
 
 import android.content.Context;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.DocumentsContract;
 import java.io.*;
 import java.security.MessageDigest;
 
+/** Game folder rules for the Zoom Platform build 18764761 (loaded from an external folder). */
 final class GameData {
-    static final long EXE_SIZE = 2990080L, DLL_SIZE = 2388176L;
-    static final String EXE_MD5 = "40078c35de1366488d7c3dc761008cd4";
+    static final long EXE_SIZE = 3004832L, DLL_SIZE = 2388176L;
+    static final String EXE_MD5 = "1f8cae2b47276ca134750ba438aa35ca";
     static final String DLL_SHA = "5edeed79f2359527a55b8189cfa8b9b121cd608d44eead905a0f3436938ad532";
-    static final String[] REQUIRED = {"FlatOut2.exe", "d3dx9_30.dll", "fo2a.bfs", "fo2b.bfs", "fo2c.bfs", "patch1.bfs", "filesystem", "patch"};
-    static File game(Context c) { return new File(c.getFilesDir(), "game"); }
+    /** Large archives are checked by exact size only; hashing 3 GB at every launch would be too slow. */
+    static final String[] BFS = {"data.bfs", "langpack.bfs", "zoom_platform.bfs"};
+    static final long[] BFS_SIZE = {2473174138L, 606759L, 751903850L};
+    static final String[] REQUIRED = {"FlatOut2.exe", "d3dx9_30.dll", "data.bfs", "langpack.bfs", "zoom_platform.bfs", "filesystem"};
+    private static final String PREFS = "fo2_game", KEY = "dir";
+
+    /** Folder the user chose (null = none; the legacy internal copy is then used). */
+    static File external(Context c) {
+        String p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, "");
+        return p == null || p.isEmpty() ? null : new File(p);
+    }
+    static File game(Context c) {
+        File e = external(c);
+        return e != null ? e : new File(c.getFilesDir(), "game");
+    }
+    static void setExternal(Context c, File dir) {
+        c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, dir == null ? "" : dir.getAbsolutePath()).commit();
+    }
+    static boolean hasAllFilesAccess() {
+        return Build.VERSION.SDK_INT < 30 || Environment.isExternalStorageManager();
+    }
+    /** Maps a Storage Access Framework tree (primary:Dir or XXXX-XXXX:Dir) to a plain path, or null. */
+    @SuppressWarnings("deprecation")
+    static File fromTreeUri(Uri tree) {
+        try {
+            String id = DocumentsContract.getTreeDocumentId(tree);
+            int i = id.indexOf(':');
+            if (i < 0) return null;
+            String volume = id.substring(0, i), rel = id.substring(i + 1);
+            File base = "primary".equals(volume) ? Environment.getExternalStorageDirectory() : new File("/storage/" + volume);
+            File f = rel.isEmpty() ? base : new File(base, rel);
+            if (rel.contains("..")) return null;
+            return f;
+        } catch (RuntimeException e) { return null; }
+    }
     static String digest(InputStream input, String algorithm) throws Exception {
         MessageDigest d = MessageDigest.getInstance(algorithm);
         try (InputStream in = input) { byte[] b = new byte[262144]; int n; while ((n = in.read(b)) != -1) d.update(b, 0, n); }
@@ -18,12 +56,14 @@ final class GameData {
     static void identity(File f, long length, String algorithm, String expected) throws Exception {
         if (f.length() != length || !expected.equals(digest(new FileInputStream(f), algorithm))) throw new IOException(L.s(R.string.game_data_01) + f.getName());
     }
-    static void check(Context c) throws Exception {
-        File root = game(c);
+    static void check(Context c) throws Exception { check(game(c)); }
+    static void check(File root) throws Exception {
         for (String name : REQUIRED) { File f = new File(root, name); if (!f.isFile() || f.length() == 0) throw new IOException(L.s(R.string.game_data_02) + name); }
+        for (int i = 0; i < BFS.length; i++) if (new File(root, BFS[i]).length() != BFS_SIZE[i]) throw new IOException(L.s(R.string.game_data_01) + BFS[i]);
         identity(new File(root, "FlatOut2.exe"), EXE_SIZE, "MD5", EXE_MD5);
         identity(new File(root, "d3dx9_30.dll"), DLL_SIZE, "SHA-256", DLL_SHA);
-        if (!new File(root, "Savegame").isDirectory()) throw new IOException(L.s(R.string.game_data_03));
+        File saves = new File(root, "Savegame");
+        if (!saves.isDirectory() && !saves.mkdirs()) throw new IOException(L.s(R.string.game_data_03));
     }
     /** Compatibility call sites remain; release builds collect no host diagnostics. */
     static void log(Context c, String text) {}
